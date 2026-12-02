@@ -920,7 +920,7 @@
    "intervention_source": "positivity_aware",
    "positivity_clip_sd": 3.0,
    "pair_mode": "counterfactual",
-   "batch_cache": "/data/dennis/s14pilot/gate/s7_cache"
+   "batch_cache": "/data/USERNAME/s14pilot/gate/s7_cache"
   },
   "gates": {
    "G_P1": {

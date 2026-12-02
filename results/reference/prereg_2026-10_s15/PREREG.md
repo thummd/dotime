@@ -82,7 +82,7 @@ data stream up to the dose. None of the three restores the withdrawn claim.
    candidate; no such follow-up is registered here.
 7. Smoke test before this commit: one run of 50 steps of the int arm at seed 42 on the training
    host (2026-10-17, 12:45 to 12:46 SGT, cuda:3, 41 seconds of training) under the separate run
-   root /data/dennis/s15/smoke, to check the launcher, the standardized source on the host, the
+   root /data/USERNAME/s15/smoke, to check the launcher, the standardized source on the host, the
    step-zero target check (passed: Y_true non-zero fraction 0.707, Y_obs 0.746, effect identity
    exact) and the checkpoint files. Its weights were deleted, its log and command record were
    kept, and nothing was scored.

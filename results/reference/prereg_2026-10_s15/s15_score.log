@@ -8,5 +8,5 @@
 [s15ho_all_A_seed42] 12150 predictions in 867 s
 [s15ho_all_A_seed43] 12150 predictions in 1140 s
 [s15ho_all_A_seed44] 12150 predictions in 672 s
-wrote 109350 rows to /data/dennis/s15/score
+wrote 109350 rows to /data/USERNAME/s15/score
 == 2026-10-19 17:06:18 scoring exit 0

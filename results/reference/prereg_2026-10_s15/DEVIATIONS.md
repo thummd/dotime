@@ -19,3 +19,10 @@ and a reason, in the order it happened.
    `push_event.json` is GitHub's record of the original push and names the original hash; the trees being identical,
    it dates exactly the content now on main. `s15_scoring_provenance.json` records the original registering commit
    as the package commit for the same reason and is left as scored. The README states both hashes.
+
+3. **2026-12-02, account name in file paths replaced.** 10 files of this folder named absolute paths
+   of the first author's machines, in 11 places. The account name in those paths now reads `USERNAME`
+   (`/home/USERNAME/...`, `/data/USERNAME/...`), as in the training code released in the checkpoint repository.
+   Nothing else changed and no number is affected. Putting the name back reproduces every file byte for byte.
+   The files are `PREREG.md`, `README.md`, `results.json`, `s15_best_score.log`, `s15_score.log`, `s7_training_prior.json`, `scripts/score_prereg.py`, `training_prior_reads/s15ho_all_int_seed42.json`, `training_prior_reads/s15ho_all_int_seed43.json`, `training_prior_reads/s15ho_all_int_seed44.json`.
+   Commit `ac2dd39` holds them as they were registered and scored.

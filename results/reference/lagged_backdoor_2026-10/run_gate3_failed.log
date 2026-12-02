@@ -63,10 +63,10 @@ predicted 13 estimators in 20.8s with 8 workers
 [pre-registered] E3: not confirmed
 [pre-registered] S1: confirmed
 [pre-registered] O1: confirmed
-wrote /home/dennis/repos/dotime-phase2/results/reference/lagged_backdoor_2026-10/ident_v1_2_gate.json
+wrote /home/USERNAME/repos/dotime-phase2/results/reference/lagged_backdoor_2026-10/ident_v1_2_gate.json
 Traceback (most recent call last):
-  File "/home/dennis/repos/dotime-phase2/results/reference/detection_power_2026-10/scripts/detection_power.py", line 2309, in <module>
+  File "/home/USERNAME/repos/dotime-phase2/results/reference/detection_power_2026-10/scripts/detection_power.py", line 2309, in <module>
     main()
-  File "/home/dennis/repos/dotime-phase2/results/reference/detection_power_2026-10/scripts/detection_power.py", line 2285, in main
+  File "/home/USERNAME/repos/dotime-phase2/results/reference/detection_power_2026-10/scripts/detection_power.py", line 2285, in main
     raise AssertionError(f"gate {gate['gate']} failed; see {out_dir / f'{tag}_gate.json'}")
-AssertionError: gate 3 failed; see /home/dennis/repos/dotime-phase2/results/reference/lagged_backdoor_2026-10/ident_v1_2_gate.json
+AssertionError: gate 3 failed; see /home/USERNAME/repos/dotime-phase2/results/reference/lagged_backdoor_2026-10/ident_v1_2_gate.json

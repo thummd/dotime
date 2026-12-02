@@ -63,7 +63,7 @@ predicted 13 estimators in 27.0s with 8 workers
 [pre-registered] E3: not confirmed
 [pre-registered] S1: confirmed
 [pre-registered] O1: confirmed
-wrote /home/dennis/repos/dotime-phase2/results/reference/lagged_backdoor_2026-10/ident_v1_2.json
-wrote /home/dennis/repos/dotime-phase2/results/reference/lagged_backdoor_2026-10/ident_v1_2.md
-wrote /home/dennis/repos/dotime-phase2/results/reference/lagged_backdoor_2026-10/ident_v1_2_predictions.parquet (157950 rows)
+wrote /home/USERNAME/repos/dotime-phase2/results/reference/lagged_backdoor_2026-10/ident_v1_2.json
+wrote /home/USERNAME/repos/dotime-phase2/results/reference/lagged_backdoor_2026-10/ident_v1_2.md
+wrote /home/USERNAME/repos/dotime-phase2/results/reference/lagged_backdoor_2026-10/ident_v1_2_predictions.parquet (157950 rows)
 done in 38.7s

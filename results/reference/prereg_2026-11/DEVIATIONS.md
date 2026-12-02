@@ -17,3 +17,10 @@ and a reason, in the order it happened.
    test suite requires every recorded checkpoint location under `results/reference/` to be its Hugging Face Hub path,
    so the `checkpoint` field of each record was rewritten to `hf://thummd/do-over-time-pfn/s14/<tag>/do_over_time_pfn_last.pt`,
    the location of the identical file (digests in `PREREG.md` Section 10). No other field changed.
+
+3. **2026-12-02, account name in file paths replaced.** 8 files of this folder named absolute paths
+   of the first author's machines, in 8 places. The account name in those paths now reads `USERNAME`
+   (`/home/USERNAME/...`, `/data/USERNAME/...`), as in the training code released in the checkpoint repository.
+   Nothing else changed and no number is affected. Putting the name back reproduces every file byte for byte.
+   The files are `results.json`, `s14_best_score.log`, `s14_score.log`, `s7_training_prior.json`, `scripts/score_prereg.py`, `training_prior_reads/s14ho_all_int_seed42.json`, `training_prior_reads/s14ho_all_int_seed43.json`, `training_prior_reads/s14ho_all_int_seed44.json`.
+   Commit `ac2dd39` holds them as they were registered and scored.

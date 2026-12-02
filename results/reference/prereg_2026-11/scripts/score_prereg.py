@@ -20,7 +20,7 @@ per-episode treatment statistics that the in-support subset (S11) needs.
 Usage (from the repository root, after the nine runs exist)::
 
     python results/reference/prereg_2026-11/scripts/score_prereg.py \\
-        --run-root /data/dennis/s14/runs --out-dir results/reference/prereg_2026-11 \\
+        --run-root /data/USERNAME/s14/runs --out-dir results/reference/prereg_2026-11 \\
         --version 1.2.0 --device cuda:0
 """
 

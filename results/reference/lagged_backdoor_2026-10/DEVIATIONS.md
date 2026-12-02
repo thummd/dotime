@@ -23,3 +23,10 @@ and a reason, in the order it happened.
    of L1, so that the API documentation does not suggest the opposite. (c) `scripts/grade_lagged.py`
    fails the same format check and is left as registered: `pyproject.toml` exempts it from ruff by
    path. `code_manifest.sha256` keeps the digests of the registering commit.
+
+4. **2026-12-02, account name in file paths replaced.** 2 files of this folder named absolute paths
+   of the first author's machines, in 7 places. The account name in those paths now reads `USERNAME`
+   (`/home/USERNAME/...`, `/data/USERNAME/...`), as in the training code released in the checkpoint repository.
+   Nothing else changed and no number is affected. Putting the name back reproduces every file byte for byte.
+   The files are `run.log`, `run_gate3_failed.log`.
+   Commit `ac2dd39` holds them as they were registered and scored.
