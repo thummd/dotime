@@ -20,6 +20,9 @@ All notable changes to `dotime` are documented here. The format follows
   1.0.0 records `pair_mode: interventional` although the arms of the suite share their
   noise. The field was the default of the build script, the continuous-time generator does
   not read it, and the evaluation scripts measure the pairing on the episodes.
+- The erratum table of `docs/benchmarks.md` lists the nodes that the generic prior drops
+  out and that `dot-Generic-100k` 1.0.0 releases as visible columns. 38,816 of the 100,000
+  episodes hold at least one, counted from the graph sidecar of the suite.
 
 ### Fixed
 - The manifest of a continuous-time suite records `pair_mode: counterfactual`.
