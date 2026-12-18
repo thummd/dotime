@@ -3,7 +3,7 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Docs](https://img.shields.io/badge/docs-readthedocs-blue.svg)](https://dotime.readthedocs.io)
 [![HF datasets](https://img.shields.io/badge/%F0%9F%A4%97%20datasets-thummd%2Fdot--*-yellow)](https://huggingface.co/thummd)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20846064-blue)](https://doi.org/10.5281/zenodo.20846064)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20846063-blue)](https://doi.org/10.5281/zenodo.20846063)
 [![CI](https://github.com/thummd/dotime/actions/workflows/ci.yml/badge.svg)](https://github.com/thummd/dotime/actions/workflows/ci.yml)
 
 # DoTime
