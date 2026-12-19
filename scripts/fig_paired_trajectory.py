@@ -207,10 +207,14 @@ def main(argv: list[str] | None = None) -> int:
         ax.axvline(onset, color="0.4", ls="--", lw=0.9)
         ax.grid(alpha=0.25)
         ax.tick_params(labelsize=7)
-    ax_a.text(
-        (onset + end) / 2,
-        ax_a.get_ylim()[1],
+    # The gap to the frame is given in points. A label placed at the upper axis limit touches
+    # the frame line, and a gap in data units would change with the scale of the episode.
+    ax_a.annotate(
         "do$(A{=}v)$",
+        xy=((onset + end) / 2, 1.0),
+        xycoords=ax_a.get_xaxis_transform(),
+        xytext=(0, -3),
+        textcoords="offset points",
         fontsize=7,
         color="0.3",
         va="top",
