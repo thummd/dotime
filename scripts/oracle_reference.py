@@ -358,7 +358,9 @@ def provenance(args: argparse.Namespace, suite: dict, elapsed: float, results: l
         "git_head": git("rev-parse", "HEAD"),
         # Untracked files count here: new code that is not committed would
         # otherwise leave git_head naming a commit without it.
-        "git_dirty": bool(git("status", "--porcelain", "--untracked-files=all", "--", "src", "scripts")),
+        "git_dirty": bool(
+            git("status", "--porcelain", "--untracked-files=all", "--", "src", "scripts")
+        ),
         "dotime_version": dotime.__version__,
         "dotime_path": str(Path(dotime.__file__).parent),
         "torch": torch.__version__,
