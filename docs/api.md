@@ -11,4 +11,5 @@ api/evaluation
 api/qa
 api/graph_meta
 api/observation
+api/oracle
 ```
