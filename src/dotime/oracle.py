@@ -30,7 +30,7 @@ from __future__ import annotations
 import functools
 import math
 import warnings
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
@@ -459,7 +459,7 @@ def _discrete_continuation(
 
 def _continuous_step(
     scm: ContinuousSCM,
-    drifts: list[Callable[[torch.Tensor, torch.Tensor], torch.Tensor]],
+    drifts: Sequence[Callable[[torch.Tensor, torch.Tensor], torch.Tensor]],
     x: torch.Tensor,
     dt: torch.Tensor,
     eps: torch.Tensor,
