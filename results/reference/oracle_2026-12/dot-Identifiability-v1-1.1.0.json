@@ -1,0 +1,127 @@
+{
+  "provenance": {
+    "generated": "2026-12-23T14:07:54+00:00",
+    "command": "scripts/oracle_reference.py --suite dot-Identifiability-v1 --version 1.1.0 --workers 12 --out output/oracle_2026-12-23",
+    "git_head": "f8a75c0734384801940ffa9fe29e18958ca569d2",
+    "git_dirty": false,
+    "dotime_version": "0.3.0",
+    "dotime_path": "src/dotime",
+    "torch": "2.10.0+cu128",
+    "numpy": "2.4.2",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "suite": "dot-Identifiability-v1",
+    "version": "1.1.0",
+    "config": "release_config_v1_1.yaml",
+    "config_sha256": "bc4c6a32892fcf26e82ef117360fb9afe790eba85bbbb45a7985ea7cbfec8014",
+    "manifest_config_hash": "bc4c6a32892fcf26",
+    "suite_seed": 20261719,
+    "draws": 256,
+    "mc_seed": 20261223,
+    "replay_tol": 1e-06,
+    "episodes": 10800,
+    "max_replay_error": 0.0,
+    "dropped_draws": 0,
+    "seconds": 83.1,
+    "oracle": "expected paired effect at the query given the full latent state before the onset, hidden variables included"
+  },
+  "cells": {
+    "back_door": {
+      "n": 1350,
+      "n_nonnull": 1091,
+      "anchor_rmse": 0.8531946361855495,
+      "oracle_rmse": 0.13979147265561973,
+      "oracle_nrmse": 0.16384476264477876,
+      "null_mean_abs_oracle": 0.02874841442518824
+    },
+    "bi_variate": {
+      "n": 1350,
+      "n_nonnull": 1146,
+      "anchor_rmse": 0.7724154928565198,
+      "oracle_rmse": 0.1290215230221815,
+      "oracle_nrmse": 0.16703642562248286,
+      "null_mean_abs_oracle": 0.013970796769608926
+    },
+    "confounder_mediator": {
+      "n": 1350,
+      "n_nonnull": 891,
+      "anchor_rmse": 0.35032728761605264,
+      "oracle_rmse": 0.06496727902773354,
+      "oracle_nrmse": 0.18544738398721475,
+      "null_mean_abs_oracle": 0.008082865645670224
+    },
+    "front_door": {
+      "n": 1350,
+      "n_nonnull": 898,
+      "anchor_rmse": 0.3046232765082789,
+      "oracle_rmse": 0.07049901177980035,
+      "oracle_nrmse": 0.2314301539524159,
+      "null_mean_abs_oracle": 0.010499274938684616
+    },
+    "instrumental_variable": {
+      "n": 1350,
+      "n_nonnull": 1139,
+      "anchor_rmse": 0.7687397928874491,
+      "oracle_rmse": 0.15254605695104945,
+      "oracle_nrmse": 0.19843652997079034,
+      "null_mean_abs_oracle": 0.03350335539477882
+    },
+    "mediator": {
+      "n": 1350,
+      "n_nonnull": 0,
+      "anchor_rmse": NaN,
+      "oracle_rmse": NaN,
+      "oracle_nrmse": NaN,
+      "null_mean_abs_oracle": 0.0
+    },
+    "observed_confounder": {
+      "n": 1350,
+      "n_nonnull": 0,
+      "anchor_rmse": NaN,
+      "oracle_rmse": NaN,
+      "oracle_nrmse": NaN,
+      "null_mean_abs_oracle": 0.0
+    },
+    "unobserved_confounder": {
+      "n": 1350,
+      "n_nonnull": 0,
+      "anchor_rmse": NaN,
+      "oracle_rmse": NaN,
+      "oracle_nrmse": NaN,
+      "null_mean_abs_oracle": 0.0
+    }
+  },
+  "dose_strata": {
+    "<1": {
+      "n": 1513,
+      "n_nonnull": 700,
+      "anchor_rmse": 0.1595167617359528,
+      "oracle_rmse": 0.10764303414424742,
+      "oracle_nrmse": 0.674807042048837,
+      "null_mean_abs_oracle": 0.0031112764438242556
+    },
+    "1-3": {
+      "n": 2753,
+      "n_nonnull": 1275,
+      "anchor_rmse": 0.28145450176418635,
+      "oracle_rmse": 0.11678463888199672,
+      "oracle_nrmse": 0.41493256689794744,
+      "null_mean_abs_oracle": 0.004859317708637724
+    },
+    ">3": {
+      "n": 6534,
+      "n_nonnull": 3190,
+      "anchor_rmse": 0.8351393200975707,
+      "oracle_rmse": 0.12472592646990521,
+      "oracle_nrmse": 0.14934744834590385,
+      "null_mean_abs_oracle": 0.004817361886027126
+    }
+  },
+  "pooled": {
+    "n": 10800,
+    "n_nonnull": 5165,
+    "anchor_rmse": 0.6736218071928451,
+    "oracle_rmse": 0.12060320568260838,
+    "oracle_nrmse": 0.17903696762014412,
+    "null_mean_abs_oracle": 0.004582217829471231
+  }
+}

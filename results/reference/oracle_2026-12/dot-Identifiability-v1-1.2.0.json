@@ -1,0 +1,135 @@
+{
+  "provenance": {
+    "generated": "2026-12-23T14:04:41+00:00",
+    "command": "scripts/oracle_reference.py --suite dot-Identifiability-v1 --version 1.2.0 --workers 12 --out output/oracle_2026-12-23",
+    "git_head": "f8a75c0734384801940ffa9fe29e18958ca569d2",
+    "git_dirty": false,
+    "dotime_version": "0.3.0",
+    "dotime_path": "src/dotime",
+    "torch": "2.10.0+cu128",
+    "numpy": "2.4.2",
+    "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "suite": "dot-Identifiability-v1",
+    "version": "1.2.0",
+    "config": "release_config_v1_2.yaml",
+    "config_sha256": "d9b70dba4efc774a3d895737aeb05b72ac6e452ac421a77e013fe6a6130b495a",
+    "manifest_config_hash": "d9b70dba4efc774a",
+    "suite_seed": 20261719,
+    "draws": 256,
+    "mc_seed": 20261223,
+    "replay_tol": 1e-06,
+    "episodes": 12150,
+    "max_replay_error": 0.0,
+    "dropped_draws": 0,
+    "seconds": 84.6,
+    "oracle": "expected paired effect at the query given the full latent state before the onset, hidden variables included"
+  },
+  "cells": {
+    "back_door": {
+      "n": 1350,
+      "n_nonnull": 1091,
+      "anchor_rmse": 0.8531946361855495,
+      "oracle_rmse": 0.13979147265561973,
+      "oracle_nrmse": 0.16384476264477876,
+      "null_mean_abs_oracle": 0.02874841442518824
+    },
+    "bi_variate": {
+      "n": 1350,
+      "n_nonnull": 1146,
+      "anchor_rmse": 0.7724154928565198,
+      "oracle_rmse": 0.1290215230221815,
+      "oracle_nrmse": 0.16703642562248286,
+      "null_mean_abs_oracle": 0.013970796769608926
+    },
+    "bow_graph": {
+      "n": 1350,
+      "n_nonnull": 1121,
+      "anchor_rmse": 0.6793617611341632,
+      "oracle_rmse": 0.14095690745086542,
+      "oracle_nrmse": 0.2074843117686582,
+      "null_mean_abs_oracle": 0.02084167329942881
+    },
+    "confounder_mediator": {
+      "n": 1350,
+      "n_nonnull": 891,
+      "anchor_rmse": 0.35032728761605264,
+      "oracle_rmse": 0.06496727902773354,
+      "oracle_nrmse": 0.18544738398721475,
+      "null_mean_abs_oracle": 0.008082865645670224
+    },
+    "front_door": {
+      "n": 1350,
+      "n_nonnull": 898,
+      "anchor_rmse": 0.3046232765082789,
+      "oracle_rmse": 0.07049901177980035,
+      "oracle_nrmse": 0.2314301539524159,
+      "null_mean_abs_oracle": 0.010499274938684616
+    },
+    "instrumental_variable": {
+      "n": 1350,
+      "n_nonnull": 1139,
+      "anchor_rmse": 0.7687397928874491,
+      "oracle_rmse": 0.15254605695104945,
+      "oracle_nrmse": 0.19843652997079034,
+      "null_mean_abs_oracle": 0.03350335539477882
+    },
+    "mediator": {
+      "n": 1350,
+      "n_nonnull": 866,
+      "anchor_rmse": 0.30692468071236756,
+      "oracle_rmse": 0.08194663860205362,
+      "oracle_nrmse": 0.2669926654704232,
+      "null_mean_abs_oracle": 0.013544024790370495
+    },
+    "observed_confounder": {
+      "n": 1350,
+      "n_nonnull": 0,
+      "anchor_rmse": NaN,
+      "oracle_rmse": NaN,
+      "oracle_nrmse": NaN,
+      "null_mean_abs_oracle": 0.0
+    },
+    "unobserved_confounder": {
+      "n": 1350,
+      "n_nonnull": 0,
+      "anchor_rmse": NaN,
+      "oracle_rmse": NaN,
+      "oracle_nrmse": NaN,
+      "null_mean_abs_oracle": 0.0
+    }
+  },
+  "dose_strata": {
+    "<1": {
+      "n": 1695,
+      "n_nonnull": 928,
+      "anchor_rmse": 0.15889067387860428,
+      "oracle_rmse": 0.10423672015503696,
+      "oracle_nrmse": 0.6560279317254073,
+      "null_mean_abs_oracle": 0.004125570323629117
+    },
+    "1-3": {
+      "n": 3097,
+      "n_nonnull": 1763,
+      "anchor_rmse": 0.28777118105862737,
+      "oracle_rmse": 0.11900544254140027,
+      "oracle_nrmse": 0.41354190542504465,
+      "null_mean_abs_oracle": 0.006810299115329173
+    },
+    ">3": {
+      "n": 7358,
+      "n_nonnull": 4461,
+      "anchor_rmse": 0.7884554314766526,
+      "oracle_rmse": 0.12361121099507759,
+      "oracle_nrmse": 0.1567764087357142,
+      "null_mean_abs_oracle": 0.00859495933555618
+    }
+  },
+  "pooled": {
+    "n": 12150,
+    "n_nonnull": 7152,
+    "anchor_rmse": 0.641440431363555,
+    "oracle_rmse": 0.12013112798063529,
+    "oracle_nrmse": 0.18728337364899825,
+    "null_mean_abs_oracle": 0.007432742827766887
+  }
+}
