@@ -52,6 +52,10 @@ known future covariate gains 13 points of effect-sign accuracy over its univaria
 the full suite, and its level error drops from 0.598 to 0.486. That is the bar any claim
 about interventional training has to clear.
 
+**Added in December 2026.** `../review_runs_2026-12/` holds TabPFN on every episode of the five
+structures where the evaluator adjusts, paired intervals for both models and `NaiveOLS` on the
+same episodes.
+
 ## A dependency pin that matters
 
 `chronos-forecasting` 2.2.2 pins `transformers<5` and `huggingface_hub<1.0`. With

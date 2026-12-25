@@ -1,0 +1,102 @@
+{
+ "suite": "dot-Identifiability-v1",
+ "suite_version": "1.2.0",
+ "status": "exploratory, computed after the runs",
+ "false_effects_by_history": {
+  "structure": "observed_confounder",
+  "threshold": 0.1,
+  "bins": [
+   {
+    "history": [
+     10,
+     30
+    ],
+    "n_episodes": 142,
+    "rate": {
+     "NaiveOLS": 0.6267605633802817,
+     "BackDoorOLS": 0.6971830985915493,
+     "LaggedBackDoorOLS": 0.6901408450704225,
+     "NonlinearBackDoor": 0.676056338028169
+    }
+   },
+   {
+    "history": [
+     31,
+     60
+    ],
+    "n_episodes": 222,
+    "rate": {
+     "NaiveOLS": 0.5180180180180181,
+     "BackDoorOLS": 0.581081081081081,
+     "LaggedBackDoorOLS": 0.5540540540540541,
+     "NonlinearBackDoor": 0.5540540540540541
+    }
+   },
+   {
+    "history": [
+     61,
+     100
+    ],
+    "n_episodes": 300,
+    "rate": {
+     "NaiveOLS": 0.44,
+     "BackDoorOLS": 0.4766666666666667,
+     "LaggedBackDoorOLS": 0.45,
+     "NonlinearBackDoor": 0.45666666666666667
+    }
+   },
+   {
+    "history": [
+     101,
+     150
+    ],
+    "n_episodes": 388,
+    "rate": {
+     "NaiveOLS": 0.42783505154639173,
+     "BackDoorOLS": 0.45103092783505155,
+     "LaggedBackDoorOLS": 0.4381443298969072,
+     "NonlinearBackDoor": 0.4020618556701031
+    }
+   },
+   {
+    "history": [
+     151,
+     189
+    ],
+    "n_episodes": 298,
+    "rate": {
+     "NaiveOLS": 0.3523489932885906,
+     "BackDoorOLS": 0.33557046979865773,
+     "LaggedBackDoorOLS": 0.3389261744966443,
+     "NonlinearBackDoor": 0.29194630872483224
+    }
+   }
+  ]
+ },
+ "intervention_value": {
+  "n_episodes": 12150,
+  "median_distance_in_pre_onset_sd": 3.991160409661687,
+  "share_outside_pre_onset_range": 0.6762139917695473
+ },
+ "level_sign": {
+  "TabPFN 2.6": {
+   "n_scored": 5696,
+   "with_value": 0.7154143452644348,
+   "without_value": 0.7066362500190735,
+   "difference": 0.008778095245361328
+  },
+  "Chronos-2": {
+   "n_scored": 10235,
+   "with_value": 0.7271128296852112,
+   "without_value": 0.6959452629089355,
+   "difference": 0.031167566776275635
+  }
+ },
+ "versions": {
+  "code_commit": "fd470d5f4f8c6d7e613621568a8f34ac6fb8b065",
+  "python": "3.14.4",
+  "numpy": "2.4.2",
+  "torch": "2.10.0",
+  "pandas": "3.0.1"
+ }
+}

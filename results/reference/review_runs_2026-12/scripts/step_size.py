@@ -22,7 +22,10 @@ from __future__ import annotations
 
 import argparse
 import copy
+import math
+import pickle
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -32,7 +35,7 @@ import yaml
 from common import BOOT_SEED, N_BOOT, OUT, RECORDS, ROOT, _ci, provenance, sign_correct, write_json
 
 from dotime import baselines
-from dotime._build import build_suite, episode_specs, make_episode
+from dotime._build import episode_specs, make_episode
 from dotime.benchmarks import Episode, load_benchmark
 from dotime.evaluation import query_obs_levels
 from dotime.qa import target_qa
@@ -47,6 +50,38 @@ FINE = [
     {"name": "jittered", "kind": "jittered", "dt": 1.0, "jitter": 0.5, "num_substeps": 15},
     {"name": "poisson", "kind": "poisson", "rate": 1.0, "max_gap": 4.0, "num_substeps": 40},
 ]
+
+
+def make_chunk(specs: list[dict[str, Any]]) -> bytes:
+    """Build some episodes in a worker process.
+
+    Args:
+        specs: Episode specifications of the release builder.
+
+    Returns:
+        The pickled episodes. Returned as tensors, each of them would hold a
+        memory map in the main process, and a suite needs more of these than a
+        default Linux kernel allows.
+    """
+    return pickle.dumps([make_episode(s) for s in specs])
+
+
+def build(config: dict[str, Any], seed: int, workers: int) -> list[Episode]:
+    """Build a suite with the per-episode seeds of the release builder.
+
+    Args:
+        config: The suite's entry of the release config.
+        seed: The suite's seed.
+        workers: Number of processes. The result does not depend on it.
+
+    Returns:
+        The episodes in suite order.
+    """
+    specs = episode_specs(config, seed, 1.0)
+    size = math.ceil(len(specs) / (8 * workers))
+    chunks = [specs[i : i + size] for i in range(0, len(specs), size)]
+    with ProcessPoolExecutor(workers) as pool:
+        return [ep for part in pool.map(make_chunk, chunks) for ep in pickle.loads(part)]
 
 
 def largest_gap(released: list[Episode], rebuilt: list[Episode]) -> float:
@@ -188,9 +223,6 @@ def main() -> None:
     )
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
-    # The builder returns thousands of small tensors from its workers. The
-    # default strategy keeps a file descriptor open for each of them.
-    torch.multiprocessing.set_sharing_strategy("file_system")
     config = yaml.safe_load(
         (ROOT / "scripts" / "release_config_continuous_irregular.yaml").read_text()
     )["suites"][SUITE]
@@ -202,7 +234,7 @@ def main() -> None:
         specs = episode_specs(config, seed, 1.0)[: args.gate_episodes]
         again = [make_episode(s) for s in specs]
     else:
-        again = build_suite(config, seed, 1.0, args.workers)
+        again = build(config, seed, args.workers)
     worst = largest_gap(released[: len(again)], again)
     print(f"gate: {len(again)} episodes rebuilt, largest difference {worst:.2e}", flush=True)
     assert worst < 1e-3
@@ -230,7 +262,7 @@ def main() -> None:
 
     fine = copy.deepcopy(config)
     fine["schedules"] = FINE
-    rebuilt = build_suite(fine, seed, 1.0, args.workers)
+    rebuilt = build(fine, seed, args.workers)
     print(f"{len(rebuilt)} episodes with fine steps after {time.time() - start:.0f}s", flush=True)
     # The rebuilt episodes must keep the systems: same queries, same values.
     for a, b in zip(released, rebuilt, strict=True):

@@ -1,0 +1,15 @@
+{
+ "suite": "dot-Identifiability-v1",
+ "suite_version": "1.2.0",
+ "n": 12150,
+ "model_id": "amazon/chronos-2",
+ "versions": {
+  "code_commit": "fd470d5f4f8c6d7e613621568a8f34ac6fb8b065",
+  "python": "3.12.13",
+  "numpy": "2.3.5",
+  "torch": "2.10.0+cu128",
+  "chronos-forecasting": "2.2.2",
+  "transformers": "4.57.6",
+  "pandas": "3.0.1"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "source": "GET https://api.github.com/repos/thummd/dotime/activity (repository activity, activity_type push, ref refs/heads/main)",
+ "fetched_at": "2026-12-25T21:34:15+00:00",
+ "note": "GitHub's record of the push that published the registration (fd470d5). The first run started at 2026-12-25T21:10:13Z, 36 seconds later.",
+ "activity": {
+  "id": 56672217549,
+  "node_id": "PSH_kwLOTFyUaM8AAAANMe1pzQ",
+  "before": "50bf14d114e8658a1e69ca44a5ceab4e4a15509c",
+  "after": "fd470d5f4f8c6d7e613621568a8f34ac6fb8b065",
+  "ref": "refs/heads/main",
+  "timestamp": "2026-12-25T21:09:37Z",
+  "activity_type": "push",
+  "actor": {
+   "login": "thummd",
+   "id": 56561142,
+   "node_id": "MDQ6VXNlcjU2NTYxMTQy",
+   "avatar_url": "https://avatars.githubusercontent.com/u/56561142?v=4",
+   "gravatar_id": "",
+   "url": "https://api.github.com/users/thummd",
+   "html_url": "https://github.com/thummd",
+   "followers_url": "https://api.github.com/users/thummd/followers",
+   "following_url": "https://api.github.com/users/thummd/following{/other_user}",
+   "gists_url": "https://api.github.com/users/thummd/gists{/gist_id}",
+   "starred_url": "https://api.github.com/users/thummd/starred{/owner}{/repo}",
+   "subscriptions_url": "https://api.github.com/users/thummd/subscriptions",
+   "organizations_url": "https://api.github.com/users/thummd/orgs",
+   "repos_url": "https://api.github.com/users/thummd/repos",
+   "events_url": "https://api.github.com/users/thummd/events{/privacy}",
+   "received_events_url": "https://api.github.com/users/thummd/received_events",
+   "type": "User",
+   "user_view_type": "public",
+   "site_admin": false
+  }
+ }
+}
