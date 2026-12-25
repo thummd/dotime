@@ -452,9 +452,9 @@ the arms share their noise, both scores are reported (`dir_acc_level`,
 See the {doc}`api` reference for the full `benchmarks`, `baselines`, and
 `evaluation` module documentation.
 
-### Two defaults to change for new work
+### Three defaults to change for new work
 
-The defaults of the package regenerate the archived files. Two of them are not what a new
+The defaults of the package regenerate the archived files. Three of them are not what a new
 benchmark or evaluation should use.
 
 - **New regime-switching data.** Pass `DoTime(config={"regime_canonical_weights": True})`.
@@ -465,6 +465,10 @@ benchmark or evaluation should use.
   `dotime-eval-reference`. One third of the queries target the treated variable, and inside
   the window that target equals the intervention value. An estimator that copies the value
   then looks accurate.
+- **New continuous-time data.** Give every schedule Euler steps of at most 0.1. A `regular`
+  schedule takes one step of 1.0 per observation, which is a poor approximation of the
+  stochastic differential equation. The entry `{kind: jittered, dt: 1.0, jitter: 0.0,
+  num_substeps: 10}` observes the same grid with steps of 0.1 (see *Irregular grids* below).
 
 ### The sign of an estimator's own contrast
 
@@ -616,6 +620,14 @@ amplitudes (median max |x| 2.65 against 1.7) and more persistent effects (41% of
 queries see a zero effect, against 52 to 54%). The regular grid integrated with
 sub-steps matches the irregular thirds, so a `jittered` entry with `jitter: 0`
 and `num_substeps: 2` isolates the effect of the grid.
+
+**The step size explains the gap between the grids.** On the released files `NaiveOLS`
+reaches an effect-sign accuracy of 0.53 on the regular, 0.61 on the jittered and 0.65 on the
+Poisson grid. The 9,999 episodes were rebuilt with the same seeds and steps of at most 0.1.
+The three accuracies are then 0.72, 0.71 and 0.71. The lead of the Poisson over the regular
+grid shrinks by 11.7 points (95% interval 4.2 to 19.2). The rebuilt episodes are not a
+released suite. The configuration and the scores are in
+`results/reference/review_runs_2026-12/`.
 
 VAR-OLS, BackDoorOLS and Chronos read the rows of `x_obs` as equally spaced
 steps and ignore `obs_times`. On the irregular thirds their scores therefore

@@ -23,8 +23,14 @@ All notable changes to `dotime` are documented here. The format follows
   estimator, over several history lengths, and prints a path that a set leaves open. The
   shipped regression of the outcome on the mediator leaves a path through the mediator of
   the previous step open. `tests/test_adjustment_set_audit.py` pins the verdicts.
-- `docs/benchmarks.md` names two defaults that new work should change
-  (`regime_canonical_weights` and `--exclude-self-queries`) and describes the contrast sign.
+- `results/reference/review_runs_2026-12/`: six runs with rules that were published first.
+  TabPFN 2.6 and Chronos-2 on all episodes of `dot-Identifiability-v1` 1.2.0, the front-door
+  regression with the lagged mediator, a nonlinear back-door regression, the transfer model
+  on synthetic data, its warfarin error without the subject's own scale, and
+  `dot-ContinuousIrregular-v1` rebuilt with fine Euler steps.
+- `docs/benchmarks.md` names three defaults that new work should change
+  (`regime_canonical_weights`, `--exclude-self-queries` and the Euler step of the
+  continuous-time generator) and describes the contrast sign.
 
 ### Changed
 - `docs/benchmarks.md` notes that the released manifest of `dot-ContinuousIrregular-v1`
