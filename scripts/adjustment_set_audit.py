@@ -14,6 +14,12 @@ over three time slices, places the onset at the middle slice, and checks
 d-separation with the edges out of the treatment removed, which is the graphical
 form of the back-door criterion.
 
+The front-door estimator multiplies two regression coefficients, so each of its
+regressions needs a valid set of its own. The script checks both, for the shipped
+regressors and with the lagged mediator added, and names a path that a set leaves
+open. A short history can hide such a path, so these checks repeat over several
+numbers of slices before the onset.
+
 Run with the development environment::
 
     python scripts/adjustment_set_audit.py
@@ -24,10 +30,12 @@ audit never touches an RNG stream.
 
 from __future__ import annotations
 
+from itertools import pairwise
+
 import networkx as nx
 import numpy as np
 
-from dotime.baselines import _back_door_columns, _canonical_summary_graph
+from dotime.baselines import _back_door_columns, _canonical_summary_graph, _front_door_columns
 from dotime.extended import TSCMPrior
 from dotime.tscm_sampler import TSCMStructure
 
@@ -44,6 +52,8 @@ STRUCTURES = (
 )
 ONSET = 1
 SLICES = 3
+# Numbers of slices before the onset over which the front-door checks repeat.
+HISTORIES = (1, 2, 3, 4)
 
 
 def unroll(dag, topo: list[str], slices: int = SLICES) -> nx.DiGraph:
@@ -124,6 +134,105 @@ def instrument_checks(graph: nx.DiGraph, conditioning: set[str]) -> tuple[bool, 
     return relevant, excluded
 
 
+def open_back_door_path(
+    graph: nx.DiGraph, treatment: str, outcome: str, adjust: set[str]
+) -> list[str] | None:
+    """Find a shortest back-door path that an adjustment set leaves open.
+
+    A failed criterion says that some path is open but not which one. The path
+    is what a reader can check by hand, so the audit prints it.
+
+    Args:
+        graph: Unrolled graph from :func:`unroll`.
+        treatment: Node name of the treatment.
+        outcome: Node name of the outcome.
+        adjust: Node names of the adjustment set.
+
+    Returns:
+        The nodes of the path from ``treatment`` to ``outcome``, or ``None`` when
+        the set blocks every back-door path.
+
+    Raises:
+        nx.NodeNotFound: If a named node is not in the graph.
+    """
+    if is_back_door_set(graph, treatment, outcome, adjust):
+        return None
+    pruned = graph.copy()
+    pruned.remove_edges_from(list(graph.out_edges(treatment)))
+    # A collider is open when it, or a descendant of it, is adjusted for.
+    opened = set(adjust).union(*(nx.ancestors(pruned, z) for z in adjust))
+    skeleton = pruned.to_undirected(as_view=True)
+    for path in nx.shortest_simple_paths(nx.Graph(skeleton), treatment, outcome):
+        steps = zip(path, path[1:], path[2:], strict=False)
+        if all(
+            (node in opened)
+            if pruned.has_edge(left, node) and pruned.has_edge(right, node)
+            else (node not in adjust)
+            for left, node, right in steps
+        ):
+            return path
+    raise AssertionError("d-separation failed without an open path")
+
+
+def draw_path(graph: nx.DiGraph, path: list[str], onset: int) -> str:
+    """Write a path with its arrows and with times relative to the onset ``T``.
+
+    Args:
+        graph: Unrolled graph that holds the path.
+        path: Node names such as ``"M3"``.
+        onset: Slice of the onset.
+
+    Returns:
+        Text such as ``"M_T <- M_T-1 <- A_T-1"``.
+    """
+
+    def name(node: str) -> str:
+        lag = onset - int(node[1:])
+        return f"{node[0]}_T" + (f"-{lag}" if lag > 0 else f"+{-lag}" if lag < 0 else "")
+
+    text = name(path[0])
+    for u, v in pairwise(path):
+        text += (" -> " if graph.has_edge(u, v) else " <- ") + name(v)
+    return text
+
+
+def front_door_checks(dag, topo: list[str], histories: tuple[int, ...] = HISTORIES):
+    """Check the adjustment sets of the two front-door regressions.
+
+    ``FrontDoorOLS`` regresses the mediator on the treatment and its own lag, and
+    the outcome on the mediator, the treatment and the lagged outcome. The
+    product of the two coefficients is the effect only if both sets are valid.
+
+    Args:
+        dag: A :class:`~dotime.tscm_sampler.TemporalDAG` with an observed mediator
+            that responds to the treatment within the step.
+        topo: Variable names in the order of the rows of the lag matrices.
+        histories: Numbers of slices before the onset to check.
+
+    Returns:
+        ``{(regression, set label): (valid, open path or None)}``, where ``valid``
+        holds at every history and the path is that of the shortest history that
+        leaves one open.
+    """
+    sets = {
+        ("M_T on A_T", "{M_T-1}"): ("A", "M", ("M1",)),
+        ("Y_T on M_T", "{A_T, Y_T-1}"): ("M", "Y", ("A0", "Y1")),
+        ("Y_T on M_T", "{A_T, Y_T-1, M_T-1}"): ("M", "Y", ("A0", "Y1", "M1")),
+    }
+    out: dict[tuple[str, str], tuple[bool, str | None]] = {}
+    for key, (cause, effect, adjust) in sets.items():
+        found = None
+        for onset in histories:
+            graph = unroll(dag, topo, onset + 1)
+            nodes = {f"{a[0]}{onset - int(a[1:])}" for a in adjust}
+            path = open_back_door_path(graph, f"{cause}{onset}", f"{effect}{onset}", nodes)
+            if path is not None:
+                found = draw_path(graph, path, onset)
+                break
+        out[key] = (found is None, found)
+    return out
+
+
 def main() -> None:
     """Print the audit for every structure."""
     for structure in STRUCTURES:
@@ -172,6 +281,13 @@ def main() -> None:
                 print(
                     f"  X_T as instrument given {label:18s}: relevant={relevant} excluded={excluded}"
                 )
+        # The mediator structure reaches M one step later, so the contemporaneous
+        # regressions of the front-door estimator do not describe it.
+        if "M" in topo and dag.G_0.has_edge("A", "M"):
+            assert names[_front_door_columns(structure)[3]] == "M"
+            for (regression, adjust_label), (ok, path) in front_door_checks(dag, topo).items():
+                tail = "" if path is None else f", open: {path}"
+                print(f"  front door, {regression} given {adjust_label:20s}: valid={ok}{tail}")
 
 
 if __name__ == "__main__":
