@@ -437,7 +437,7 @@ episode. On the released suites the split is complete:
 
 | Suites | Arms agree before the onset | `"auto"` scores |
 |---|---|---|
-| `dot-Identifiability-v1` 1.1.0 and 1.2.0, `dot-Continuous-v1`, `dot-SeasonalTrend-v1`, `dot-Wide-v1`, `dot-Observed-v1`, `dot-ContinuousIrregular-v1` | in every episode | the effect |
+| `dot-Identifiability-v1` 1.1.0 and 1.2.0, `dot-RegimeSwitch-v1` 1.1.0, `dot-Continuous-v1`, `dot-SeasonalTrend-v1`, `dot-Wide-v1`, `dot-Observed-v1`, `dot-ContinuousIrregular-v1` | in every episode | the effect |
 | `dot-Identifiability-v1` 1.0.0, `dot-RegimeSwitch-v1` 1.0.0, `dot-Generic-100k` 1.0.0 | in no episode | the level, with a logged warning |
 
 On independent-noise twins `y_true - y_obs` adds a second noise draw to the
@@ -451,6 +451,40 @@ the arms share their noise, both scores are reported (`dir_acc_level`,
 
 See the {doc}`api` reference for the full `benchmarks`, `baselines`, and
 `evaluation` module documentation.
+
+### Two defaults to change for new work
+
+The defaults of the package regenerate the archived files. Two of them are not what a new
+benchmark or evaluation should use.
+
+- **New regime-switching data.** Pass `DoTime(config={"regime_canonical_weights": True})`.
+  Without the flag no mechanism of a regime-switching SCM reads its parents, so every
+  variable is independent noise. Add the recommended `hardening`, because most such episodes
+  diverge without it (see *Repaired regime switching* above).
+- **Evaluation on the continuous-time suites.** Pass `--exclude-self-queries` to
+  `dotime-eval-reference`. One third of the queries target the treated variable, and inside
+  the window that target equals the intervention value. An estimator that copies the value
+  then looks accurate.
+
+### The sign of an estimator's own contrast
+
+The effect sign compares `y_pred - y_obs` with `y_true - y_obs`. An estimator that forecasts
+the level from the rows before the onset is therefore also charged for its error on the
+factual level at the query. An estimator may read the whole factual trajectory, the level at
+the query included. If it returns that level plus its own contrast, the score depends on the
+contrast alone.
+
+To separate the two errors, predict twice, at the intervention value and at the factual
+treatment of the onset row, and score the sign of the difference. The records call this
+`contrast_sign_acc`. A difference of zero is an abstention and counts as wrong. The paired
+intervals for the reference estimators are in `results/reference/contrast_sign_2026-12/`.
+
+### Validity of the released files
+
+`results/reference/suite_audit_2026-12/` checks every episode of the seven suites with shared
+noise: the arms agree before the onset, the intervention value sits in the treatment column at
+every listed step, a stored effect equals the difference of the two levels at the query, and
+no hidden variable has a value in the file. No episode of the 72,947 fails.
 
 ## Target QA
 

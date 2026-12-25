@@ -14,6 +14,17 @@ All notable changes to `dotime` are documented here. The format follows
   new shared-noise pairs of the seven structures with a path from the treatment to the
   outcome, 2,502 of the 2,504 exactly-zero effects occur where a rectified activation, ReLU
   or tanh(ReLU), lies on that path.
+- `results/reference/suite_audit_2026-12/`: one audit of every episode of the seven suites
+  with shared noise, hidden variables included. No episode of the 72,947 fails.
+- `results/reference/contrast_sign_2026-12/`: paired intervals for the sign of an
+  estimator's own contrast on `dot-Identifiability-v1` 1.2.0, from the public predictions of
+  the detection-power study.
+- `scripts/adjustment_set_audit.py` also checks the two regressions of the front-door
+  estimator, over several history lengths, and prints a path that a set leaves open. The
+  shipped regression of the outcome on the mediator leaves a path through the mediator of
+  the previous step open. `tests/test_adjustment_set_audit.py` pins the verdicts.
+- `docs/benchmarks.md` names two defaults that new work should change
+  (`regime_canonical_weights` and `--exclude-self-queries`) and describes the contrast sign.
 
 ### Changed
 - `docs/benchmarks.md` notes that the released manifest of `dot-ContinuousIrregular-v1`

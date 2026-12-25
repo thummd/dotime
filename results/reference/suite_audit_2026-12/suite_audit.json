@@ -1,0 +1,195 @@
+{
+ "code_commit": "01d251ae62e7f7214c1e437c8efb91ac1a043a07",
+ "dotime_version": "0.3.0",
+ "value_tolerance": 1e-05,
+ "totals": {
+  "suites": 7,
+  "corruptions_flagged": 6,
+  "episodes": 72947,
+  "hard_interventions": 62939,
+  "episodes_with_effect_field": 52948,
+  "hidden_zero_in_both_arms": 27532,
+  "hidden_absent_from_the_file": 8516,
+  "failed": {}
+ },
+ "suites": {
+  "dot-Identifiability-v1": {
+   "version": "1.2.0",
+   "self_test": {
+    "Change one value of the intervened arm before the onset": [
+     "pre_onset_failed"
+    ],
+    "Store the level as the effect, which is the defect of version 1.0.0": [
+     "effect_identity_failed"
+    ],
+    "Write one value into a hidden column of both arms": [
+     "exposed_failed"
+    ],
+    "Store the factual arm as zeros, as an unflagged divergence would": [
+     "effect_identity_failed",
+     "pre_onset_failed",
+     "zeroed_arm_failed"
+    ]
+   },
+   "n_episodes": 12150,
+   "pre_onset_failed": 0,
+   "zeroed_arm_failed": 0,
+   "hard_interventions": 12150,
+   "hard_steps_checked": 12150,
+   "value_failed": 0,
+   "episodes_with_effect_field": 12150,
+   "effect_identity_failed": 0,
+   "hidden": {
+    "episodes_without_hidden": 6750,
+    "zero_in_both_arms": 5400,
+    "absent_from_the_file": 0,
+    "exposed_failed": 0,
+    "by_structure": {
+     "bow_graph": 1350,
+     "front_door": 1350,
+     "instrumental_variable": 1350,
+     "unobserved_confounder": 1350
+    }
+   }
+  },
+  "dot-RegimeSwitch-v1": {
+   "version": "1.1.0",
+   "self_test": {},
+   "n_episodes": 9999,
+   "pre_onset_failed": 0,
+   "zeroed_arm_failed": 0,
+   "hard_interventions": 4952,
+   "hard_steps_checked": 497870,
+   "value_failed": 0,
+   "episodes_with_effect_field": 0,
+   "effect_identity_failed": 0,
+   "hidden": {
+    "episodes_without_hidden": 9999,
+    "zero_in_both_arms": 0,
+    "absent_from_the_file": 0,
+    "exposed_failed": 0,
+    "by_structure": {}
+   }
+  },
+  "dot-Continuous-v1": {
+   "version": "1.0.0",
+   "self_test": {},
+   "n_episodes": 9999,
+   "pre_onset_failed": 0,
+   "zeroed_arm_failed": 0,
+   "hard_interventions": 9999,
+   "hard_steps_checked": 9999,
+   "value_failed": 0,
+   "episodes_with_effect_field": 9999,
+   "effect_identity_failed": 0,
+   "hidden": {
+    "episodes_without_hidden": 3333,
+    "zero_in_both_arms": 6666,
+    "absent_from_the_file": 0,
+    "exposed_failed": 0,
+    "by_structure": {
+     "front_door": 3333,
+     "instrumental_variable": 3333
+    }
+   }
+  },
+  "dot-SeasonalTrend-v1": {
+   "version": "1.0.0",
+   "self_test": {},
+   "n_episodes": 10000,
+   "pre_onset_failed": 0,
+   "zeroed_arm_failed": 0,
+   "hard_interventions": 10000,
+   "hard_steps_checked": 10000,
+   "value_failed": 0,
+   "episodes_with_effect_field": 10000,
+   "effect_identity_failed": 0,
+   "hidden": {
+    "episodes_without_hidden": 6000,
+    "zero_in_both_arms": 4000,
+    "absent_from_the_file": 0,
+    "exposed_failed": 0,
+    "by_structure": {
+     "back_door+seasonal_hidden": 1000,
+     "back_door+trend_hidden": 1000,
+     "bi_variate+seasonal_hidden": 1000,
+     "bi_variate+trend_hidden": 1000
+    }
+   }
+  },
+  "dot-Wide-v1": {
+   "version": "1.0.0",
+   "self_test": {
+    "Change the treated column at the last listed step, away from the query": [
+     "value_failed"
+    ],
+    "List a removed node among the columns of the file": [
+     "exposed_failed"
+    ]
+   },
+   "n_episodes": 10000,
+   "pre_onset_failed": 0,
+   "zeroed_arm_failed": 0,
+   "hard_interventions": 5039,
+   "hard_steps_checked": 501598,
+   "value_failed": 0,
+   "episodes_with_effect_field": 0,
+   "effect_identity_failed": 0,
+   "hidden": {
+    "episodes_without_hidden": 1484,
+    "zero_in_both_arms": 0,
+    "absent_from_the_file": 8516,
+    "exposed_failed": 0,
+    "by_structure": {
+     "None": 8516
+    }
+   }
+  },
+  "dot-Observed-v1": {
+   "version": "1.0.0",
+   "self_test": {},
+   "n_episodes": 10800,
+   "pre_onset_failed": 0,
+   "zeroed_arm_failed": 0,
+   "hard_interventions": 10800,
+   "hard_steps_checked": 10800,
+   "value_failed": 0,
+   "episodes_with_effect_field": 10800,
+   "effect_identity_failed": 0,
+   "hidden": {
+    "episodes_without_hidden": 6000,
+    "zero_in_both_arms": 4800,
+    "absent_from_the_file": 0,
+    "exposed_failed": 0,
+    "by_structure": {
+     "bow_graph": 1200,
+     "front_door": 1200,
+     "instrumental_variable": 1200,
+     "unobserved_confounder": 1200
+    }
+   }
+  },
+  "dot-ContinuousIrregular-v1": {
+   "version": "1.0.0",
+   "self_test": {},
+   "n_episodes": 9999,
+   "pre_onset_failed": 0,
+   "zeroed_arm_failed": 0,
+   "hard_interventions": 9999,
+   "hard_steps_checked": 9999,
+   "value_failed": 0,
+   "episodes_with_effect_field": 9999,
+   "effect_identity_failed": 0,
+   "hidden": {
+    "episodes_without_hidden": 3333,
+    "zero_in_both_arms": 6666,
+    "absent_from_the_file": 0,
+    "exposed_failed": 0,
+    "by_structure": {
+     "front_door": 3333,
+     "instrumental_variable": 3333
+    }
+   }
+  }
+ }
+}
