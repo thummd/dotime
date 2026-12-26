@@ -10,7 +10,8 @@ Bernoulli mask over a random topological order. The RNG-determining operations
 (the torch→numpy seed bridge, the permutation, the ``triu`` mask, the node
 hiding) are kept faithful so sampled graphs reproduce the published results.
 
-Attribution: Do-PFN (Oossen et al.).
+Attribution: the code repository ``oossen/Do-PFN-prior`` and the paper Do-PFN
+(Robertson et al., 2025).
 """
 
 from __future__ import annotations

@@ -4,8 +4,9 @@ Reimplemented from ``Do-PFN-prior`` (``dopfnprior.scm.simple_mechanism``) so the
 package is self-contained. :class:`~dotime.temporal_mechanism.TemporalMechanism`
 extends this to support lagged parents.
 
-Attribution: Do-PFN (Oossen et al.). RNG-determining operations (the uniform
-``[-1, 1]`` weight/bias initialisation) are kept faithful for reproducibility.
+Attribution: the code repository ``oossen/Do-PFN-prior`` and the paper Do-PFN
+(Robertson et al., 2025). RNG-determining operations (the uniform ``[-1, 1]``
+weight/bias initialisation) are kept faithful for reproducibility.
 """
 
 from __future__ import annotations

@@ -17,6 +17,14 @@ the `evaluation` extra:
 pip install 'dotime[evaluation]'
 ```
 
+**`downloading suites from Hugging Face needs the 'hf' extra`.** `load_benchmark`
+downloads a suite from the Hugging Face Hub on first use. Neither the plain install nor
+`dotime[all]` holds the client for it. Loading a suite needs both extras:
+
+```bash
+pip install 'dotime[hf,evaluation]'
+```
+
 **`The 'gdp' encoder backend requires the optional [gdp] extra`.** The default
 encoder backend is `transformer` and runs on CPU with no extra dependency. The
 `gdp` (GatedDeltaProduct / TempoPFN) backend is GPU-only and needs:

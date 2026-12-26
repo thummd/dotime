@@ -6,7 +6,8 @@ compositions the mechanism prior draws from; plain activations (``tanh``,
 ``relu``, ``sin``, ``cos`` …) live directly in the mechanism modules.
 
 Attribution: the ``tanh(x^2)`` / ``tanh(relu(x))`` mechanism family originates
-with Do-PFN (Oossen et al.).
+with the code repository ``oossen/Do-PFN-prior`` and the paper Do-PFN
+(Robertson et al., 2025).
 """
 
 from __future__ import annotations

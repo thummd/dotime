@@ -619,6 +619,10 @@ class NaiveOLSBaseline:
     as the treatment and the queried variable as the outcome. When the
     pre-intervention window is too short to fit, it falls back to the
     pre-intervention outcome mean.
+
+    It reads the value of a hard intervention only. For a time-varying
+    intervention it plugs in the mean treatment before the onset. A soft
+    intervention stores a shift, which it reads as a level.
     """
 
     name = "NaiveOLS"

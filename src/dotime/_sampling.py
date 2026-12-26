@@ -9,8 +9,9 @@ Attribution
 -----------
 The sampler design (a generator-aware wrapper over :mod:`torch.distributions`,
 the shifted-exponential / log-uniform variants, and the config-driven factory)
-originates with **Do-PFN** (Oossen et al., *Do-PFN: In-Context Learning for
-Causal Effect Estimation*). The random-number-generating operations are kept
+originates with the code repository ``oossen/Do-PFN-prior``. The method is
+**Do-PFN** (Robertson et al., 2025, *Do-PFN: In-Context Learning for Causal
+Effect Estimation*). The random-number-generating operations are kept
 behaviourally faithful so that trajectories sampled with a fixed seed reproduce
 the published TSALM / FMSD numbers; an equivalence test pins this
 (``tests/test_dopfn_equivalence.py``).

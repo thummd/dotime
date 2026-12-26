@@ -34,12 +34,15 @@ estimates interventional effects.
 ## Install
 
 ```bash
-pip install dotime            # core generator + suite loaders (CPU, no GPU needed)
-pip install 'dotime[baselines]'   # classical / Bayesian baselines
-pip install 'dotime[all]'         # everything except dev tooling
+pip install dotime                    # core generator (CPU, no GPU needed)
+pip install 'dotime[hf,evaluation]'   # plus loading and scoring the frozen suites
+pip install 'dotime[baselines]'       # classical / Bayesian baselines
+pip install 'dotime[all]'             # the chamber, baselines and evaluation extras
 ```
 
 Requires Python ≥ 3.10. The core install runs on CPU with no GPU dependency.
+`load_benchmark` needs two extras, `hf` for the download and `evaluation` for the parquet
+files. The extra `all` holds neither `hf` nor `models`.
 
 ## Quickstart
 

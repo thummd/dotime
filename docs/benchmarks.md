@@ -39,10 +39,12 @@ from dotime.benchmarks import load_benchmark
 suite = load_benchmark("dot-Identifiability-v1", version="1.0.0")
 ```
 
-On first access the suite is fetched into `~/.cache/dotime/` — from the Hugging Face
-mirror ([`thummd/dot-*`](https://huggingface.co/thummd)) by default, falling back to the
-Zenodo archive of record (concept DOIs `10.5281/zenodo.20846063`, `.20846073`, `.20845980`,
-`.20845982` for the v1 suites and `10.5281/zenodo.23095147` (dot-Wide-v1), `10.5281/zenodo.23095133` (dot-SeasonalTrend-v1), `10.5281/zenodo.23095116` (dot-Observed-v1), `10.5281/zenodo.23095096` (dot-ContinuousIrregular-v1), each resolving to the latest archived version) — and md5-verified
+The loader and the evaluation scripts need two extras,
+`pip install 'dotime[hf,evaluation]'`. On first access the suite is fetched into
+`~/.cache/dotime/` from its Hugging Face mirror
+([`thummd/dot-*`](https://huggingface.co/thummd)). Every suite has one. The archive of
+record is on Zenodo (concept DOIs `10.5281/zenodo.20846063`, `.20846073`, `.20845980`,
+`.20845982` for the v1 suites and `10.5281/zenodo.23095147` (dot-Wide-v1), `10.5281/zenodo.23095133` (dot-SeasonalTrend-v1), `10.5281/zenodo.23095116` (dot-Observed-v1), `10.5281/zenodo.23095096` (dot-ContinuousIrregular-v1), each resolving to the latest archived version). The files are md5-verified
 against the manifest. Pass `force_download=True` to
 re-fetch. Override the cache with `$DOTIME_CACHE` or `cache_dir=`.
 
@@ -91,6 +93,15 @@ median |`y_true - y_obs`| would be 3.3e-6 and only 13.5% of the queries would
 carry an effect of at least 0.1. At the window's last step the median effect is
 0.48 and 88.5% of the queries carry an effect of at least 0.1, so both the
 level and the effect can be scored.
+
+**The query follows the effect.** The queried variable is the released, untreated
+variable that the intervention moves most at the query row
+(`dotime.benchmarks.episode_from_pair`). `dot-RegimeSwitch-v1` 1.1.0 uses the same
+rule. It holds in all 10 000 and all 9 999 episodes. In `dot-Wide-v1` the queried
+variable has an effect of at least 0.1 in 89.3% of the episodes, and an average
+untreated variable in 35.6%. In `dot-RegimeSwitch-v1` the shares are 78.8% and 46.1%
+(`results/reference/claim_check_2026-12/`). A score on these suites therefore
+describes strongly affected variables and not a random one.
 
 ## Repaired regime switching (dot-RegimeSwitch-v1 1.1.0)
 
@@ -171,8 +182,10 @@ zero.
 **Reference rows.** The estimators of the package do not separate on the
 suite (`results/reference/regime_v1_1/regime_v1_1_cpu.json`). On the 7 876
 queries with an absolute effect of at least 0.1 the pre-onset mean predicts the
-sign of the effect in 62.0%, VAR-OLS in 60.6% and NaiveOLS, which reads the
-intervention value, in 62.8%. Split by the shortest lag from the treatment to
+sign of the effect in 62.0%, VAR-OLS in 60.6% and NaiveOLS in 62.8%. NaiveOLS reads
+the value of the 4 952 hard interventions. A soft intervention stores a shift, which
+NaiveOLS reads as a level (3 002 episodes). For a time-varying intervention it uses
+the mean treatment before the onset (2 045 episodes). Split by the shortest lag from the treatment to
 the query, NaiveOLS leads the mean by 1.3 points at lag zero and not at lag one.
 The oracle scores 1.0, so the room is real, but a contemporaneous linear
 regression is a weak model of an effect that builds up over a window in a
@@ -198,7 +211,7 @@ silently patched**. They are fixed in the generator for any v1.1+ build.
 | Identifiability (1.0.0 and 1.1.0) | every episode is queried at **offset 0** (the onset step); the paper's per-structure offset protocol was used by the model's loaders, not by the release build | with true counterfactuals (1.1.0) the effect at the query is exactly 0 for `mediator`, `observed_confounder`, `unobserved_confounder` and ~1/3 of `front_door`/`confounder_mediator` episodes, so the effect metric is defined only for structures with an instantaneous A→Y edge | filter `|effect| >= 0.1` (done by `direction_accuracy`); a 1.2.0 protocol with path-length offsets is prepared |
 | Identifiability / RegimeSwitch / Generic (1.0.0) | the two arms are **independent noise draws** from the same SCM (interventional twins), so `y_int - y_obs` is not a per-episode counterfactual effect | effect-based analyses on these files score a noisy twin difference | Identifiability and RegimeSwitch share the noise across arms from 1.1.0 on, and the continuous suite always did |
 | RegimeSwitch, Generic-100k (1.0.0) | every regime-switching SCM is **per-variable independent noise**. The builder renamed each regime's nodes to `X0..X{N-1}` but kept the mechanism weights under the old names, so no mechanism reads its parents. This is all 9,999 RegimeSwitch episodes and the 15,041 regime-switching episodes (15.0%) of Generic-100k. In the released RegimeSwitch `x_obs` the median absolute lag-1 autocorrelation is 0.048, 1 of 64,830 variables exceeds 0.3, and the median cross-correlation is 0.048 | these episodes have no temporal or causal structure. An intervention changes only the treated variable, so every other variable, the query target included, has the same distribution in both arms and a true effect of 0 | nothing to recover from v1 data. RegimeSwitch 1.1.0 is rebuilt with the fix. Drop the regime share of Generic-100k with the recipe below. New builds can opt into the fix |
-| Generic-100k (1.0.0) | the nodes that the generic prior drops out (SCM node names `u...`, dropout probability up to 30% per SCM) are released as **visible columns**. 38,816 of the 100,000 episodes (38.8%) hold at least one, and they are 65,847 of the 627,503 released columns (10.5%) | a variable that the generator treats as unobserved is readable, so these episodes do not test robustness to hidden variables | the graph sidecar names the node behind every column (`graph.columns`): drop the columns whose name starts with `u`. `dot-Wide-v1` is the first suite whose build removes them |
+| Generic-100k (1.0.0) | the nodes that the generic prior drops out (SCM node names `u...`, dropout probability up to 30% per SCM) are released as **visible columns**. 38,816 of the 100,000 episodes (38.8%) hold at least one, and they are 65,847 of the 627,503 released columns (10.5%). Both counts are lower bounds. The builder of the regime-switching systems renames every node, so the mark is lost in those 15,041 episodes | a variable that the generator treats as unobserved is readable, so these episodes do not test robustness to hidden variables | the graph sidecar names the node behind every column (`graph.columns`): drop the columns whose name starts with `u`. `dot-Wide-v1` is the first suite whose build removes them. It keeps such a node only where the intervention targets it |
 
 `x_int`, `y_true`, `query_target`, and `intervention_*` are correct and mutually
 consistent in all four v1 suites, apart from the zeroed (diverged) episodes in the
@@ -505,7 +518,8 @@ The arms of a query are
 For each arm the report records the query count, the non-finite count, the nonzero
 fraction, the mean, the variance and the largest magnitude, pooled and per structure
 (per regime density for `dot-RegimeSwitch-v1`). Both level arms must be finite, have
-a positive variance and be nonzero on at least half of the queries. When a run
+a positive variance and be nonzero on at least half of the queries. The mean is logged
+and not asserted. When a run
 scores or trains on the effect, the effect must be nonzero on at least 5% of the
 queries that can carry one. A query cannot carry an effect when its structure's DAG
 has no directed path from `A` to `Y` (`observed_confounder`, `unobserved_confounder`),
@@ -719,7 +733,9 @@ same seeds and shared-noise pairs, with `mediator` queried at offset 1). The
 design crosses measurement {`none`, `snr10`, `snr3`} with missingness {`none`,
 `mcar10`, `block`, `mnar`}, which gives 12 cells × 9 structures × 100 = 10,800
 rows in cell-major order. The `none+none` cell reproduces the latent episodes
-exactly, and `latent_row` points each row at its latent episode. Built from
+exactly, and `latent_row` points each row at its latent episode. The suite therefore
+holds 900 distinct latent episodes, each seen in 12 cells, and all of them are also in
+`dot-Identifiability-v1` 1.2.0. Resample latent episodes and not rows for an interval. Built from
 this config, the suite has 9.9% (`mcar10`), 6.5% (`block`) and 12.7% (`mnar`)
 of the cells of its observed columns missing, and realized signal-to-noise
 ratios of 10.0 (`snr10`) and 3.0 (`snr3`).
@@ -762,10 +778,22 @@ config under `scripts/`, with one deterministic seed per episode and without an
 accelerator. The manifest of a suite records the hash of its config and the package version
 of the build. The builds date from June to November 2026.
 
+**Draws that are repeated.** Some draws are repeated until a condition holds, so the episodes
+are not plain draws from the prior.
+
+- A random graph of the generic prior is redrawn until it has two visible nodes or more and
+  its last visible node has a parent and a child (`dotime._graph_builder`).
+- A pair of a named structure is redrawn, up to 20 times, until every value of both arms
+  lies below 10 in magnitude (`ExtendedDoTime.generate_sample`).
+- A diverged pair is redrawn in every discrete-time version after the first release.
+  `dot-RegimeSwitch-v1` 1.1.0 also redraws a pair with a value above 50 in magnitude.
+- The continuous-time generator repeats nothing. It starts at zero and has no burn-in, no
+  clipping and no divergence check.
+
 **Preprocessing and labelling.** There is none beyond generation. Values are on the raw
 scale. The label is the simulated interventional outcome, and no person annotated it. A
 diverged episode is zeroed without a flag in the suites of the first release and resampled
-in every version released since. Builds and benchmark runs assert the statistics of their
+in every discrete-time version released since. Builds and benchmark runs assert the statistics of their
 targets (*Target QA* above).
 
 **Uses.** The suites are meant for the training and evaluation of models that estimate

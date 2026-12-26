@@ -28,11 +28,15 @@ troubleshoot
 ## Install
 
 ```bash
-pip install dotime              # core generator + suite loaders (CPU)
-pip install 'dotime[baselines]' # classical / Bayesian baselines
-pip install 'dotime[models]'    # the Do-Over-Time-PFN model
-pip install 'dotime[all]'       # everything except dev tooling
+pip install dotime                  # core generator (CPU)
+pip install 'dotime[hf,evaluation]' # plus loading and scoring the frozen suites
+pip install 'dotime[baselines]'     # classical / Bayesian baselines
+pip install 'dotime[models]'        # the Do-Over-Time-PFN model
+pip install 'dotime[all]'           # the chamber, baselines and evaluation extras
 ```
+
+`load_benchmark` needs two extras, `hf` for the download and `evaluation` for the parquet
+files. The extra `all` holds neither `hf` nor `models`.
 
 ## Quickstart
 

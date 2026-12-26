@@ -40,19 +40,17 @@ for batch in loader:
 
 ## 3. Load a frozen benchmark
 
+Loading a suite needs the extras `hf` (download) and `evaluation` (parquet files):
+
+```bash
+pip install 'dotime[hf,evaluation]'
+```
+
 ```python
 from dotime.benchmarks import load_benchmark
 
 suite = load_benchmark("dot-Identifiability-v1")
-print(suite)
-
-# dot-Identifiability-v1
-# dot-Identifiability-v1
-#   8 structures (back_door, observed_confounder, confounder_mediator,
-#                 front_door, mediator, instrumental_variable,
-#                 bi_variate, unobserved_confounder)
-#   1 350 episodes per structure
-#   T = 200, N_max = 10
+print(suite)  # dot-Identifiability-v1 (v1.2.0): 12150 episodes, 9 structures
 ```
 
 ## 4. Evaluate a baseline

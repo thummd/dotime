@@ -31,6 +31,16 @@ All notable changes to `dotime` are documented here. The format follows
 - `docs/benchmarks.md` names three defaults that new work should change
   (`regime_canonical_weights`, `--exclude-self-queries` and the Euler step of the
   continuous-time generator) and describes the contrast sign.
+- `results/reference/claim_check_2026-12/`: five statements of the paper recomputed from
+  stored results and released files. The registered tests of the PFN split by trained
+  structure, the interval of prediction P5 with many resamples, the effect error where
+  `do-SVAR` abstains, the size of the generic graphs that survive the retries, and the rule
+  that picks the query of `dot-Wide-v1` and `dot-RegimeSwitch-v1`.
+- `results/reference/transfer/input_controls.json` with its script: the mean of the input
+  rows reaches the published lift of the wind tunnel probe, and a falling straight line
+  reaches a mean correlation of 0.88 on the warfarin probe.
+- `docs/benchmarks.md` lists the draws that a build repeats until a condition holds, and
+  says that the query of the two larger suites follows the largest effect.
 
 ### Changed
 - `docs/benchmarks.md` notes that the released manifest of `dot-ContinuousIrregular-v1`
@@ -38,8 +48,21 @@ All notable changes to `dotime` are documented here. The format follows
   noise. The field was the default of the build script, the continuous-time generator does
   not read it, and the evaluation scripts measure the pairing on the episodes.
 - The erratum table of `docs/benchmarks.md` lists the nodes that the generic prior drops
-  out and that `dot-Generic-100k` 1.0.0 releases as visible columns. 38,816 of the 100,000
-  episodes hold at least one, counted from the graph sidecar of the suite.
+  out and that `dot-Generic-100k` 1.0.0 releases as visible columns. At least 38,816 of the
+  100,000 episodes hold one, counted from the graph sidecar of the suite. The sidecar loses
+  the marks of the regime-switching episodes.
+- The installation notes name the extras that `load_benchmark` and the evaluation scripts
+  need, `dotime[hf,evaluation]`. The plain install and `dotime[all]` cannot load a suite.
+- `scripts/fig_effect_decay.py` follows the outcome of an episode and not its queried
+  variable, which is the confounder in 238 of the 523 episodes of the figure. The mean effect
+  at its peak is 1.02 standard deviations instead of 0.58.
+- The docstring of `NaiveOLSBaseline` says how it reads soft and time-varying interventions.
+  Four docstrings credit the ported prior code and the Do-PFN paper by their authors.
+- The audit of the suites no longer says that the prior of `dot-RegimeSwitch-v1` has no
+  hidden variable. The builder of the regime-switching systems loses the marks.
+- The record of the detection-power study notes that the lower end of the interval of P5
+  depends on the bootstrap seed, and that `do-SVAR` leads the pooled effect error through
+  its abstentions.
 
 ### Fixed
 - The manifest of a continuous-time suite records `pair_mode: counterfactual`.
