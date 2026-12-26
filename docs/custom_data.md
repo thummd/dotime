@@ -46,6 +46,8 @@ episode = Episode(
 )
 ```
 
+`values` takes a number of any type, so an element of your own arrays works as it is.
+
 `y_true` is the interventional outcome at the query — on real data you only
 have this when the intervention actually happened (an experiment, an A/B test,
 a policy change). Without it you can still get predictions, but not metrics.

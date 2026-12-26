@@ -47,6 +47,7 @@ from dotime.evaluation import (
     describe_dir_target,
     resolve_dir_target,
 )
+from dotime.interventions import scalar_do_value
 from dotime.qa import target_qa
 from dotime.reference._realignment import (
     load_realignment,
@@ -86,10 +87,7 @@ def _series(ep):
     y = int(ep.query_target[0])
     onset = min(ep.intervention.times) if ep.intervention.times else t_len
     fit_end = max(2, min(onset, t_len))
-    a_val = (
-        float(ep.intervention.values) if isinstance(ep.intervention.values, (int, float)) else None
-    )
-    return x, n, a, y, fit_end, a_val
+    return x, n, a, y, fit_end, scalar_do_value(ep.intervention.values)
 
 
 def _mean_pred(ep):

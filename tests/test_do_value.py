@@ -23,6 +23,7 @@ from dotime.interventions import (
     StepIntervention,
     scalar_do_value,
 )
+from dotime.reference import chronos, pfn, tabpfn
 
 ONSET = 399
 DO_VALUE = 5.0
@@ -52,6 +53,37 @@ REGRESSIONS = [
     ("LaggedBackDoorOLS-L3", "back_door", 3),
     ("IV2SLS", "instrumental_variable", 0),
 ]
+
+
+def _actuator_held_for_chronos(episode: Episode) -> float:
+    """Treatment level on the future rows that Chronos-2 receives.
+
+    Args:
+        episode: The episode to prepare.
+
+    Returns:
+        The level, which is the same on every future row.
+    """
+    pytest.importorskip("pandas")
+    _context, future, _horizon = chronos._episode_frames(episode, True)
+    return float(future["actuator"].iloc[-1])
+
+
+# The do-value that each model receives, read back from its prepared input, and
+# what stands in for a time-varying intervention. ``None`` lets the TabPFN
+# evaluator predict the pre-onset mean.
+ADAPTERS = {
+    "DoOverTimePFN": (
+        lambda ep: float(baselines._episode_to_batch(ep, 3, "cpu")["intervention_value"]),
+        0.0,
+    ),
+    "dotime-eval-pfn": (
+        lambda ep: float(pfn.episode_to_batch_interp(ep, 3, "cpu")["intervention_value"]),
+        0.0,
+    ),
+    "dotime-eval-chronos": (_actuator_held_for_chronos, "mean"),
+    "dotime-eval-tabpfn": (lambda ep: tabpfn._series(ep)[-1], None),
+}
 
 
 def _episode(structure: str, values: object) -> Episode:
@@ -145,3 +177,26 @@ def test_regressions_reject_a_do_value_that_is_no_number(
     """A value that cannot be read raises instead of turning into the mean treatment."""
     with pytest.raises(TypeError, match="intervention value"):
         baselines.get(name).predict(_episode(structure, values))
+
+
+@pytest.mark.parametrize("convert", NUMBER_TYPES.values(), ids=NUMBER_TYPES.keys())
+@pytest.mark.parametrize("adapter", ADAPTERS)
+def test_model_adapters_read_a_do_value_of_any_number_type(adapter: str, convert: Callable) -> None:
+    """The models receive the do-value too, whatever type carries it."""
+    received, _stand_in = ADAPTERS[adapter]
+    expected = received(_episode("back_door", DO_VALUE))
+    # The stand-ins are 0, the mean treatment (about 0) and None.
+    assert expected > 1.0
+    assert received(_episode("back_door", convert(DO_VALUE))) == expected
+
+
+@pytest.mark.parametrize("values", TIME_VARYING.values(), ids=TIME_VARYING.keys())
+@pytest.mark.parametrize("adapter", ADAPTERS)
+def test_model_adapters_keep_their_stand_in_for_a_time_varying_intervention(
+    adapter: str, values: object
+) -> None:
+    """Published rows on time-varying interventions rest on these stand-ins."""
+    received, stand_in = ADAPTERS[adapter]
+    if stand_in == "mean":
+        stand_in = pytest.approx(_mean_treatment("back_door", 0), abs=1e-6)
+    assert received(_episode("back_door", values)) == stand_in

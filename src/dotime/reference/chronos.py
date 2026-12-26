@@ -43,6 +43,7 @@ from dotime.evaluation import (
     describe_dir_target,
     resolve_dir_target,
 )
+from dotime.interventions import scalar_do_value
 from dotime.qa import target_qa
 from dotime.reference._realignment import (
     load_realignment,
@@ -77,11 +78,8 @@ def _episode_frames(ep, use_covariate):
     # encoding: a bare fraction cannot tell index / T from index / (T - 1).
     q_idx = min(max(int(ep.query_time_idx[0]), onset), t_len - 1)
     horizon = q_idx - onset + 1
-    a_val = (
-        float(ep.intervention.values)
-        if isinstance(ep.intervention.values, (int, float))
-        else float(x[:onset, a].mean())
-    )
+    value = scalar_do_value(ep.intervention.values)
+    a_val = float(x[:onset, a].mean()) if value is None else value
 
     ctx = {
         "item_id": "ep",

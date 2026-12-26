@@ -48,6 +48,7 @@ from dotime.evaluation import (
     query_obs_levels,
     resolve_dir_target,
 )
+from dotime.interventions import scalar_do_value
 from dotime.qa import target_qa
 from dotime.reference._realignment import (
     load_realignment,
@@ -95,8 +96,8 @@ def episode_to_batch_interp(episode, n_max, device, observational=False, convent
     var_mask = torch.zeros(n_max)
     var_mask[:n] = 1.0
 
-    raw_value = episode.intervention.values
-    raw_value = float(raw_value) if isinstance(raw_value, (int, float)) else 0.0
+    value = scalar_do_value(episode.intervention.values)
+    raw_value = 0.0 if value is None else value
     pre = x_obs[:onset, int_target] if onset > 0 else x_obs[:, int_target]
     centred = bool((convention or {}).get("center_intervention_value", False))
     pre_sd = float(pre.std().item()) if pre.numel() > 1 else 1.0

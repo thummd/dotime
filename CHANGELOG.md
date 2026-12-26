@@ -95,6 +95,10 @@ All notable changes to `dotime` are documented here. The format follows
   `dotime.interventions.scalar_do_value` now reads the value. A value that is no number,
   array, tensor or callable raises a `TypeError`. The released suites store Python numbers
   and time-varying profiles only, so no published result changes.
+- The `DoOverTimePFN` baseline and the evaluators `dotime-eval-pfn`, `dotime-eval-chronos`
+  and `dotime-eval-tabpfn` read the do-value the same way. For other number types the first
+  two passed 0 to the model, the third held the mean treatment, and the last one predicted
+  the mean outcome.
 
 ## [0.3.0] - 2026-11-26
 

@@ -797,8 +797,8 @@ def _episode_to_batch(episode: Episode, n_max: int, device: str) -> dict:
     var_mask = torch.zeros(n_max)
     var_mask[:n] = 1.0
 
-    raw_value = episode.intervention.values
-    raw_value = float(raw_value) if isinstance(raw_value, (int, float)) else 0.0
+    value = scalar_do_value(episode.intervention.values)
+    raw_value = 0.0 if value is None else value
     pre = x_obs[:onset, int_target] if onset > 0 else x_obs[:, int_target]
     int_value_norm = raw_value / max(float(pre.std().item()) if pre.numel() > 1 else 1.0, 1e-4)
 
