@@ -1,0 +1,66 @@
+{
+ "chamber": {
+  "episodes": 200,
+  "queries": 3800,
+  "history_rows": 50,
+  "last_value_rmse": 1264.7748646058803,
+  "history_mean": {
+   "rmse": 660.0509769085648,
+   "lift": 0.47812769261963073,
+   "level_error": -0.11331989777271201
+  },
+  "model": {
+   "rmse_mean": 660.8347534179687,
+   "lift_mean": 0.4775079961571713,
+   "level_error": -0.11454108030233445
+  },
+  "model_level_against_history_mean": [
+   {
+    "seed": 0,
+    "correlation": 0.9999078755073172,
+    "offset_mean": -1.1059187713623044,
+    "offset_sd": 0.322137000909941
+   },
+   {
+    "seed": 1,
+    "correlation": 0.9990178567810057,
+    "offset_mean": 24.177305105590822,
+    "offset_sd": 1.070158301170085
+   },
+   {
+    "seed": 2,
+    "correlation": 0.9999826988393754,
+    "offset_mean": -7.297168161010742,
+    "offset_sd": 0.15846241934238758
+   },
+   {
+    "seed": 3,
+    "correlation": 0.9997143612650496,
+    "offset_mean": -22.14162799987793,
+    "offset_sd": 0.614003437053936
+   },
+   {
+    "seed": 4,
+    "correlation": 0.9998343862765371,
+    "offset_mean": -4.183375436401366,
+    "offset_sd": 0.4340298542775259
+   }
+  ]
+ },
+ "warfarin": {
+  "subjects": 32,
+  "measurements": 247,
+  "falling_line": {
+   "pearson_mean": 0.8780332073740382,
+   "pearson_min": 0.3436078456302571,
+   "positive": 32
+  },
+  "model_pearson_mean": [
+   0.8774240317667568,
+   0.856383119364148,
+   0.8858383336467465,
+   -0.8745032457254948,
+   0.7227754474894921
+  ]
+ }
+}

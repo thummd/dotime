@@ -22,7 +22,7 @@ No episode fails a check.
 | `dot-Continuous-v1` | 1.0.0 | 9,999 | 9,999 | 9,999 | 9,999 | Zero in both arms, 6,666 |
 | `dot-ContinuousIrregular-v1` | 1.0.0 | 9,999 | 9,999 | 9,999 | 9,999 | Zero in both arms, 6,666 |
 | `dot-Wide-v1` | 1.0.0 | 10,000 | 5,039 | 501,598 | None | Not in the file, 8,516 |
-| `dot-RegimeSwitch-v1` | 1.1.0 | 9,999 | 4,952 | 497,870 | None | The prior has none |
+| `dot-RegimeSwitch-v1` | 1.1.0 | 9,999 | 4,952 | 497,870 | None | None recorded, see below |
 | All | | 72,947 | 62,939 | | 52,948 | 27,532 zero, 8,516 absent |
 
 Reading the columns:
@@ -35,6 +35,12 @@ Reading the columns:
   that the graph stored with the episode says the same. The statement is about the value columns.
   The metadata of an episode may still name a hidden variable, for example the driver of
   `dot-SeasonalTrend-v1`.
+- **`dot-RegimeSwitch-v1` records no hidden variable.** *Corrected on 2026-12-26.* The table said
+  that the prior has none. The prior does mark nodes of each regime graph as hidden, with a
+  probability of up to 30%. The builder of the regime-switching systems then renames every node and
+  loses the marks (`regime_switching_builder.py`), so the suite releases those nodes as ordinary
+  columns. The audit compares the files with the recorded variables only and cannot see this. The
+  counts are unchanged.
 
 An audit without a failure is only informative if it can fail. Before the counts, the script
 corrupts one valid episode once per check, and the check must notice it. The six corruptions and the

@@ -1,0 +1,114 @@
+# Five statements checked against stored results (December 2026)
+
+A check of the paper against this repository found five statements that no record held on its
+own. This folder recomputes them. Nothing is simulated or trained.
+
+| File | Contents |
+|---|---|
+| `scripts/claim_check.py` | Sections 1 to 4, from files of this repository. It first reproduces the stored value next to each new one |
+| `claim_check.json` | Its output |
+| `scripts/query_rule.py` | Section 5, from the released files of two suites |
+| `query_rule.json` | Its output |
+
+**Exploratory.** No prediction was registered for these checks. Each script takes less than a
+minute:
+
+```bash
+PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/claim_check.py
+PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/query_rule.py
+```
+
+## 1. The registered tests by trained structure
+
+The three registered tests of the Do-Over-Time PFN score six structures. The models train on
+three of them, `back_door`, `front_door` and `instrumental_variable`. The gain of the two later
+tests comes mostly from these three.
+
+| Test | Structures | Scored | Value visible | Value withheld | Difference in points |
+|---|---|---|---|---|---|
+| Re-test (`prereg_2026-09`) | All six | 3,528 | 0.538 | 0.544 | -0.7 [-1.2, -0.1] |
+| | Trained | 1,997 | 0.540 | 0.544 | -0.4 [-1.5, +0.7] |
+| | Not trained | 1,531 | 0.535 | 0.545 | -1.0 [-2.0, +0.0] |
+| First later test (`prereg_2026-11`) | All six | 3,528 | 0.653 | 0.526 | +12.6 [+10.3, +15.0] |
+| | Trained | 1,997 | 0.731 | 0.524 | +20.6 [+18.7, +22.5] |
+| | Not trained | 1,531 | 0.551 | 0.529 | +2.2 [-3.9, +8.3] |
+| Second later test (`prereg_2026-10_s15`) | All six | 3,528 | 0.662 | 0.527 | +13.5 [+12.0, +15.1] |
+| | Trained | 1,997 | 0.747 | 0.529 | +21.8 [+19.9, +23.7] |
+| | Not trained | 1,531 | 0.551 | 0.524 | +2.7 [-0.2, +5.6] |
+
+The accuracies are means over three seeds. The interval runs between the outer ends of the
+seed interval and the episode bootstrap, as in the registered labels. The registered analyses
+store the rows for all six and for the trained structures. The rows for the other three are new.
+
+## 2. The interval of prediction P5
+
+P5 of `detection_power_2026-10` says that an unobserved confounder costs `NaiveOLS` accuracy.
+`NaiveOLS` finds the sign of 718 of 846 effects on `bi_variate` and of 674 of 828 on
+`bow_graph`, a loss of 3.5 points.
+
+| Interval | Lower end | Upper end |
+|---|---|---|
+| Registered, 2,000 resamples and one fixed seed | +0.10 | 7.06 |
+| 400,000 resamples | -0.12 | 7.06 |
+| Wald | -0.12 | 7.05 |
+
+The registered rule asks for an interval above zero, and the registered seed gives one. Only
+17% of 2,000 other seeds do. P5 stays confirmed under its rule, but the lower end is zero within
+the error of the bootstrap. Read the loss as 3.5 points with an interval from about 0 to 7.1.
+
+## 3. Where `do-SVAR` abstains
+
+`do-SVAR` returns the mean before the onset when the history is too short for its regression.
+It does so in 1,747 of 12,150 episodes, all with an onset at step 50 or earlier. Its contrast is
+then zero. The table gives the RMSE of the effect.
+
+| Estimator | All episodes | `do-SVAR` fits | `do-SVAR` abstains |
+|---|---|---|---|
+| `do-SVAR` | 0.400 | 0.391 | 0.449 |
+| `GraphRouter` | 0.434 | 0.376 | 0.685 |
+| `NaiveOLS` | 0.421 | 0.376 | 0.624 |
+| `NaiveOLS` with the same abstentions | 0.387 | 0.376 | 0.449 |
+| Effect of zero | 0.492 | 0.499 | 0.449 |
+
+The lowest pooled error of `do-SVAR` therefore comes from its abstentions. Where it fits its
+model, the unadjusted regression has the lower error. On short histories an estimate of zero is
+better than an unstable regression.
+
+## 4. The size of the surviving graphs
+
+`audit_2026-09/half_diverged_scaling.json` stores 1,000 generic episodes at `N_max = 60` and
+`K_max = 8`. An arm diverges in 657 of them at the first attempt and in 187 after three retries.
+
+| Episodes | Count | Median number of variables |
+|---|---|---|
+| First attempt | 1,000 | 28 |
+| Last attempt | 1,000 | 13 |
+| Survivors, last attempt without a diverged arm | 813 | 8 |
+
+The stored `N_median` of 13 covers all 1,000 last attempts, the diverged ones included. The
+survivors are smaller still. Retries therefore select small graphs.
+
+## 5. The query of the two larger suites
+
+`dot-Wide-v1` and `dot-RegimeSwitch-v1` 1.1.0 query the untreated variable that the intervention
+moves most at the last step of its window. Every episode of the released files follows this rule.
+The rule raises the share of queries with an absolute effect of at least 0.1.
+
+| Suite | Episodes | Follow the rule | Queried variable | Average untreated variable |
+|---|---|---|---|---|
+| `dot-Wide-v1` 1.0.0 | 10,000 | 10,000 | 89.3% | 35.6% |
+| `dot-RegimeSwitch-v1` 1.1.0 | 9,999 | 9,999 | 78.8% | 46.1% |
+
+A score on these suites describes strongly affected variables and not a random one. In 625
+episodes of `dot-RegimeSwitch-v1` only one variable is untreated, so there is no choice.
+
+## Gates
+
+`claim_check.py` stops without writing if a stored value is not reproduced:
+
+- The pooled and the trained difference of each registered test, with the bootstrap interval.
+- The loss of P5 and its two sample sizes.
+- The two stored medians and the number of diverged episodes.
+
+Both scripts log the target statistics of both arms and stop if an arm is not finite, does not
+vary, or is zero on more than half of the queries.

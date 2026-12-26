@@ -290,6 +290,9 @@ numbers equal the preview that was written down before this run.
 Graded outcomes on 1.2.0:
 
 - Confirmed: P1, P2, P4, P5, E1, E2, S1 and O1.
+  *Note added 2026-12-26.* P5 rests on an interval next to zero. NaiveOLS loses 3.5 points from
+  `bi_variate` to `bow_graph`. The registered bootstrap seed gives an interval from 0.1 to 7.1,
+  and 400,000 resamples give one from -0.1 to 7.1 (`../claim_check_2026-12/`).
 - **P3 is not confirmed.** It fails only on `mediator`, the anticipated exception E1.
   There the router's contemporaneous NaiveOLS scores 0.536 against do-SVAR's 0.701, a
   gap of -0.165 [-0.219, -0.111].
@@ -316,6 +319,11 @@ Effect-sign accuracy of the estimators that were missing or new:
 
 On `unobserved_confounder`, NaiveOLS calls a false effect in 49.4% ± 1.4% of episodes,
 against 0 for the router.
+
+*Note added 2026-12-26.* `ident_v1_2.md` gives do-SVAR the lowest pooled effect RMSE. That lead
+comes from its abstentions. In 1,747 episodes the history is too short for its regression, and it
+returns an effect of zero. In the other 10,403 episodes NaiveOLS has the lower error, 0.376 against
+0.391 (`../claim_check_2026-12/`).
 
 ### What the benchmark separates
 
