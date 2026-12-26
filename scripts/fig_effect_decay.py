@@ -10,6 +10,10 @@ effect alone. Aligned at onset and averaged over episodes it rises during the
 intervention window and decays afterwards as the mean-reverting dynamics forget
 the clamp.
 
+The curve follows the outcome Y in every episode. The queried variable is no
+substitute, because the prior draws it uniformly. It can be the confounder X,
+which the intervention does not move.
+
     python scripts/fig_effect_decay.py --out fig_effect_decay.pdf
 """
 
@@ -36,8 +40,20 @@ matplotlib.rcParams["ps.fonttype"] = 42
 COL = "#DD8452"
 
 
-def effect_curve(n_episodes: int, max_offset: int, seed0: int):
-    """Mean absolute effect |Y_int - Y_obs| by offset from onset, over episodes."""
+def effect_curve(
+    n_episodes: int, max_offset: int, seed0: int
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+    """Mean absolute effect on the outcome by offset from the onset, over episodes.
+
+    Args:
+        n_episodes: Number of episodes to draw, one seed each.
+        max_offset: Number of offsets, starting at the onset itself.
+        seed0: Seed of the first episode.
+
+    Returns:
+        Offsets, mean effect in units of the outcome's standard deviation, its
+        standard error, and the number of episodes used.
+    """
     per_offset: list[list[float]] = [[] for _ in range(max_offset)]
     used = 0
     for i in range(n_episodes):
@@ -49,8 +65,9 @@ def effect_curve(n_episodes: int, max_offset: int, seed0: int):
         xo, xi = s["X_obs_full"], s["X_int"]
         onset = int(s["int_onset_idx"])
         t_len = xo.shape[0]
-        y, a = int(s["query_target"]), int(s["intervention_target"])
-        if y == a or not torch.equal(xo[:onset], xi[:onset]):
+        # The canonical order puts the treatment first and the outcome last.
+        y = int(s["num_vars"]) - 1
+        if not torch.equal(xo[:onset], xi[:onset]):
             continue  # shared-noise sanity: pre-onset arms must coincide
         scale = float(xo[:, y].std())
         if scale < 1e-3:
