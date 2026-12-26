@@ -36,6 +36,9 @@ All notable changes to `dotime` are documented here. The format follows
   structure, the interval of prediction P5 with many resamples, the effect error where
   `do-SVAR` abstains, the size of the generic graphs that survive the retries, and the rule
   that picks the query of `dot-Wide-v1` and `dot-RegimeSwitch-v1`.
+- `results/reference/claim_check_2026-12/` also names the hidden nodes of
+  `dot-RegimeSwitch-v1`. The prior marks them, the builder loses the marks, and both versions
+  release them as ordinary columns. In version 1.1.0 this concerns 8,889 of 9,999 episodes.
 - `results/reference/transfer/input_controls.json` with its script: the mean of the input
   rows reaches the published lift of the wind tunnel probe, and a falling straight line
   reaches a mean correlation of 0.88 on the warfarin probe.
@@ -43,6 +46,8 @@ All notable changes to `dotime` are documented here. The format follows
   says that the query of the two larger suites follows the largest effect.
 
 ### Changed
+- The erratum in `docs/benchmarks.md` said that `dot-RegimeSwitch-v1` has none of the column
+  issues. It now lists the visible hidden nodes of both versions.
 - `docs/benchmarks.md` notes that the released manifest of `dot-ContinuousIrregular-v1`
   1.0.0 records `pair_mode: interventional` although the arms of the suite share their
   noise. The field was the default of the build script, the continuous-time generator does

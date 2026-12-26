@@ -1,7 +1,7 @@
-# Five statements checked against stored results (December 2026)
+# Six statements checked against stored results (December 2026)
 
-A check of the paper against this repository found five statements that no record held on its
-own. This folder recomputes them. Nothing is simulated or trained.
+A check of the paper against this repository found six statements that no record held on its
+own. This folder recomputes them. No trajectory is simulated and no model is trained.
 
 | File | Contents |
 |---|---|
@@ -9,13 +9,17 @@ own. This folder recomputes them. Nothing is simulated or trained.
 | `claim_check.json` | Its output |
 | `scripts/query_rule.py` | Section 5, from the released files of two suites |
 | `query_rule.json` | Its output |
+| `scripts/regime_hidden_nodes.py` | Section 6, from the seeds and the released graphs of `dot-RegimeSwitch-v1` |
+| `regime_hidden_nodes.json` | Its counts |
+| `dot-RegimeSwitch-v1-<version>_hidden_nodes.jsonl.gz` | The hidden columns of every episode, one line per episode |
 
-**Exploratory.** No prediction was registered for these checks. Each script takes less than a
-minute:
+**Exploratory.** No prediction was registered for these checks. The first two scripts take less
+than a minute each, and the third takes about a minute with eight workers:
 
 ```bash
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/claim_check.py
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/query_rule.py
+PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/regime_hidden_nodes.py --workers 8
 ```
 
 ## 1. The registered tests by trained structure
@@ -106,6 +110,23 @@ The rule raises the share of queries with an absolute effect of at least 0.1.
 A score on these suites describes strongly affected variables and not a random one. In 625
 episodes of `dot-RegimeSwitch-v1` only one variable is untreated, so there is no choice.
 
+## 6. The hidden nodes of `dot-RegimeSwitch-v1`
+
+The prior gives every regime its own graph and hides each node with a probability of up to 30%.
+The builder of the regime-switching systems renames all nodes and loses the marks. The suite
+therefore releases the hidden nodes as ordinary columns. The script samples the graphs of every
+episode again from its seed and reads the marks before they are lost.
+
+| Version | Episodes | With a hidden node | With an untreated one | With an untreated one in a visited regime |
+|---|---|---|---|---|
+| 1.0.0 | 9,999 | 8,887 (88.9%) | 8,029 (80.3%) | Not recorded |
+| 1.1.0 | 9,999 | 8,889 (88.9%) | 8,033 (80.3%) | 7,554 (75.5%) |
+
+A node can be hidden in one regime and not in another. The two files with the hidden columns
+therefore list them regime by regime. In the line `{"idx":0,"hidden_by_regime":[[2,4],[]]}`
+columns 2 and 4 of episode 0 are hidden in the first regime, and none is hidden in the second.
+A study of hidden variables should mask these columns or leave the suite out.
+
 ## Gates
 
 `claim_check.py` stops without writing if a stored value is not reproduced:
@@ -114,5 +135,8 @@ episodes of `dot-RegimeSwitch-v1` only one variable is untreated, so there is no
 - The loss of P5 and its two sample sizes.
 - The two stored medians and the number of diverged episodes.
 
-Both scripts log the target statistics of both arms and stop if an arm is not finite, does not
-vary, or is zero on more than half of the queries.
+`claim_check.py` and `query_rule.py` log the target statistics of both arms. They stop if an arm
+is not finite, does not vary, or is zero on more than half of the queries.
+
+`regime_hidden_nodes.py` reads no target. It stops if the sampled graphs of any episode are not
+the released ones.

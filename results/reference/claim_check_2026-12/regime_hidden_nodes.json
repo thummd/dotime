@@ -1,0 +1,27 @@
+{
+ "exploratory": true,
+ "suite": "dot-RegimeSwitch-v1",
+ "versions": {
+  "1.0.0": {
+   "suite_seed": 20262719,
+   "n_episodes": 9999,
+   "graphs_equal_to_released": 9999,
+   "columns": 64830,
+   "columns_marked_in_some_regime": 25779,
+   "episodes_with_marked_column": 8887,
+   "episodes_with_untreated_marked_column": 8029,
+   "episodes_drawn_again": 0
+  },
+  "1.1.0": {
+   "suite_seed": 20262719,
+   "n_episodes": 9999,
+   "graphs_equal_to_released": 9999,
+   "columns": 64821,
+   "columns_marked_in_some_regime": 25771,
+   "episodes_with_marked_column": 8889,
+   "episodes_with_untreated_marked_column": 8033,
+   "episodes_drawn_again": 23,
+   "episodes_with_untreated_column_marked_in_visited_regime": 7554
+  }
+ }
+}

@@ -117,8 +117,9 @@ Version 1.1.0 is the recipe of version 1.0.0 with mechanisms that read their
 parents and with arms that share their noise. It keeps the suite seed, the
 episode seeds, the three regime densities and the 9 999 episodes. An episode
 therefore has the regime graphs, the noise models and the intervention of the
-1.0.0 episode with the same index, unless it is resampled. Its release config is
-`scripts/release_config_regime_v1_1.yaml`:
+1.0.0 episode with the same index, unless it is resampled. Like version 1.0.0 it
+releases the nodes that the prior marks as hidden as ordinary columns (last row of the
+erratum below). Its release config is `scripts/release_config_regime_v1_1.yaml`:
 
 ```bash
 python scripts/build_release.py --config scripts/release_config_regime_v1_1.yaml
@@ -196,7 +197,8 @@ release.
 ## v1.0.0 field semantics and known issues (erratum)
 
 The archived v1.0.0 files are frozen; the issues below are **documented, not
-silently patched**. They are fixed in the generator for any v1.1+ build.
+silently patched**. They are fixed in the generator for any v1.1+ build, except for
+the hidden nodes of the regime-switching systems in the last row.
 
 | Suite | Issue | Consequence | Workaround on v1 data |
 |---|---|---|---|
@@ -212,13 +214,14 @@ silently patched**. They are fixed in the generator for any v1.1+ build.
 | Identifiability / RegimeSwitch / Generic (1.0.0) | the two arms are **independent noise draws** from the same SCM (interventional twins), so `y_int - y_obs` is not a per-episode counterfactual effect | effect-based analyses on these files score a noisy twin difference | Identifiability and RegimeSwitch share the noise across arms from 1.1.0 on, and the continuous suite always did |
 | RegimeSwitch, Generic-100k (1.0.0) | every regime-switching SCM is **per-variable independent noise**. The builder renamed each regime's nodes to `X0..X{N-1}` but kept the mechanism weights under the old names, so no mechanism reads its parents. This is all 9,999 RegimeSwitch episodes and the 15,041 regime-switching episodes (15.0%) of Generic-100k. In the released RegimeSwitch `x_obs` the median absolute lag-1 autocorrelation is 0.048, 1 of 64,830 variables exceeds 0.3, and the median cross-correlation is 0.048 | these episodes have no temporal or causal structure. An intervention changes only the treated variable, so every other variable, the query target included, has the same distribution in both arms and a true effect of 0 | nothing to recover from v1 data. RegimeSwitch 1.1.0 is rebuilt with the fix. Drop the regime share of Generic-100k with the recipe below. New builds can opt into the fix |
 | Generic-100k (1.0.0) | the nodes that the generic prior drops out (SCM node names `u...`, dropout probability up to 30% per SCM) are released as **visible columns**. 38,816 of the 100,000 episodes (38.8%) hold at least one, and they are 65,847 of the 627,503 released columns (10.5%). Both counts are lower bounds. The builder of the regime-switching systems renames every node, so the mark is lost in those 15,041 episodes | a variable that the generator treats as unobserved is readable, so these episodes do not test robustness to hidden variables | the graph sidecar names the node behind every column (`graph.columns`): drop the columns whose name starts with `u`. `dot-Wide-v1` is the first suite whose build removes them. It keeps such a node only where the intervention targets it |
+| RegimeSwitch (1.0.0 and 1.1.0) | the prior marks nodes of every regime graph as hidden in the same way, and the suite releases them as **visible columns** too. The builder renames every node, so the files do not say which columns they are. In 1.1.0 this concerns 8,889 of the 9,999 episodes (88.9%). In 8,033 episodes (80.3%) at least one of these columns is untreated. The counts of 1.0.0 are 8,887 and 8,029 | as in the row above | one file per version in `results/reference/claim_check_2026-12/` names these columns, regime by regime. The regime builder has no option that drops them |
 
 `x_int`, `y_true`, `query_target`, and `intervention_*` are correct and mutually
 consistent in all four v1 suites, apart from the zeroed (diverged) episodes in the
-table above; `dot-Continuous-v1` and `dot-RegimeSwitch-v1` carry none of the
-column/field issues above and have no zeroed arm.
-The RegimeSwitch issue lies in the simulated dynamics, not in how the fields
-are stored.
+table above. `dot-Continuous-v1` carries none of the column/field issues above.
+`dot-RegimeSwitch-v1` carries only the one in the last row. Neither suite has a
+zeroed arm. The independent noise of RegimeSwitch 1.0.0 lies in the simulated
+dynamics, not in how the fields are stored.
 
 **Regime-switching episodes (1.0.0).** A Generic-100k episode comes from a
 regime-switching SCM exactly when the first draw of a generator seeded with its
@@ -501,7 +504,9 @@ intervals for the reference estimators are in `results/reference/contrast_sign_2
 `results/reference/suite_audit_2026-12/` checks every episode of the seven suites with shared
 noise: the arms agree before the onset, the intervention value sits in the treatment column at
 every listed step, a stored effect equals the difference of the two levels at the query, and
-no hidden variable has a value in the file. No episode of the 72,947 fails.
+no variable that is recorded as hidden has a value in the file. No episode of the 72,947
+fails. The audit cannot see the hidden nodes of `dot-RegimeSwitch-v1`, because the suite
+records none (last row of the erratum above).
 
 ## Target QA
 

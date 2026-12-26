@@ -40,7 +40,7 @@ Reading the columns:
   probability of up to 30%. The builder of the regime-switching systems then renames every node and
   loses the marks (`regime_switching_builder.py`), so the suite releases those nodes as ordinary
   columns. The audit compares the files with the recorded variables only and cannot see this. The
-  counts are unchanged.
+  counts are unchanged. `../claim_check_2026-12/` names the columns (Section 6 of its README).
 
 An audit without a failure is only informative if it can fail. Before the counts, the script
 corrupts one valid episode once per check, and the check must notice it. The six corruptions and the
