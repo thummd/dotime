@@ -88,6 +88,10 @@ better than an unstable regression.
 The stored `N_median` of 13 covers all 1,000 last attempts, the diverged ones included. The
 survivors are smaller still. Retries therefore select small graphs.
 
+The table follows the retry rule of the package, which redraws while either arm has diverged.
+Before 0.2.0 the package redrew only while both arms had diverged. Under that rule 806 episodes
+survive, with a median of 9 variables.
+
 ## 5. The query of the two larger suites
 
 `dot-Wide-v1` and `dot-RegimeSwitch-v1` 1.1.0 query the untreated variable that the intervention

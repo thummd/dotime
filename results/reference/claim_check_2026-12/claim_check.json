@@ -413,7 +413,11 @@
    "last_attempt": 13.0,
    "survivors": 8.0
   },
-  "n_survivors": 813
+  "n_survivors": 813,
+  "rule_before_0_2_0": {
+   "n_survivors": 806,
+   "median_n_vars": 9.0
+  }
  },
  "seed": 20261226
 }

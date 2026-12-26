@@ -248,7 +248,8 @@ def survivor_size() -> dict[str, Any]:
 
     Returns:
         The number of episodes and the median number of variables for the first attempt, for
-        the last attempt, and for the episodes whose last attempt has no diverged arm.
+        the last attempt, and for the episodes whose last attempt has no diverged arm. The
+        key ``rule_before_0_2_0`` holds the survivors of the older retry rule.
 
     Raises:
         AssertionError: If a count or a median is not the stored one.
@@ -259,11 +260,21 @@ def survivor_size() -> dict[str, Any]:
     def diverged(attempt: dict[str, Any]) -> bool:
         return attempt["obs_zero"] or attempt["int_zero"]
 
-    last = []
-    for attempts in config["rows"]:
-        kept = attempts[: retries + 1]
-        last.append(next((a for a in kept if not diverged(a)), kept[-1]))
-    survivors = [a["N"] for a in last if not diverged(a)]
+    def both_diverged(attempt: dict[str, Any]) -> bool:
+        return attempt["obs_zero"] and attempt["int_zero"]
+
+    # The package redraws while either arm has diverged. Before 0.2.0 it redrew only while
+    # both had, and the median of the survivors depends on that rule.
+    last, last_older = (
+        [
+            next((a for a in attempts[: retries + 1] if not redraw(a)), attempts[: retries + 1][-1])
+            for attempts in config["rows"]
+        ]
+        for redraw in (diverged, both_diverged)
+    )
+    survivors, survivors_older = (
+        [a["N"] for a in kept if not diverged(a)] for kept in (last, last_older)
+    )
     first = [attempts[0]["N"] for attempts in config["rows"]]
     stored = config["sequences"]["either"]
     assert np.median(first) == stored["0"]["N_median"]
@@ -281,6 +292,10 @@ def survivor_size() -> dict[str, Any]:
             "survivors": float(np.median(survivors)),
         },
         "n_survivors": len(survivors),
+        "rule_before_0_2_0": {
+            "n_survivors": len(survivors_older),
+            "median_n_vars": float(np.median(survivors_older)),
+        },
     }
 
 
