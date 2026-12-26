@@ -30,6 +30,8 @@ import networkx as nx
 import numpy as np
 import torch
 
+from dotime.interventions import scalar_do_value
+
 if TYPE_CHECKING:
     from dotime.benchmarks import Episode
 
@@ -192,6 +194,25 @@ def _ols_fit(design: np.ndarray, target: np.ndarray) -> np.ndarray:
     x = np.column_stack([np.ones(len(design)), design])
     gram = x.T @ x + 1e-6 * np.eye(x.shape[1])
     return np.linalg.solve(gram, x.T @ target)
+
+
+def _treatment_level(episode: Episode, observed: np.ndarray) -> float:
+    """The level at which a regression sets the treatment.
+
+    Args:
+        episode: Episode whose intervention sets the treatment.
+        observed: Treatment on the fitted rows.
+
+    Returns:
+        The do-value. A time-varying intervention has no single one, so the mean
+        of ``observed`` stands in for it.
+
+    Raises:
+        TypeError: If the intervention value is no number, array, tensor or
+            callable.
+    """
+    value = scalar_do_value(episode.intervention.values)
+    return float(observed.mean()) if value is None else value
 
 
 def _canonical_summary_graph(structure: str) -> tuple[list[str], nx.DiGraph, set[str]]:
@@ -404,6 +425,8 @@ class BackDoorOLSBaseline:
         Raises:
             ValueError: If a back-door-family episode does not match its
                 structure's canonical column layout.
+            TypeError: If the intervention value is no number, array, tensor or
+                callable.
         """
         x = episode.x_obs.detach().cpu().numpy()
         t_len, n = x.shape
@@ -424,11 +447,7 @@ class BackDoorOLSBaseline:
             design = np.column_stack([a_t, x_t, y_prev])
             coef = _ols_fit(design, x[1:fit_end, y])
             # Predict at do(A = intervention value), averaging over observed X rows.
-            a_val = (
-                float(episode.intervention.values)
-                if isinstance(episode.intervention.values, (int, float))
-                else float(a_t.mean())
-            )
+            a_val = _treatment_level(episode, a_t)
             x_rows = x[1:fit_end, adj] if adj else np.empty((fit_end - 1, 0))
             yhat = (
                 coef[0]
@@ -499,6 +518,8 @@ class LaggedBackDoorOLSBaseline(BackDoorOLSBaseline):
         Raises:
             ValueError: If a back-door-family episode does not match its
                 structure's canonical column layout.
+            TypeError: If the intervention value is no number, array, tensor or
+                callable.
         """
         x = episode.x_obs.detach().cpu().numpy()
         t_len, n = x.shape
@@ -527,11 +548,7 @@ class LaggedBackDoorOLSBaseline(BackDoorOLSBaseline):
             lagged = np.column_stack([x[rows - k][:, cols] for k in range(1, lag + 1)])
             design = np.column_stack([a_t, x_t, lagged])
             coef = _ols_fit(design, x[rows, y])
-            a_val = (
-                float(episode.intervention.values)
-                if isinstance(episode.intervention.values, (int, float))
-                else float(a_t.mean())
-            )
+            a_val = _treatment_level(episode, a_t)
             # The do-value replaces A_t only. An intervention at t changes
             # nothing before t, so the lagged regressors keep their observed
             # values, and the row average is the g-formula estimate
@@ -592,11 +609,7 @@ class IV2SLSBaseline:
                 continue
             s2 = _ols_fit(a_hat.reshape(-1, 1), y_obs)
             beta_a = s2[1]
-            a_val = (
-                float(episode.intervention.values)
-                if isinstance(episode.intervention.values, (int, float))
-                else float(a_obs.mean())
-            )
+            a_val = _treatment_level(episode, a_obs)
             # Centered prediction: baseline outcome + effect of moving A from its
             # observed mean to the intervention value (robust to extrapolation).
             preds.append(float(y_obs.mean() + beta_a * (a_val - a_obs.mean())))
@@ -639,6 +652,8 @@ class NaiveOLSBaseline:
         Raises:
             IndexError: If the intervention target or a query target is not a
                 column of ``episode.x_obs``.
+            TypeError: If the intervention value is no number, array, tensor or
+                callable.
         """
         x = episode.x_obs.detach().cpu().numpy()
         t_len = x.shape[0]
@@ -657,11 +672,7 @@ class NaiveOLSBaseline:
             a_t = x[1:fit_end, a]
             y_prev = x[0 : fit_end - 1, y]
             coef = _ols_fit(np.column_stack([a_t, y_prev]), x[1:fit_end, y])
-            a_val = (
-                float(episode.intervention.values)
-                if isinstance(episode.intervention.values, (int, float))
-                else float(a_t.mean())
-            )
+            a_val = _treatment_level(episode, a_t)
             preds.append(float(np.mean(coef[0] + coef[1] * a_val + coef[2] * y_prev)))
         return torch.tensor(preds, dtype=torch.float32)
 

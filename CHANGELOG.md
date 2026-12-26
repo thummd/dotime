@@ -88,6 +88,13 @@ All notable changes to `dotime` are documented here. The format follows
   continuous-time config that asks for `pair_mode: interventional` is refused before any
   episode is built. The episode specs of every released config are unchanged, and so are
   the released files. The manifest of `dot-ContinuousIrregular-v1` 1.0.0 keeps its value.
+- The regressions `NaiveOLS`, `BackDoorOLS`, `LaggedBackDoorOLS` and `IV2SLS` read a do-value
+  of any number type. They tested for a Python `int` or `float` and took every other type for
+  a time-varying intervention. With a `numpy.float32` element of the released arrays, a numpy
+  integer or a tensor they predicted at the mean treatment, and no error said so.
+  `dotime.interventions.scalar_do_value` now reads the value. A value that is no number,
+  array, tensor or callable raises a `TypeError`. The released suites store Python numbers
+  and time-varying profiles only, so no published result changes.
 
 ## [0.3.0] - 2026-11-26
 

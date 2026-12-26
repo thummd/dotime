@@ -161,6 +161,40 @@ class InterventionSpec:
         )
 
 
+def scalar_do_value(values: object) -> float | None:
+    """The single number behind an intervention value, if there is one.
+
+    Every reader that needs one do-value per episode goes through this function.
+    The released arrays are float32, so a value taken from them is a numpy scalar
+    and not a Python float. A reader that tests for Python numbers would take it
+    for a time-varying intervention and ignore it.
+
+    Args:
+        values: The ``values`` field of an :class:`InterventionSpec`.
+
+    Returns:
+        A Python float for a Python or numpy number, and for an array or a tensor
+        with exactly one entry. ``None`` for a time-varying intervention, which is
+        a callable or has several entries. The caller decides what stands in.
+
+    Raises:
+        TypeError: If ``values`` is anything else, for example ``None``, a string
+            or a list.
+    """
+    if isinstance(values, (int, float, np.integer, np.floating, np.bool_)):
+        return float(values)
+    if isinstance(values, (np.ndarray, torch.Tensor)):
+        entries = values.numel() if isinstance(values, torch.Tensor) else values.size
+        return float(values.item()) if entries == 1 else None
+    if callable(values):
+        return None
+    # A silent stand-in for an unknown type is the error this function removes.
+    raise TypeError(
+        f"cannot read an intervention value of type {type(values).__name__!r}; "
+        "pass a number, an array, a tensor or a callable profile"
+    )
+
+
 class InterventionSampler:
     """Samples random intervention specifications for temporal SCMs."""
 
