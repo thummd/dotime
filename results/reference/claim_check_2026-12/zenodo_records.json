@@ -14,6 +14,11 @@
      "doi": "10.5281/zenodo.23095083",
      "concept_doi": "10.5281/zenodo.20846063",
      "n_shards": 3,
+     "manifest": {
+      "n_shards_listed": 3,
+      "n_episodes_listed": 12150,
+      "lists_every_shard_with_its_archived_md5": true
+     },
      "files": {
       "README.md": {
        "md5": "5872fd484a76f32302669f9b2b789454",
@@ -47,6 +52,11 @@
      "doi": "10.5281/zenodo.22673322",
      "concept_doi": "10.5281/zenodo.20846063",
      "n_shards": 3,
+     "manifest": {
+      "n_shards_listed": 3,
+      "n_episodes_listed": 10800,
+      "lists_every_shard_with_its_archived_md5": true
+     },
      "files": {
       "README.md": {
        "md5": "cf5c36130ae050d76523ea673dce2f14",
@@ -80,6 +90,11 @@
      "doi": "10.5281/zenodo.20919553",
      "concept_doi": "10.5281/zenodo.20846063",
      "n_shards": 3,
+     "manifest": {
+      "n_shards_listed": 3,
+      "n_episodes_listed": 10800,
+      "lists_every_shard_with_its_archived_md5": true
+     },
      "files": {
       "README.md": {
        "md5": "06c0f44fe8143308529bb71b62977200",
@@ -118,6 +133,11 @@
      "doi": "10.5281/zenodo.24570950",
      "concept_doi": "10.5281/zenodo.20846073",
      "n_shards": 2,
+     "manifest": {
+      "n_shards_listed": 2,
+      "n_episodes_listed": 9999,
+      "lists_every_shard_with_its_archived_md5": true
+     },
      "files": {
       "README.md": {
        "md5": "1a7c8773c7fea33f20b42cd021f77300",
@@ -147,6 +167,11 @@
      "doi": "10.5281/zenodo.20919599",
      "concept_doi": "10.5281/zenodo.20846073",
      "n_shards": 2,
+     "manifest": {
+      "n_shards_listed": 2,
+      "n_episodes_listed": 9999,
+      "lists_every_shard_with_its_archived_md5": true
+     },
      "files": {
       "README.md": {
        "md5": "18b293444623b50da9896a3e5b80b35e",
@@ -181,6 +206,11 @@
      "doi": "10.5281/zenodo.20919057",
      "concept_doi": "10.5281/zenodo.20845980",
      "n_shards": 2,
+     "manifest": {
+      "n_shards_listed": 2,
+      "n_episodes_listed": 9999,
+      "lists_every_shard_with_its_archived_md5": true
+     },
      "files": {
       "README.md": {
        "md5": "d0b3336ba9df56f32e578685ee8cc3c2",
@@ -215,6 +245,11 @@
      "doi": "10.5281/zenodo.20919177",
      "concept_doi": "10.5281/zenodo.20845982",
      "n_shards": 20,
+     "manifest": {
+      "n_shards_listed": 20,
+      "n_episodes_listed": 100000,
+      "lists_every_shard_with_its_archived_md5": true
+     },
      "files": {
       "README.md": {
        "md5": "cc21079eaa06582054d7d659510d8c41",
@@ -321,6 +356,11 @@
      "doi": "10.5281/zenodo.23095134",
      "concept_doi": "10.5281/zenodo.23095133",
      "n_shards": 2,
+     "manifest": {
+      "n_shards_listed": 2,
+      "n_episodes_listed": 10000,
+      "lists_every_shard_with_its_archived_md5": true
+     },
      "files": {
       "README.md": {
        "md5": "aee0b9f1be026075ec2d0ce0eb237b39",
@@ -355,6 +395,11 @@
      "doi": "10.5281/zenodo.23095148",
      "concept_doi": "10.5281/zenodo.23095147",
      "n_shards": 2,
+     "manifest": {
+      "n_shards_listed": 2,
+      "n_episodes_listed": 10000,
+      "lists_every_shard_with_its_archived_md5": true
+     },
      "files": {
       "README.md": {
        "md5": "51ea45326470729bc43d6c41152bbf33",
@@ -389,6 +434,11 @@
      "doi": "10.5281/zenodo.23095117",
      "concept_doi": "10.5281/zenodo.23095116",
      "n_shards": 3,
+     "manifest": {
+      "n_shards_listed": 3,
+      "n_episodes_listed": 10800,
+      "lists_every_shard_with_its_archived_md5": true
+     },
      "files": {
       "README.md": {
        "md5": "ab3d69c865469e8e26080e51bef9bb11",
@@ -427,6 +477,11 @@
      "doi": "10.5281/zenodo.23095097",
      "concept_doi": "10.5281/zenodo.23095096",
      "n_shards": 2,
+     "manifest": {
+      "n_shards_listed": 2,
+      "n_episodes_listed": 9999,
+      "lists_every_shard_with_its_archived_md5": true
+     },
      "files": {
       "README.md": {
        "md5": "3e78e66dba8b92e8cade959db265f5fc",

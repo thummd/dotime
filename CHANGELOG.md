@@ -64,7 +64,8 @@ All notable changes to `dotime` are documented here. The format follows
 - `results/reference/claim_check_2026-12/zenodo_records.json` with its script: what Zenodo
   reports for each of the 11 released suite versions. Every DOI of the registry is the
   concept DOI of its records, every Zenodo record holds a `croissant.json`, and every shard
-  on Zenodo has the checksum that the fingerprint test pins.
+  on Zenodo has the checksum that the fingerprint test pins. The manifest of every record
+  lists each shard with that checksum.
 - `results/reference/claim_check_2026-12/croissant_check.json` with its script: what the 11
   released Croissant files lack against version 1.0 of the specification. Four of the ten
   required properties of a dataset are missing, no shard has a `contentUrl`, and no field

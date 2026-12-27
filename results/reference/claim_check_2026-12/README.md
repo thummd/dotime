@@ -269,7 +269,10 @@ For every version the concept DOI that Zenodo reports is the DOI of the registry
 of the version is a different one. Every Zenodo record holds a `manifest.json` and a
 `croissant.json`. The checksum of each of the 44 shards on Zenodo equals the checksum that
 `tests/data/frozen_fingerprints.json` pins. The comparisons with the release that this file
-and Section 12 hold were therefore made on the archived bytes.
+and Section 12 hold were therefore made on the archived bytes. The script also reads each of
+the 11 manifests from Zenodo. Each one lists every shard of its record with an md5 checksum
+that equals the checksum of the archive, and the 204,546 episodes that the manifests list
+are those of the registry.
 
 ## 11. What the Croissant files lack
 
@@ -314,10 +317,10 @@ recommended. It does not mention `url` or `creator`.
 **A repaired file, by hand.** For `dot-Identifiability-v1` 1.2.0 we wrote a description with
 the standard context, the four missing properties, a `contentUrl`, the media type
 `application/x-parquet`, and typed fields with a `source` and the mark `repeated`. The library
-accepted it and read the first three episodes, which equal the first rows of the archived
-shard. With the media type of the released files in its place, the library accepted the
-description and stopped at the first shard. Without the mark `repeated` it still returned
-the lists. The record does not hold this test.
+accepted it and read the first three episodes. In the five columns that the file describes they
+equal the first rows of the archived shard. With the media type of the released files in its
+place, the library accepted the description and stopped at the first shard. Without the mark
+`repeated` it still returned the lists. The record does not hold this test.
 
 **The mirror.** The Hugging Face Hub generates a Croissant description of its own for each
 mirrored suite, from its parquet conversion of the repository. The eight descriptions declare
@@ -339,9 +342,19 @@ files by a loader. The package reads neither. It finds the shards through `manif
 released files are unchanged. A corrected file needs a new version of each Zenodo record,
 which keeps the concept DOI.
 
+**Where the statement stands outside the paper.** Read on 28 December 2026, and unchanged. The
+record does not hold these texts. The description of each of the 11 Zenodo records says
+"parquet shards + manifest + Croissant metadata". Each of the 11 records and each of the eight
+mirror repositories holds a `README.md` with the line "Schema: parquet shards + `manifest.json`
+(md5-checksummed), Croissant metadata." Each mirror repository also holds a `croissant.json`
+next to its shards, apart from the description that the Hub generates. The README of package
+0.3.0 on PyPI says "Zenodo DOIs and Croissant metadata". A description on Zenodo can be edited,
+and a dataset card changes with a commit on the Hub. A file of a Zenodo record and the page of
+a released package version cannot change.
+
 ## 12. A full regeneration of every released version on a laptop
 
-The paper says that every suite regenerates from its seeds on a laptop processor. The tests
+The paper says that every suite regenerates from its seeds on a laptop. The tests
 regenerate 13 to 46 pinned rows of each released version. A record of September 2026,
 `../audit_2026-09/frozen_regeneration.json`, holds a full regeneration of two versions and
 does not name its machine. This record regenerates every episode of all 11 released
@@ -426,10 +439,13 @@ two medians that the record of run D stores.
 
 `scripts/adjustment_set_audit.py` reads no target and draws no random number.
 
-`zenodo_records.py` reads no target. It stops if a concept DOI or a version label differs from
-the registry, or if the DOI of a version is the concept DOI. It also stops if a record lacks
-`manifest.json` or `croissant.json`, if a shard on Zenodo has another checksum than the pinned
-one, or if the number of versions differs from the number of pinned versions.
+`zenodo_records.py` reads no target. It stops if a released version has no pinned fingerprints,
+if a concept DOI or a version label differs from the registry, or if the DOI of a version is
+the concept DOI. It also stops if a record lacks `manifest.json` or `croissant.json`, if a
+shard on Zenodo has another checksum than the pinned one, or if the number of versions differs
+from the number of pinned versions. It also stops if a manifest that it read does not have the
+checksum that Zenodo reports for it, does not list every shard of its record with the checksum
+of the archive, or lists another number of episodes than the registry.
 
 `croissant_check.py` reads no target. It stops if a file that it reads does not have the
 checksum of the Zenodo record.
