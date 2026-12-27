@@ -1,0 +1,456 @@
+{
+ "generated_by": "results/reference/claim_check_2026-12/scripts/zenodo_records.py",
+ "source": "https://zenodo.org/api/records/<record id>",
+ "retrieved_utc": "2026-12-27",
+ "n_suites": 8,
+ "n_versions": 11,
+ "suites": {
+  "dot-Identifiability-v1": {
+   "concept_doi": "10.5281/zenodo.20846063",
+   "versions": [
+    {
+     "record_id": "23095083",
+     "version": "1.2.0",
+     "doi": "10.5281/zenodo.23095083",
+     "concept_doi": "10.5281/zenodo.20846063",
+     "n_shards": 3,
+     "files": {
+      "README.md": {
+       "md5": "5872fd484a76f32302669f9b2b789454",
+       "bytes": 511
+      },
+      "croissant.json": {
+       "md5": "eb9dc27095d179a0cb79c5a6b05c167c",
+       "bytes": 1834
+      },
+      "manifest.json": {
+       "md5": "3c2a4ee4fb31c141846646b36210b1d6",
+       "bytes": 11689
+      },
+      "shard-0000.parquet": {
+       "md5": "3994e20d23af5aecb322e8503f1b47ae",
+       "bytes": 34420015
+      },
+      "shard-0001.parquet": {
+       "md5": "e3f5a3354f471d730f1537fe6b44dae5",
+       "bytes": 41775972
+      },
+      "shard-0002.parquet": {
+       "md5": "121ce5c241664325ddb30979485ccc80",
+       "bytes": 12484770
+      }
+     }
+    },
+    {
+     "record_id": "22673322",
+     "version": "1.1.0",
+     "doi": "10.5281/zenodo.22673322",
+     "concept_doi": "10.5281/zenodo.20846063",
+     "n_shards": 3,
+     "files": {
+      "README.md": {
+       "md5": "cf5c36130ae050d76523ea673dce2f14",
+       "bytes": 511
+      },
+      "croissant.json": {
+       "md5": "cc2d179a7d54e67e356abd039295b6ba",
+       "bytes": 1834
+      },
+      "manifest.json": {
+       "md5": "322d480d482ddcbed016e3b06ac44e6e",
+       "bytes": 919
+      },
+      "shard-0000.parquet": {
+       "md5": "d7cbd480ea9fee82682cfe81086709d8",
+       "bytes": 34276859
+      },
+      "shard-0001.parquet": {
+       "md5": "00cc67f600b90f7c5564ce4fcbe1a456",
+       "bytes": 41642496
+      },
+      "shard-0002.parquet": {
+       "md5": "31163225014146a0ec6b44978fda394d",
+       "bytes": 4990362
+      }
+     }
+    },
+    {
+     "record_id": "20919553",
+     "version": "1.0.0",
+     "doi": "10.5281/zenodo.20919553",
+     "concept_doi": "10.5281/zenodo.20846063",
+     "n_shards": 3,
+     "files": {
+      "README.md": {
+       "md5": "06c0f44fe8143308529bb71b62977200",
+       "bytes": 544
+      },
+      "croissant.json": {
+       "md5": "b0dd00776033a05fde08648d6bd0f960",
+       "bytes": 1807
+      },
+      "manifest.json": {
+       "md5": "cf575103001aae3e459b21a5bd25f8f2",
+       "bytes": 894
+      },
+      "shard-0000.parquet": {
+       "md5": "09ef713c40773c83dfdec1e01beb357f",
+       "bytes": 33011540
+      },
+      "shard-0001.parquet": {
+       "md5": "6904afa92ac742c389e2fdf4df303b97",
+       "bytes": 42412518
+      },
+      "shard-0002.parquet": {
+       "md5": "ef92e513877721c6202008418fefa23f",
+       "bytes": 5621508
+      }
+     }
+    }
+   ]
+  },
+  "dot-RegimeSwitch-v1": {
+   "concept_doi": "10.5281/zenodo.20846073",
+   "versions": [
+    {
+     "record_id": "24570950",
+     "version": "1.1.0",
+     "doi": "10.5281/zenodo.24570950",
+     "concept_doi": "10.5281/zenodo.20846073",
+     "n_shards": 2,
+     "files": {
+      "README.md": {
+       "md5": "1a7c8773c7fea33f20b42cd021f77300",
+       "bytes": 504
+      },
+      "croissant.json": {
+       "md5": "e0fdfdf91710937cfbb5e38062d34903",
+       "bytes": 1606
+      },
+      "manifest.json": {
+       "md5": "066a821ee81642e5cc65e0de1540c41a",
+       "bytes": 5385
+      },
+      "shard-0000.parquet": {
+       "md5": "28249c5b9e4c27e2cc7a5a0dfc29eebd",
+       "bytes": 81612589
+      },
+      "shard-0001.parquet": {
+       "md5": "4c09485d68c27c158d6a26f184ea19d9",
+       "bytes": 83310739
+      }
+     }
+    },
+    {
+     "record_id": "20919599",
+     "version": "1.0.0",
+     "doi": "10.5281/zenodo.20919599",
+     "concept_doi": "10.5281/zenodo.20846073",
+     "n_shards": 2,
+     "files": {
+      "README.md": {
+       "md5": "18b293444623b50da9896a3e5b80b35e",
+       "bytes": 537
+      },
+      "croissant.json": {
+       "md5": "375e2d51907201f5a6c4e651c0d0cf90",
+       "bytes": 1579
+      },
+      "manifest.json": {
+       "md5": "cd8ca0309a79507924a05308bb812ec7",
+       "bytes": 568
+      },
+      "shard-0000.parquet": {
+       "md5": "6a1e6e97f0a4051d227b4d258ce3a59d",
+       "bytes": 81089061
+      },
+      "shard-0001.parquet": {
+       "md5": "d361bbf78792e8305e120f08d09b526e",
+       "bytes": 81312422
+      }
+     }
+    }
+   ]
+  },
+  "dot-Continuous-v1": {
+   "concept_doi": "10.5281/zenodo.20845980",
+   "versions": [
+    {
+     "record_id": "20919057",
+     "version": "1.0.0",
+     "doi": "10.5281/zenodo.20919057",
+     "concept_doi": "10.5281/zenodo.20845980",
+     "n_shards": 2,
+     "files": {
+      "README.md": {
+       "md5": "d0b3336ba9df56f32e578685ee8cc3c2",
+       "bytes": 533
+      },
+      "croissant.json": {
+       "md5": "23ea3d937a1146ee9d3fe9e22f6b14c2",
+       "bytes": 1579
+      },
+      "manifest.json": {
+       "md5": "ec9e76d9ad4ccda480688c78ad3422c7",
+       "bytes": 570
+      },
+      "shard-0000.parquet": {
+       "md5": "872b04c4d8cbe4fce9b34075d29aa8a2",
+       "bytes": 37892622
+      },
+      "shard-0001.parquet": {
+       "md5": "3720069bb042e57e7bca659841e23718",
+       "bytes": 40037533
+      }
+     }
+    }
+   ]
+  },
+  "dot-Generic-100k": {
+   "concept_doi": "10.5281/zenodo.20845982",
+   "versions": [
+    {
+     "record_id": "20919177",
+     "version": "1.0.0",
+     "doi": "10.5281/zenodo.20919177",
+     "concept_doi": "10.5281/zenodo.20845982",
+     "n_shards": 20,
+     "files": {
+      "README.md": {
+       "md5": "cc21079eaa06582054d7d659510d8c41",
+       "bytes": 533
+      },
+      "croissant.json": {
+       "md5": "466273feb38c651fc3da811b2ee7abd0",
+       "bytes": 5408
+      },
+      "manifest.json": {
+       "md5": "2d2fc969a524a8ad0f019d97c7a3816a",
+       "bytes": 2782
+      },
+      "shard-0000.parquet": {
+       "md5": "21c1f35520d830ca1336dc61ea77b8e9",
+       "bytes": 53722645
+      },
+      "shard-0001.parquet": {
+       "md5": "b80fd2a8c56406b249bbf63a3153ed5a",
+       "bytes": 54398501
+      },
+      "shard-0002.parquet": {
+       "md5": "8592bcbb42a33edb725adb34b44bd6f5",
+       "bytes": 53919328
+      },
+      "shard-0003.parquet": {
+       "md5": "89592151f5751d7771a818b69cc6d9bd",
+       "bytes": 53560717
+      },
+      "shard-0004.parquet": {
+       "md5": "ac1503b9ff4ffe2e38b4afa18713ae91",
+       "bytes": 54483085
+      },
+      "shard-0005.parquet": {
+       "md5": "9cdc4b54009c0f8f91cb49cdf7d48fba",
+       "bytes": 53024265
+      },
+      "shard-0006.parquet": {
+       "md5": "8ada7f38abb6b6f1483d348bd0740161",
+       "bytes": 54684183
+      },
+      "shard-0007.parquet": {
+       "md5": "9bdd41a564133771333b2cb2767849ee",
+       "bytes": 53898509
+      },
+      "shard-0008.parquet": {
+       "md5": "ad6bc3af584d22c6a2ca3c046fb76066",
+       "bytes": 53738271
+      },
+      "shard-0009.parquet": {
+       "md5": "53a594fd75acd98dc5578a2f5ddc9eb8",
+       "bytes": 54540656
+      },
+      "shard-0010.parquet": {
+       "md5": "a1e2cda8514b7cac98122abf8f6f9834",
+       "bytes": 54585013
+      },
+      "shard-0011.parquet": {
+       "md5": "5a03e84ffa79a6833fb32efeb7206c88",
+       "bytes": 52765080
+      },
+      "shard-0012.parquet": {
+       "md5": "3d0d83a0f49a082205b96be0f089bb1f",
+       "bytes": 53944367
+      },
+      "shard-0013.parquet": {
+       "md5": "1757a43ff209a5f8f7a3116b1ad7618b",
+       "bytes": 54010482
+      },
+      "shard-0014.parquet": {
+       "md5": "793459dbd432f9bd19fe57d5e16b1c95",
+       "bytes": 53372466
+      },
+      "shard-0015.parquet": {
+       "md5": "5d6fe57e00483773b1ab79cb0d28d628",
+       "bytes": 53780608
+      },
+      "shard-0016.parquet": {
+       "md5": "c92bd370d3e1a29fff129fad31623aac",
+       "bytes": 55051781
+      },
+      "shard-0017.parquet": {
+       "md5": "36de9279c516c740d895006f0ca91f10",
+       "bytes": 53513957
+      },
+      "shard-0018.parquet": {
+       "md5": "f4413b6d9e8a30d9d99e4e6cb6b7772d",
+       "bytes": 53549100
+      },
+      "shard-0019.parquet": {
+       "md5": "91bb7a66c160aa78615a42e24763a9e6",
+       "bytes": 53155158
+      }
+     }
+    }
+   ]
+  },
+  "dot-SeasonalTrend-v1": {
+   "concept_doi": "10.5281/zenodo.23095133",
+   "versions": [
+    {
+     "record_id": "23095134",
+     "version": "1.0.0",
+     "doi": "10.5281/zenodo.23095134",
+     "concept_doi": "10.5281/zenodo.23095133",
+     "n_shards": 2,
+     "files": {
+      "README.md": {
+       "md5": "aee0b9f1be026075ec2d0ce0eb237b39",
+       "bytes": 507
+      },
+      "croissant.json": {
+       "md5": "e360ccffcfb0894bdd40099b1a153fa3",
+       "bytes": 1617
+      },
+      "manifest.json": {
+       "md5": "870339ac229080fc1773c7b091e9d794",
+       "bytes": 12766
+      },
+      "shard-0000.parquet": {
+       "md5": "dc36ba7267267afcc3b36a0fa45109c5",
+       "bytes": 37214740
+      },
+      "shard-0001.parquet": {
+       "md5": "fdecb5626467d3d2db3a2b1a135a80b9",
+       "bytes": 37144993
+      }
+     }
+    }
+   ]
+  },
+  "dot-Wide-v1": {
+   "concept_doi": "10.5281/zenodo.23095147",
+   "versions": [
+    {
+     "record_id": "23095148",
+     "version": "1.0.0",
+     "doi": "10.5281/zenodo.23095148",
+     "concept_doi": "10.5281/zenodo.23095147",
+     "n_shards": 2,
+     "files": {
+      "README.md": {
+       "md5": "51ea45326470729bc43d6c41152bbf33",
+       "bytes": 489
+      },
+      "croissant.json": {
+       "md5": "eb62ce3c063624e5414b0aa460ed0ccb",
+       "bytes": 1591
+      },
+      "manifest.json": {
+       "md5": "5e00688c5c599f6f120b437cc4b871c4",
+       "bytes": 2281
+      },
+      "shard-0000.parquet": {
+       "md5": "837411e6b03ca657975a80f225baf681",
+       "bytes": 284957331
+      },
+      "shard-0001.parquet": {
+       "md5": "bd3ed43a6450a69d93f8dc3876c37065",
+       "bytes": 283906639
+      }
+     }
+    }
+   ]
+  },
+  "dot-Observed-v1": {
+   "concept_doi": "10.5281/zenodo.23095116",
+   "versions": [
+    {
+     "record_id": "23095117",
+     "version": "1.0.0",
+     "doi": "10.5281/zenodo.23095117",
+     "concept_doi": "10.5281/zenodo.23095116",
+     "n_shards": 3,
+     "files": {
+      "README.md": {
+       "md5": "ab3d69c865469e8e26080e51bef9bb11",
+       "bytes": 497
+      },
+      "croissant.json": {
+       "md5": "7eef7a2db6758cb6a92e8778e5498e5a",
+       "bytes": 2151
+      },
+      "manifest.json": {
+       "md5": "bf85b2d3293aa927d3de1e506d3d0efd",
+       "bytes": 11511
+      },
+      "shard-0000.parquet": {
+       "md5": "47885ed87bb7db1dff514c04a112270c",
+       "bytes": 35562405
+      },
+      "shard-0001.parquet": {
+       "md5": "77b01461b80fd51a1a33b7ca22bf236f",
+       "bytes": 35321246
+      },
+      "shard-0002.parquet": {
+       "md5": "a37dec573910f40ae69ccc9454be2564",
+       "bytes": 6315637
+      }
+     }
+    }
+   ]
+  },
+  "dot-ContinuousIrregular-v1": {
+   "concept_doi": "10.5281/zenodo.23095096",
+   "versions": [
+    {
+     "record_id": "23095097",
+     "version": "1.0.0",
+     "doi": "10.5281/zenodo.23095097",
+     "concept_doi": "10.5281/zenodo.23095096",
+     "n_shards": 2,
+     "files": {
+      "README.md": {
+       "md5": "3e78e66dba8b92e8cade959db265f5fc",
+       "bytes": 518
+      },
+      "croissant.json": {
+       "md5": "1e86b5abdab9f7af7e53667be9a12e29",
+       "bytes": 1955
+      },
+      "manifest.json": {
+       "md5": "2fc1f7b5d1fa2d6314e51de5b3b5efff",
+       "bytes": 5572
+      },
+      "shard-0000.parquet": {
+       "md5": "068ff830528d06cae78b52ff919d911e",
+       "bytes": 42654832
+      },
+      "shard-0001.parquet": {
+       "md5": "512075ff51fdbc023a416b6465aa5348",
+       "bytes": 44773342
+      }
+     }
+    }
+   ]
+  }
+ }
+}

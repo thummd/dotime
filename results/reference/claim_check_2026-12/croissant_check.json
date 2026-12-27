@@ -1,0 +1,1118 @@
+{
+ "generated_by": "results/reference/claim_check_2026-12/scripts/croissant_check.py",
+ "specification": "http://mlcommons.org/croissant/1.0",
+ "mlcroissant": "1.1.1",
+ "retrieved_utc": "2026-12-27",
+ "media_type_of_parquet_in_the_library": "application/x-parquet",
+ "required_at_the_level_of_the_dataset": [
+  "@context",
+  "@type",
+  "conformsTo",
+  "description",
+  "license",
+  "name",
+  "url",
+  "creator",
+  "datePublished",
+  "distribution"
+ ],
+ "versions": {
+  "dot-Identifiability-v1-1.2.0": {
+   "md5": "eb9dc27095d179a0cb79c5a6b05c167c",
+   "context_entries": [
+    "@vocab",
+    "cr"
+   ],
+   "dataset": {
+    "required_present": [
+     "@context",
+     "@type",
+     "description",
+     "license",
+     "name",
+     "distribution"
+    ],
+    "required_missing": [
+     "conformsTo",
+     "url",
+     "creator",
+     "datePublished"
+    ],
+    "cite_as": false
+   },
+   "files": {
+    "n": 3,
+    "n_with": {
+     "name": 0,
+     "contentUrl": 0,
+     "contentSize": 0,
+     "encodingFormat": 3,
+     "sha256": 0,
+     "md5": 3
+    },
+    "n_with_identifier": 3,
+    "n_with_null_content_size": 3,
+    "encoding_formats": [
+     "application/vnd.apache.parquet"
+    ]
+   },
+   "fields": {
+    "n": 5,
+    "n_with_type": 0,
+    "n_with_source": 0,
+    "data_types": [
+     "cr:Float",
+     "cr:Integer",
+     "cr:Text"
+    ],
+    "n_columns_of_a_shard": 12,
+    "columns_without_a_field": [
+     "scm_id",
+     "n_vars",
+     "length",
+     "intervention_json",
+     "query_target",
+     "query_time",
+     "metadata_json"
+    ],
+    "list_columns_described_as_one_value": [
+     "x_obs",
+     "x_int",
+     "y_true"
+    ]
+   },
+   "mlcroissant_reports": {
+    "as_released": {
+     "loads": false,
+     "stopped_with": "KeyError: '@language'"
+    },
+    "with_standard_context_and_conformance": {
+     "loads": false,
+     "errors": [
+      "\"structure\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"tier\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_int\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_obs\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"y_true\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "[Metadata(dot-Identifiability-v1) > FileObject()] Property \"https://schema.org/contentUrl\" is mandatory, but does not exist."
+     ],
+     "warnings": [
+      "[Metadata(dot-Identifiability-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-Identifiability-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist."
+     ]
+    }
+   }
+  },
+  "dot-Identifiability-v1-1.1.0": {
+   "md5": "cc2d179a7d54e67e356abd039295b6ba",
+   "context_entries": [
+    "@vocab",
+    "cr"
+   ],
+   "dataset": {
+    "required_present": [
+     "@context",
+     "@type",
+     "description",
+     "license",
+     "name",
+     "distribution"
+    ],
+    "required_missing": [
+     "conformsTo",
+     "url",
+     "creator",
+     "datePublished"
+    ],
+    "cite_as": false
+   },
+   "files": {
+    "n": 3,
+    "n_with": {
+     "name": 0,
+     "contentUrl": 0,
+     "contentSize": 0,
+     "encodingFormat": 3,
+     "sha256": 0,
+     "md5": 3
+    },
+    "n_with_identifier": 3,
+    "n_with_null_content_size": 3,
+    "encoding_formats": [
+     "application/vnd.apache.parquet"
+    ]
+   },
+   "fields": {
+    "n": 5,
+    "n_with_type": 0,
+    "n_with_source": 0,
+    "data_types": [
+     "cr:Float",
+     "cr:Integer",
+     "cr:Text"
+    ],
+    "n_columns_of_a_shard": 12,
+    "columns_without_a_field": [
+     "scm_id",
+     "n_vars",
+     "length",
+     "intervention_json",
+     "query_target",
+     "query_time",
+     "metadata_json"
+    ],
+    "list_columns_described_as_one_value": [
+     "x_obs",
+     "x_int",
+     "y_true"
+    ]
+   },
+   "mlcroissant_reports": {
+    "as_released": {
+     "loads": false,
+     "stopped_with": "KeyError: '@language'"
+    },
+    "with_standard_context_and_conformance": {
+     "loads": false,
+     "errors": [
+      "\"structure\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"tier\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_int\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_obs\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"y_true\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "[Metadata(dot-Identifiability-v1) > FileObject()] Property \"https://schema.org/contentUrl\" is mandatory, but does not exist."
+     ],
+     "warnings": [
+      "[Metadata(dot-Identifiability-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-Identifiability-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist."
+     ]
+    }
+   }
+  },
+  "dot-Identifiability-v1-1.0.0": {
+   "md5": "b0dd00776033a05fde08648d6bd0f960",
+   "context_entries": [
+    "@vocab",
+    "cr"
+   ],
+   "dataset": {
+    "required_present": [
+     "@context",
+     "@type",
+     "description",
+     "license",
+     "name",
+     "distribution"
+    ],
+    "required_missing": [
+     "conformsTo",
+     "url",
+     "creator",
+     "datePublished"
+    ],
+    "cite_as": false
+   },
+   "files": {
+    "n": 3,
+    "n_with": {
+     "name": 0,
+     "contentUrl": 0,
+     "contentSize": 0,
+     "encodingFormat": 3,
+     "sha256": 0,
+     "md5": 3
+    },
+    "n_with_identifier": 3,
+    "n_with_null_content_size": 3,
+    "encoding_formats": [
+     "application/vnd.apache.parquet"
+    ]
+   },
+   "fields": {
+    "n": 5,
+    "n_with_type": 0,
+    "n_with_source": 0,
+    "data_types": [
+     "cr:Float",
+     "cr:Integer",
+     "cr:Text"
+    ],
+    "n_columns_of_a_shard": 12,
+    "columns_without_a_field": [
+     "scm_id",
+     "n_vars",
+     "length",
+     "intervention_json",
+     "query_target",
+     "query_time",
+     "metadata_json"
+    ],
+    "list_columns_described_as_one_value": [
+     "x_obs",
+     "x_int",
+     "y_true"
+    ]
+   },
+   "mlcroissant_reports": {
+    "as_released": {
+     "loads": false,
+     "stopped_with": "KeyError: '@language'"
+    },
+    "with_standard_context_and_conformance": {
+     "loads": false,
+     "errors": [
+      "\"structure\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"tier\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_int\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_obs\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"y_true\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "[Metadata(dot-Identifiability-v1) > FileObject()] Property \"https://schema.org/contentUrl\" is mandatory, but does not exist."
+     ],
+     "warnings": [
+      "[Metadata(dot-Identifiability-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-Identifiability-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist."
+     ]
+    }
+   }
+  },
+  "dot-RegimeSwitch-v1-1.1.0": {
+   "md5": "e0fdfdf91710937cfbb5e38062d34903",
+   "context_entries": [
+    "@vocab",
+    "cr"
+   ],
+   "dataset": {
+    "required_present": [
+     "@context",
+     "@type",
+     "description",
+     "license",
+     "name",
+     "distribution"
+    ],
+    "required_missing": [
+     "conformsTo",
+     "url",
+     "creator",
+     "datePublished"
+    ],
+    "cite_as": false
+   },
+   "files": {
+    "n": 2,
+    "n_with": {
+     "name": 0,
+     "contentUrl": 0,
+     "contentSize": 0,
+     "encodingFormat": 2,
+     "sha256": 0,
+     "md5": 2
+    },
+    "n_with_identifier": 2,
+    "n_with_null_content_size": 2,
+    "encoding_formats": [
+     "application/vnd.apache.parquet"
+    ]
+   },
+   "fields": {
+    "n": 5,
+    "n_with_type": 0,
+    "n_with_source": 0,
+    "data_types": [
+     "cr:Float",
+     "cr:Integer",
+     "cr:Text"
+    ],
+    "n_columns_of_a_shard": 12,
+    "columns_without_a_field": [
+     "scm_id",
+     "n_vars",
+     "length",
+     "intervention_json",
+     "query_target",
+     "query_time",
+     "metadata_json"
+    ],
+    "list_columns_described_as_one_value": [
+     "x_obs",
+     "x_int",
+     "y_true"
+    ]
+   },
+   "mlcroissant_reports": {
+    "as_released": {
+     "loads": false,
+     "stopped_with": "KeyError: '@language'"
+    },
+    "with_standard_context_and_conformance": {
+     "loads": false,
+     "errors": [
+      "\"structure\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"tier\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_int\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_obs\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"y_true\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "[Metadata(dot-RegimeSwitch-v1) > FileObject()] Property \"https://schema.org/contentUrl\" is mandatory, but does not exist."
+     ],
+     "warnings": [
+      "[Metadata(dot-RegimeSwitch-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-RegimeSwitch-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist."
+     ]
+    }
+   }
+  },
+  "dot-RegimeSwitch-v1-1.0.0": {
+   "md5": "375e2d51907201f5a6c4e651c0d0cf90",
+   "context_entries": [
+    "@vocab",
+    "cr"
+   ],
+   "dataset": {
+    "required_present": [
+     "@context",
+     "@type",
+     "description",
+     "license",
+     "name",
+     "distribution"
+    ],
+    "required_missing": [
+     "conformsTo",
+     "url",
+     "creator",
+     "datePublished"
+    ],
+    "cite_as": false
+   },
+   "files": {
+    "n": 2,
+    "n_with": {
+     "name": 0,
+     "contentUrl": 0,
+     "contentSize": 0,
+     "encodingFormat": 2,
+     "sha256": 0,
+     "md5": 2
+    },
+    "n_with_identifier": 2,
+    "n_with_null_content_size": 2,
+    "encoding_formats": [
+     "application/vnd.apache.parquet"
+    ]
+   },
+   "fields": {
+    "n": 5,
+    "n_with_type": 0,
+    "n_with_source": 0,
+    "data_types": [
+     "cr:Float",
+     "cr:Integer",
+     "cr:Text"
+    ],
+    "n_columns_of_a_shard": 12,
+    "columns_without_a_field": [
+     "scm_id",
+     "n_vars",
+     "length",
+     "intervention_json",
+     "query_target",
+     "query_time",
+     "metadata_json"
+    ],
+    "list_columns_described_as_one_value": [
+     "x_obs",
+     "x_int",
+     "y_true"
+    ]
+   },
+   "mlcroissant_reports": {
+    "as_released": {
+     "loads": false,
+     "stopped_with": "KeyError: '@language'"
+    },
+    "with_standard_context_and_conformance": {
+     "loads": false,
+     "errors": [
+      "\"structure\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"tier\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_int\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_obs\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"y_true\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "[Metadata(dot-RegimeSwitch-v1) > FileObject()] Property \"https://schema.org/contentUrl\" is mandatory, but does not exist."
+     ],
+     "warnings": [
+      "[Metadata(dot-RegimeSwitch-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-RegimeSwitch-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist."
+     ]
+    }
+   }
+  },
+  "dot-Continuous-v1-1.0.0": {
+   "md5": "23ea3d937a1146ee9d3fe9e22f6b14c2",
+   "context_entries": [
+    "@vocab",
+    "cr"
+   ],
+   "dataset": {
+    "required_present": [
+     "@context",
+     "@type",
+     "description",
+     "license",
+     "name",
+     "distribution"
+    ],
+    "required_missing": [
+     "conformsTo",
+     "url",
+     "creator",
+     "datePublished"
+    ],
+    "cite_as": false
+   },
+   "files": {
+    "n": 2,
+    "n_with": {
+     "name": 0,
+     "contentUrl": 0,
+     "contentSize": 0,
+     "encodingFormat": 2,
+     "sha256": 0,
+     "md5": 2
+    },
+    "n_with_identifier": 2,
+    "n_with_null_content_size": 2,
+    "encoding_formats": [
+     "application/vnd.apache.parquet"
+    ]
+   },
+   "fields": {
+    "n": 5,
+    "n_with_type": 0,
+    "n_with_source": 0,
+    "data_types": [
+     "cr:Float",
+     "cr:Integer",
+     "cr:Text"
+    ],
+    "n_columns_of_a_shard": 12,
+    "columns_without_a_field": [
+     "scm_id",
+     "n_vars",
+     "length",
+     "intervention_json",
+     "query_target",
+     "query_time",
+     "metadata_json"
+    ],
+    "list_columns_described_as_one_value": [
+     "x_obs",
+     "x_int",
+     "y_true"
+    ]
+   },
+   "mlcroissant_reports": {
+    "as_released": {
+     "loads": false,
+     "stopped_with": "KeyError: '@language'"
+    },
+    "with_standard_context_and_conformance": {
+     "loads": false,
+     "errors": [
+      "\"structure\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"tier\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_int\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_obs\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"y_true\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "[Metadata(dot-Continuous-v1) > FileObject()] Property \"https://schema.org/contentUrl\" is mandatory, but does not exist."
+     ],
+     "warnings": [
+      "[Metadata(dot-Continuous-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-Continuous-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist."
+     ]
+    }
+   }
+  },
+  "dot-Generic-100k-1.0.0": {
+   "md5": "466273feb38c651fc3da811b2ee7abd0",
+   "context_entries": [
+    "@vocab",
+    "cr"
+   ],
+   "dataset": {
+    "required_present": [
+     "@context",
+     "@type",
+     "description",
+     "license",
+     "name",
+     "distribution"
+    ],
+    "required_missing": [
+     "conformsTo",
+     "url",
+     "creator",
+     "datePublished"
+    ],
+    "cite_as": false
+   },
+   "files": {
+    "n": 20,
+    "n_with": {
+     "name": 0,
+     "contentUrl": 0,
+     "contentSize": 0,
+     "encodingFormat": 20,
+     "sha256": 0,
+     "md5": 20
+    },
+    "n_with_identifier": 20,
+    "n_with_null_content_size": 20,
+    "encoding_formats": [
+     "application/vnd.apache.parquet"
+    ]
+   },
+   "fields": {
+    "n": 5,
+    "n_with_type": 0,
+    "n_with_source": 0,
+    "data_types": [
+     "cr:Float",
+     "cr:Integer",
+     "cr:Text"
+    ],
+    "n_columns_of_a_shard": 12,
+    "columns_without_a_field": [
+     "scm_id",
+     "n_vars",
+     "length",
+     "intervention_json",
+     "query_target",
+     "query_time",
+     "metadata_json"
+    ],
+    "list_columns_described_as_one_value": [
+     "x_obs",
+     "x_int",
+     "y_true"
+    ]
+   },
+   "mlcroissant_reports": {
+    "as_released": {
+     "loads": false,
+     "stopped_with": "KeyError: '@language'"
+    },
+    "with_standard_context_and_conformance": {
+     "loads": false,
+     "errors": [
+      "\"structure\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"tier\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_int\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_obs\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"y_true\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "[Metadata(dot-Generic-100k) > FileObject()] Property \"https://schema.org/contentUrl\" is mandatory, but does not exist."
+     ],
+     "warnings": [
+      "[Metadata(dot-Generic-100k)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-Generic-100k)] Property \"https://schema.org/datePublished\" is recommended, but does not exist."
+     ]
+    }
+   }
+  },
+  "dot-SeasonalTrend-v1-1.0.0": {
+   "md5": "e360ccffcfb0894bdd40099b1a153fa3",
+   "context_entries": [
+    "@vocab",
+    "cr"
+   ],
+   "dataset": {
+    "required_present": [
+     "@context",
+     "@type",
+     "description",
+     "license",
+     "name",
+     "distribution"
+    ],
+    "required_missing": [
+     "conformsTo",
+     "url",
+     "creator",
+     "datePublished"
+    ],
+    "cite_as": false
+   },
+   "files": {
+    "n": 2,
+    "n_with": {
+     "name": 0,
+     "contentUrl": 0,
+     "contentSize": 0,
+     "encodingFormat": 2,
+     "sha256": 0,
+     "md5": 2
+    },
+    "n_with_identifier": 2,
+    "n_with_null_content_size": 2,
+    "encoding_formats": [
+     "application/vnd.apache.parquet"
+    ]
+   },
+   "fields": {
+    "n": 5,
+    "n_with_type": 0,
+    "n_with_source": 0,
+    "data_types": [
+     "cr:Float",
+     "cr:Integer",
+     "cr:Text"
+    ],
+    "n_columns_of_a_shard": 12,
+    "columns_without_a_field": [
+     "scm_id",
+     "n_vars",
+     "length",
+     "intervention_json",
+     "query_target",
+     "query_time",
+     "metadata_json"
+    ],
+    "list_columns_described_as_one_value": [
+     "x_obs",
+     "x_int",
+     "y_true"
+    ]
+   },
+   "mlcroissant_reports": {
+    "as_released": {
+     "loads": false,
+     "stopped_with": "KeyError: '@language'"
+    },
+    "with_standard_context_and_conformance": {
+     "loads": false,
+     "errors": [
+      "\"structure\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"tier\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_int\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_obs\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"y_true\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "[Metadata(dot-SeasonalTrend-v1) > FileObject()] Property \"https://schema.org/contentUrl\" is mandatory, but does not exist."
+     ],
+     "warnings": [
+      "[Metadata(dot-SeasonalTrend-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-SeasonalTrend-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist."
+     ]
+    }
+   }
+  },
+  "dot-Wide-v1-1.0.0": {
+   "md5": "eb62ce3c063624e5414b0aa460ed0ccb",
+   "context_entries": [
+    "@vocab",
+    "cr"
+   ],
+   "dataset": {
+    "required_present": [
+     "@context",
+     "@type",
+     "description",
+     "license",
+     "name",
+     "distribution"
+    ],
+    "required_missing": [
+     "conformsTo",
+     "url",
+     "creator",
+     "datePublished"
+    ],
+    "cite_as": false
+   },
+   "files": {
+    "n": 2,
+    "n_with": {
+     "name": 0,
+     "contentUrl": 0,
+     "contentSize": 0,
+     "encodingFormat": 2,
+     "sha256": 0,
+     "md5": 2
+    },
+    "n_with_identifier": 2,
+    "n_with_null_content_size": 2,
+    "encoding_formats": [
+     "application/vnd.apache.parquet"
+    ]
+   },
+   "fields": {
+    "n": 5,
+    "n_with_type": 0,
+    "n_with_source": 0,
+    "data_types": [
+     "cr:Float",
+     "cr:Integer",
+     "cr:Text"
+    ],
+    "n_columns_of_a_shard": 12,
+    "columns_without_a_field": [
+     "scm_id",
+     "n_vars",
+     "length",
+     "intervention_json",
+     "query_target",
+     "query_time",
+     "metadata_json"
+    ],
+    "list_columns_described_as_one_value": [
+     "x_obs",
+     "x_int",
+     "y_true"
+    ]
+   },
+   "mlcroissant_reports": {
+    "as_released": {
+     "loads": false,
+     "stopped_with": "KeyError: '@language'"
+    },
+    "with_standard_context_and_conformance": {
+     "loads": false,
+     "errors": [
+      "\"structure\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"tier\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_int\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_obs\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"y_true\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "[Metadata(dot-Wide-v1) > FileObject()] Property \"https://schema.org/contentUrl\" is mandatory, but does not exist."
+     ],
+     "warnings": [
+      "[Metadata(dot-Wide-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-Wide-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist."
+     ]
+    }
+   }
+  },
+  "dot-Observed-v1-1.0.0": {
+   "md5": "7eef7a2db6758cb6a92e8778e5498e5a",
+   "context_entries": [
+    "@vocab",
+    "cr"
+   ],
+   "dataset": {
+    "required_present": [
+     "@context",
+     "@type",
+     "description",
+     "license",
+     "name",
+     "distribution"
+    ],
+    "required_missing": [
+     "conformsTo",
+     "url",
+     "creator",
+     "datePublished"
+    ],
+    "cite_as": false
+   },
+   "files": {
+    "n": 3,
+    "n_with": {
+     "name": 0,
+     "contentUrl": 0,
+     "contentSize": 0,
+     "encodingFormat": 3,
+     "sha256": 0,
+     "md5": 3
+    },
+    "n_with_identifier": 3,
+    "n_with_null_content_size": 3,
+    "encoding_formats": [
+     "application/vnd.apache.parquet"
+    ]
+   },
+   "fields": {
+    "n": 7,
+    "n_with_type": 0,
+    "n_with_source": 0,
+    "data_types": [
+     "cr:Boolean",
+     "cr:Float",
+     "cr:Integer",
+     "cr:Text"
+    ],
+    "n_columns_of_a_shard": 14,
+    "columns_without_a_field": [
+     "scm_id",
+     "n_vars",
+     "length",
+     "intervention_json",
+     "query_target",
+     "query_time",
+     "metadata_json"
+    ],
+    "list_columns_described_as_one_value": [
+     "x_obs",
+     "x_int",
+     "y_true",
+     "obs_times",
+     "obs_mask"
+    ]
+   },
+   "mlcroissant_reports": {
+    "as_released": {
+     "loads": false,
+     "stopped_with": "KeyError: '@language'"
+    },
+    "with_standard_context_and_conformance": {
+     "loads": false,
+     "errors": [
+      "\"obs_mask\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"obs_times\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"structure\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"tier\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_int\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_obs\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"y_true\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "[Metadata(dot-Observed-v1) > FileObject()] Property \"https://schema.org/contentUrl\" is mandatory, but does not exist."
+     ],
+     "warnings": [
+      "[Metadata(dot-Observed-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-Observed-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist."
+     ]
+    }
+   }
+  },
+  "dot-ContinuousIrregular-v1-1.0.0": {
+   "md5": "1e86b5abdab9f7af7e53667be9a12e29",
+   "context_entries": [
+    "@vocab",
+    "cr"
+   ],
+   "dataset": {
+    "required_present": [
+     "@context",
+     "@type",
+     "description",
+     "license",
+     "name",
+     "distribution"
+    ],
+    "required_missing": [
+     "conformsTo",
+     "url",
+     "creator",
+     "datePublished"
+    ],
+    "cite_as": false
+   },
+   "files": {
+    "n": 2,
+    "n_with": {
+     "name": 0,
+     "contentUrl": 0,
+     "contentSize": 0,
+     "encodingFormat": 2,
+     "sha256": 0,
+     "md5": 2
+    },
+    "n_with_identifier": 2,
+    "n_with_null_content_size": 2,
+    "encoding_formats": [
+     "application/vnd.apache.parquet"
+    ]
+   },
+   "fields": {
+    "n": 7,
+    "n_with_type": 0,
+    "n_with_source": 0,
+    "data_types": [
+     "cr:Boolean",
+     "cr:Float",
+     "cr:Integer",
+     "cr:Text"
+    ],
+    "n_columns_of_a_shard": 14,
+    "columns_without_a_field": [
+     "scm_id",
+     "n_vars",
+     "length",
+     "intervention_json",
+     "query_target",
+     "query_time",
+     "metadata_json"
+    ],
+    "list_columns_described_as_one_value": [
+     "x_obs",
+     "x_int",
+     "y_true",
+     "obs_times",
+     "obs_mask"
+    ]
+   },
+   "mlcroissant_reports": {
+    "as_released": {
+     "loads": false,
+     "stopped_with": "KeyError: '@language'"
+    },
+    "with_standard_context_and_conformance": {
+     "loads": false,
+     "errors": [
+      "\"obs_mask\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"obs_times\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"structure\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"tier\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_int\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"x_obs\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "\"y_true\" should have an attribute \"@type\": \"http://mlcommons.org/croissant/Field\". Got None instead.",
+      "[Metadata(dot-ContinuousIrregular-v1) > FileObject()] Property \"https://schema.org/contentUrl\" is mandatory, but does not exist."
+     ],
+     "warnings": [
+      "[Metadata(dot-ContinuousIrregular-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-ContinuousIrregular-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist."
+     ]
+    }
+   }
+  }
+ },
+ "mirror": {
+  "source": "https://huggingface.co/api/datasets/thummd/<suite>/croissant",
+  "suites": {
+   "dot-Identifiability-v1": {
+    "conforms_to": "http://mlcommons.org/croissant/1.1",
+    "required_missing": [
+     "datePublished"
+    ],
+    "n_fields": 14,
+    "columns_without_a_field": [],
+    "mlcroissant_report": {
+     "loads": true,
+     "errors": [],
+     "warnings": [
+      "[Metadata(dot-Identifiability-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-Identifiability-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+      "[Metadata(dot-Identifiability-v1)] Property \"https://schema.org/version\" is recommended, but does not exist."
+     ]
+    }
+   },
+   "dot-RegimeSwitch-v1": {
+    "conforms_to": "http://mlcommons.org/croissant/1.1",
+    "required_missing": [
+     "datePublished"
+    ],
+    "n_fields": 14,
+    "columns_without_a_field": [],
+    "mlcroissant_report": {
+     "loads": true,
+     "errors": [],
+     "warnings": [
+      "[Metadata(dot-RegimeSwitch-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-RegimeSwitch-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+      "[Metadata(dot-RegimeSwitch-v1)] Property \"https://schema.org/version\" is recommended, but does not exist."
+     ]
+    }
+   },
+   "dot-Continuous-v1": {
+    "conforms_to": "http://mlcommons.org/croissant/1.1",
+    "required_missing": [
+     "datePublished"
+    ],
+    "n_fields": 14,
+    "columns_without_a_field": [],
+    "mlcroissant_report": {
+     "loads": true,
+     "errors": [],
+     "warnings": [
+      "[Metadata(dot-Continuous-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-Continuous-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+      "[Metadata(dot-Continuous-v1)] Property \"https://schema.org/version\" is recommended, but does not exist."
+     ]
+    }
+   },
+   "dot-Generic-100k": {
+    "conforms_to": "http://mlcommons.org/croissant/1.1",
+    "required_missing": [
+     "datePublished"
+    ],
+    "n_fields": 14,
+    "columns_without_a_field": [],
+    "mlcroissant_report": {
+     "loads": true,
+     "errors": [],
+     "warnings": [
+      "[Metadata(dot-Generic-100k)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-Generic-100k)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+      "[Metadata(dot-Generic-100k)] Property \"https://schema.org/version\" is recommended, but does not exist."
+     ]
+    }
+   },
+   "dot-SeasonalTrend-v1": {
+    "conforms_to": "http://mlcommons.org/croissant/1.1",
+    "required_missing": [
+     "datePublished"
+    ],
+    "n_fields": 14,
+    "columns_without_a_field": [],
+    "mlcroissant_report": {
+     "loads": true,
+     "errors": [],
+     "warnings": [
+      "[Metadata(dot-SeasonalTrend-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-SeasonalTrend-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+      "[Metadata(dot-SeasonalTrend-v1)] Property \"https://schema.org/version\" is recommended, but does not exist."
+     ]
+    }
+   },
+   "dot-Wide-v1": {
+    "conforms_to": "http://mlcommons.org/croissant/1.1",
+    "required_missing": [
+     "datePublished"
+    ],
+    "n_fields": 14,
+    "columns_without_a_field": [],
+    "mlcroissant_report": {
+     "loads": true,
+     "errors": [],
+     "warnings": [
+      "[Metadata(dot-Wide-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-Wide-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+      "[Metadata(dot-Wide-v1)] Property \"https://schema.org/version\" is recommended, but does not exist."
+     ]
+    }
+   },
+   "dot-Observed-v1": {
+    "conforms_to": "http://mlcommons.org/croissant/1.1",
+    "required_missing": [
+     "datePublished"
+    ],
+    "n_fields": 16,
+    "columns_without_a_field": [],
+    "mlcroissant_report": {
+     "loads": true,
+     "errors": [],
+     "warnings": [
+      "[Metadata(dot-Observed-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-Observed-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+      "[Metadata(dot-Observed-v1)] Property \"https://schema.org/version\" is recommended, but does not exist."
+     ]
+    }
+   },
+   "dot-ContinuousIrregular-v1": {
+    "conforms_to": "http://mlcommons.org/croissant/1.1",
+    "required_missing": [
+     "datePublished"
+    ],
+    "n_fields": 16,
+    "columns_without_a_field": [],
+    "mlcroissant_report": {
+     "loads": true,
+     "errors": [],
+     "warnings": [
+      "[Metadata(dot-ContinuousIrregular-v1)] Property \"http://mlcommons.org/croissant/citeAs\" is recommended, but does not exist.",
+      "[Metadata(dot-ContinuousIrregular-v1)] Property \"https://schema.org/datePublished\" is recommended, but does not exist.",
+      "[Metadata(dot-ContinuousIrregular-v1)] Property \"https://schema.org/version\" is recommended, but does not exist."
+     ]
+    }
+   }
+  }
+ }
+}
