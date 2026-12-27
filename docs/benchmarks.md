@@ -500,6 +500,21 @@ treatment of the onset row, and score the sign of the difference. The records ca
 `contrast_sign_acc`. A difference of zero is an abstention and counts as wrong. The paired
 intervals for the reference estimators are in `results/reference/contrast_sign_2026-12/`.
 
+### What `VAR-OLS` computes
+
+`VAR-OLS` differs from the other three naive forecasters. `Zero`, `Mean` and `AR1` use only the
+rows before the onset. `VAR-OLS` is fitted to every row of the factual trajectory, the rows after
+the onset included, and it forecasts the step after the last row. The harness scores this
+forecast at the query, which lies earlier. Its information and its horizon are therefore not
+those of the other three.
+
+The tables of the paper give the best of the four for each row. Without `VAR-OLS` one cell of
+them changes: the best naive effect-sign accuracy on `front_door` of `dot-Identifiability-v1`
+1.2.0 falls from 0.536 to 0.534. On the 3,528 episodes of the registered re-test the four
+forecasters range from 0.522 to 0.534, and `VAR-OLS` is the lowest. The scores are in
+`results/reference/detection_power_2026-10/ident_v1_2.json` and
+`results/reference/prereg_2026-09/results.json`.
+
 ### Validity of the released files
 
 `results/reference/suite_audit_2026-12/` checks every episode of the seven suites with shared

@@ -1,8 +1,10 @@
 # Validity audit of the seven suites with shared noise (December 2026)
 
-A pair of arms is a valid counterfactual if the arms agree before the onset, the intervention
-value sits in the treatment column, and the stored effect is the difference of the two levels at
-the query. The audits of September and October checked this in three files and left two gaps. They
+A valid counterfactual pair of arms must pass three checks. The arms agree before the onset, the
+intervention value sits in the treatment column, and the stored effect is the difference of the
+two levels at the query. The checks are necessary and not sufficient: an audit of the files cannot
+see an error that the files do not record. The audits of September and October ran these checks
+on three files and left two gaps. They
 read the intervention value at the onset row only, and they compared hidden variables with the
 released columns for `dot-Identifiability-v1` 1.0.0 and 1.1.0 only. This audit checks every episode
 of the current version of all seven suites in one pass, hidden variables included.

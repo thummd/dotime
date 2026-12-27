@@ -1,7 +1,7 @@
-# Six statements checked against stored results (December 2026)
+# Seven statements checked against stored results (December 2026)
 
-A check of the paper against this repository found six statements that no record held on its
-own. This folder recomputes them. No trajectory is simulated and no model is trained.
+A check of the paper against this repository found seven statements that no record held on its
+own. This folder recomputes them. Only Section 7 simulates trajectories, and no model is trained.
 
 | File | Contents |
 |---|---|
@@ -12,14 +12,17 @@ own. This folder recomputes them. No trajectory is simulated and no model is tra
 | `scripts/regime_hidden_nodes.py` | Section 6, from the seeds and the released graphs of `dot-RegimeSwitch-v1` |
 | `regime_hidden_nodes.json` | Its counts |
 | `dot-RegimeSwitch-v1-<version>_hidden_nodes.jsonl.gz` | The hidden columns of every episode, one line per episode |
+| `scripts/effect_decay.py` | Section 7, from the 800 systems that the script of Figure 4 draws |
+| `effect_decay.json` | Its curve, with the number of episodes at every offset |
 
-**Exploratory.** No prediction was registered for these checks. The first two scripts take less
-than a minute each, and the third takes about a minute with eight workers:
+**Exploratory.** No prediction was registered for these checks. The first two scripts and the
+fourth take less than a minute each, and the third takes about a minute with eight workers:
 
 ```bash
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/claim_check.py
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/query_rule.py
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/regime_hidden_nodes.py --workers 8
+PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/effect_decay.py
 ```
 
 ## 1. The registered tests by trained structure
@@ -127,6 +130,28 @@ therefore list them regime by regime. In the line `{"idx":0,"hidden_by_regime":[
 columns 2 and 4 of episode 0 are hidden in the first regime, and none is hidden in the second.
 A study of hidden variables should mask these columns or leave the suite out.
 
+## 7. The curve of Figure 4
+
+Figure 4 of the paper shows how the effect of a hard intervention on the outcome of `back_door`
+changes with the number of steps after the onset. `scripts/fig_effect_decay.py` draws it from 800
+continuous-time systems with shared noise. This record draws the same systems again and stores the
+curve, so that the sentence on the figure rests on a file.
+
+| Steps after the onset | 0 | 1 | 2 | 3 | 5 | 10 | 13 | 14 | 20 | 35 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Mean absolute effect | 0.000 | 0.957 | 0.886 | 1.017 | 0.994 | 0.953 | 0.939 | 0.857 | 0.705 | 0.365 |
+| Episodes | 800 | 800 | 800 | 800 | 800 | 795 | 790 | 788 | 752 | 597 |
+
+The effect is the absolute difference of the two arms, in standard deviations of the factual
+outcome over its trajectory. The mean peaks 3 steps after the onset, at 1.017. From step 1 to
+step 13 it stays between 0.886 and 1.017. Every later mean is lower, at most 0.870, and the
+mean falls to 0.365 at step 35. The decline therefore starts about ten steps after the peak. This
+reading uses no threshold: step 13 is the last one from which every later mean lies below every
+mean since step 1.
+
+A trajectory that ends before an offset does not contribute to it. The number of episodes
+therefore falls from 800 to 597, and the later means are not means over all 800 systems.
+
 ## Gates
 
 `claim_check.py` stops without writing if a stored value is not reproduced:
@@ -140,3 +165,7 @@ is not finite, does not vary, or is zero on more than half of the queries.
 
 `regime_hidden_nodes.py` reads no target. It stops if the sampled graphs of any episode are not
 the released ones.
+
+`effect_decay.py` logs the target statistics of both arms and stops on a degenerate arm. It also
+stops if the arms of a system differ before the onset, or if its curve differs from the curve of
+the figure script.
