@@ -10,10 +10,16 @@ that alters a released suite fails there.
 
     python scripts/fingerprint_frozen_suites.py
     python scripts/fingerprint_frozen_suites.py --full
+    python scripts/fingerprint_frozen_suites.py --full --versions all --workers 8 --out FILE
 
 ``--full`` instead regenerates every row of dot-Continuous-v1 1.0.0 and
 dot-Identifiability-v1 1.1.0 and writes the per-column comparison to
-``results/reference/audit_2026-09/frozen_regeneration.json``.
+``results/reference/audit_2026-09/frozen_regeneration.json``. ``--versions``
+names other released versions, or ``all`` of them, and then needs ``--out``,
+so that it cannot replace that record. The record of a full run counts the
+matching rows of every column that the release stores. It also holds the
+number of workers, the seconds per version and the processor of the machine
+(:func:`dotime._fingerprint.machine_record`).
 
 The cached suites are read from ``$DOTIME_CACHE`` or ``~/.cache/dotime``.
 Columns that differ from the release for a documented reason (see
@@ -45,7 +51,7 @@ import yaml
 
 from dotime import __version__, _release_io
 from dotime._build import episode_specs, make_episode
-from dotime._fingerprint import portable_summary, reference_env, row_hashes
+from dotime._fingerprint import machine_record, portable_summary, reference_env, row_hashes
 from dotime.reference._realignment import load_realignment
 
 _ROOT = Path(__file__).resolve().parents[1]
@@ -785,41 +791,57 @@ def _full_chunk(task: dict[str, Any]) -> dict[str, Any]:
             ``file`` and ``start`` of the shard and the ``specs`` of the chunk.
 
     Returns:
-        The number of rows, per-column counts of rows matching the release and
-        any findings.
+        The number of rows, the columns of the released shard, per-column
+        counts of rows matching the release and any findings.
     """
     torch.set_num_threads(1)
     warnings.simplefilter("ignore", RuntimeWarning)
     info, start = task["info"], task["start"]
     table = read_shard(info, task["file"])
+    # Only the first release of dot-Identifiability-v1 needs the sidecar: its
+    # x_obs is explained by a realignment that the sidecar stores per episode.
+    sidecar = load_realignment(_SIDECAR) if info["key"] == IDENT_V1_0 else {}
     counts: Counter = Counter()
     findings: list[str] = []
     for spec in task["specs"]:
         idx = int(spec["idx"])
         released = {c: table.column(c)[idx - start].as_py() for c in table.column_names}
         current = _as_released_columns(_release_io._episode_to_row(make_episode(spec)), released)
-        match, found = compare_row(info["key"], idx, current, released, {})
+        match, found = compare_row(info["key"], idx, current, released, sidecar)
         counts.update(c for c, ok in match.items() if ok)
         findings += found
-    return {"n": len(task["specs"]), "matches": dict(counts), "findings": findings}
+    return {
+        "n": len(task["specs"]),
+        "columns": list(table.column_names),
+        "matches": dict(counts),
+        "findings": findings,
+    }
 
 
-def full(cache: Path, out: Path, workers: int) -> int:
-    """Regenerate every row of the versions in :data:`FULL_VERSIONS`.
+def full(cache: Path, out: Path, workers: int, versions: tuple[str, ...] = FULL_VERSIONS) -> int:
+    """Regenerate every row of the chosen released versions.
 
     Args:
         cache: Root of the cached suites.
         out: Output JSON path.
         workers: Worker processes.
+        versions: Keys of the versions to regenerate, for example
+            ``"dot-Wide-v1-1.0.0"``. The default is :data:`FULL_VERSIONS`.
 
     Returns:
         0 when every difference is documented, 1 otherwise (nothing is written).
+
+    Raises:
+        SystemExit: If a key names no released version.
     """
+    known = [f"{name}-{version}" for name, version, _ in VERSIONS]
+    unknown = sorted(set(versions) - set(known))
+    if unknown:
+        raise SystemExit(f"unknown version(s) {unknown}; released: {known}")
     results: dict[str, Any] = {}
     findings: list[str] = []
-    columns = list(_release_io._COLUMNS)
     for name, version, config in VERSIONS:
-        if f"{name}-{version}" not in FULL_VERSIONS:
+        if f"{name}-{version}" not in versions:
             continue
         info = load_version(name, version, config, cache)
         light = {k: v for k, v in info.items() if k != "specs"}
@@ -828,16 +850,24 @@ def full(cache: Path, out: Path, workers: int) -> int:
             for file, start, n in info["shards"]
             for lo in range(start, start + n, 250)
         ]
+        key = info["key"]
         t0 = time.time()
         counts: Counter = Counter()
         n_rows = 0
+        # The release decides which columns the record counts. A suite with
+        # observation times stores two columns more than the first schema, and
+        # a list fixed in this script would leave them out of the record.
+        columns: list[str] = []
         # spawn, not fork: torch may already run threads in this process.
         with ProcessPoolExecutor(max_workers=workers, mp_context=get_context("spawn")) as ex:
             for res in ex.map(_full_chunk, tasks):
                 n_rows += res["n"]
                 counts.update(res["matches"])
                 findings += res["findings"]
-        key = info["key"]
+                if not columns:
+                    columns = res["columns"]
+                elif res["columns"] != columns:
+                    findings.append(f"{key}: the shards do not share one list of columns")
         results[key] = {
             "suite": name,
             "version": version,
@@ -861,6 +891,11 @@ def full(cache: Path, out: Path, workers: int) -> int:
         "generated_by": "scripts/fingerprint_frozen_suites.py --full",
         "package_version": __version__,
         "env": reference_env(),
+        "python": sys.version.split()[0],
+        # The seconds of each version are wall-clock times of these workers on
+        # this machine, so the record names both next to them.
+        "workers": workers,
+        "machine": machine_record(),
         "known_differences": KNOWN_DIFFERENCES,
         "unexplained_differences": 0,
         "versions": results,
@@ -884,7 +919,19 @@ def main(argv: list[str] | None = None) -> int:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     ap.add_argument(
-        "--full", action="store_true", help=f"Regenerate every row of {', '.join(FULL_VERSIONS)}."
+        "--full",
+        action="store_true",
+        help=(
+            "Regenerate every row of the versions that --versions names. "
+            f"Without --versions these are {' and '.join(FULL_VERSIONS)}."
+        ),
+    )
+    ap.add_argument(
+        "--versions",
+        nargs="+",
+        default=None,
+        metavar="KEY",
+        help="With --full and --out: the versions to regenerate, as SUITE-VERSION, or 'all'.",
     )
     ap.add_argument("--out", type=Path, default=None, help="Output JSON path.")
     ap.add_argument("--cache-dir", type=Path, default=None, help="Root of the cached suites.")
@@ -892,7 +939,18 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     cache = args.cache_dir or _cache_root()
     if args.full:
-        return full(cache, args.out or _FULL_OUT, args.workers)
+        # The default file is the record of two versions from September 2026.
+        # A run over other versions must name its own file and leave that one.
+        if args.versions and args.out is None:
+            ap.error("--versions needs --out")
+        versions = FULL_VERSIONS
+        if args.versions == ["all"]:
+            versions = tuple(f"{name}-{version}" for name, version, _ in VERSIONS)
+        elif args.versions:
+            versions = tuple(args.versions)
+        return full(cache, args.out or _FULL_OUT, args.workers, versions)
+    if args.versions:
+        ap.error("--versions needs --full")
     return fingerprint(cache, args.out or _DEFAULT_OUT)
 
 

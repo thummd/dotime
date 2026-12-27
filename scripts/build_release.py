@@ -41,6 +41,7 @@ import yaml
 
 from dotime import __version__, _release_io
 from dotime._build import _OPT_IN_SPEC_KEYS, build_suite, suite_pair_mode
+from dotime._fingerprint import machine_record
 from dotime.benchmarks import SuiteMetadata
 from dotime.qa import target_qa
 
@@ -338,6 +339,8 @@ def main(argv: list[str] | None = None) -> int:
         "python": sys.version.split()[0],
         "torch": torch.__version__,
         "platform": platform.platform(),
+        # Processor, cores and memory of the build, without a host or user name.
+        "machine": machine_record(),
         "target_qa": args.target_qa,
         "suites": built,
     }

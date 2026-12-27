@@ -26,9 +26,15 @@ import pytest
 
 yaml = pytest.importorskip("yaml")
 
-from dotime import _release_io
+from dotime import _fingerprint, _release_io
 from dotime._build import episode_specs, make_episode
-from dotime._fingerprint import portable_summary, reference_env, row_hashes, summary_mismatches
+from dotime._fingerprint import (
+    machine_record,
+    portable_summary,
+    reference_env,
+    row_hashes,
+    summary_mismatches,
+)
 
 _ROOT = Path(__file__).resolve().parents[1]
 _DATA = json.loads((_ROOT / "tests" / "data" / "frozen_fingerprints.json").read_text())
@@ -196,3 +202,90 @@ def test_summary_mismatches_tolerates_rounding_only() -> None:
     assert summary_mismatches(stored, {"a": [1.234568, 2], "b": "y", "c": {"d": None}})
     assert summary_mismatches(stored, {"a": [1.234568, 2], "b": "x", "c": {}})
     assert summary_mismatches({"n": 1}, {"n": True}) == ["summary.n: 1 != True"]
+
+
+_CPUINFO = """\
+processor\t: 0
+model name\t: Example CPU 9000
+physical id\t: 0
+core id\t\t: 0
+
+processor\t: 1
+model name\t: Example CPU 9000
+physical id\t: 0
+core id\t\t: 1
+
+processor\t: 2
+model name\t: Example CPU 9000
+physical id\t: 0
+core id\t\t: 0
+
+processor\t: 3
+model name\t: Example CPU 9000
+physical id\t: 0
+core id\t\t: 1
+"""
+
+
+def test_machine_record_reads_the_processor_cores_memory_and_chassis(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Two hardware threads of one core count as one core, and the chassis gets its name."""
+    files = {
+        "/proc/cpuinfo": _CPUINFO,
+        "/proc/meminfo": "MemTotal:       16000000 kB\nMemFree:         1000000 kB\n",
+        "/sys/class/dmi/id/chassis_type": "10\n",
+    }
+    monkeypatch.setattr(_fingerprint, "_read_text", files.get)
+    monkeypatch.setattr(_fingerprint.os, "cpu_count", lambda: 4)
+    assert machine_record() == {
+        "processor": "Example CPU 9000",
+        "physical_cores": 2,
+        "logical_cpus": 4,
+        "memory_gb": 16.4,
+        "chassis_type": 10,
+        "chassis": "notebook",
+    }
+
+
+def test_machine_record_leaves_out_what_the_platform_does_not_expose(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Without the Linux system files the record keeps its keys and invents no value."""
+    monkeypatch.setattr(_fingerprint, "_read_text", lambda path: None)
+    monkeypatch.setattr(_fingerprint.platform, "processor", lambda: "")
+    record = machine_record()
+    assert record["logical_cpus"] == os.cpu_count()
+    del record["logical_cpus"]
+    assert record == {
+        "processor": None,
+        "physical_cores": None,
+        "memory_gb": None,
+        "chassis_type": None,
+        "chassis": None,
+    }
+
+
+def test_machine_record_reads_three_system_files_and_nothing_else(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Records are published, so the machine is described from files without a host or account."""
+    asked: list[str] = []
+    read = _fingerprint._read_text
+
+    def spy(path: str) -> str | None:
+        asked.append(path)
+        return read(path)
+
+    monkeypatch.setattr(_fingerprint, "_read_text", spy)
+    record = machine_record()
+    assert asked == ["/proc/cpuinfo", "/proc/meminfo", "/sys/class/dmi/id/chassis_type"]
+    assert set(record) == {
+        "processor",
+        "physical_cores",
+        "logical_cpus",
+        "memory_gb",
+        "chassis_type",
+        "chassis",
+    }
+    json.dumps(record)

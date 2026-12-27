@@ -17,14 +17,20 @@ every future rebuild without any error. Two fingerprints pin a row:
 ``scripts/fingerprint_frozen_suites.py`` records both for stratified rows of
 every released suite version in ``tests/data/frozen_fingerprints.json``, which
 ``tests/test_frozen_fingerprints.py`` regenerates.
+
+:func:`machine_record` names the processor of a run. It takes no part in any
+comparison. A build or a full regeneration stores it, so that a statement
+about the hardware a suite regenerates on rests on a record.
 """
 
 from __future__ import annotations
 
 import hashlib
 import math
+import os
 import platform
 from collections.abc import Mapping, Sequence
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
@@ -35,6 +41,7 @@ if TYPE_CHECKING:
 
 __all__ = [
     "RNG_ONLY_METADATA",
+    "machine_record",
     "portable_summary",
     "reference_env",
     "row_hashes",
@@ -74,6 +81,99 @@ def reference_env() -> dict[str, str]:
         "torch": torch.__version__,
         "numpy": np.__version__,
         "cpu_capability": torch.backends.cpu.get_cpu_capability(),
+    }
+
+
+#: Names of the chassis types that tell a portable computer from a desktop or a
+#: server. The firmware reports the type as a number, which the System
+#: Management BIOS (SMBIOS) specification defines.
+_CHASSIS_TYPES = {
+    3: "desktop",
+    8: "portable",
+    9: "laptop",
+    10: "notebook",
+    14: "sub notebook",
+    17: "server",
+    23: "rack mount",
+    30: "tablet",
+    31: "convertible",
+    32: "detachable",
+}
+
+
+def _read_text(path: str) -> str | None:
+    """Read a small system file, or return ``None`` where the platform has none.
+
+    Args:
+        path: Absolute path of the file.
+
+    Returns:
+        The content of the file, or ``None`` if it cannot be read.
+    """
+    try:
+        return Path(path).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+
+
+def machine_record() -> dict[str, Any]:
+    """Describe the processor and the memory of this machine for a public record.
+
+    The record states on which hardware a build or a regeneration ran. Unlike
+    :func:`reference_env` it decides nothing: no comparison reads it. Records
+    are published, so it reads no host name, user name, serial number or path.
+
+    Returns:
+        ``processor`` (model name), ``physical_cores``, ``logical_cpus``,
+        ``memory_gb`` (the memory that the operating system reports, in units
+        of 10^9 bytes), ``chassis_type`` (the SMBIOS number) and ``chassis``
+        (its name, for example ``"notebook"``). A value that the platform does
+        not expose is ``None``. Only Linux exposes all of them. Elsewhere
+        ``processor`` is the text of :func:`platform.processor`, which can name
+        the architecture and not the model.
+    """
+    processor: str | None = None
+    cores: set[tuple[str, str]] = set()
+    cpuinfo = _read_text("/proc/cpuinfo")
+    if cpuinfo is not None:
+        package = ""
+        for line in cpuinfo.splitlines():
+            name, _, value = line.partition(":")
+            name, value = name.strip(), value.strip()
+            if name == "model name" and processor is None:
+                processor = value
+            elif name == "physical id":
+                package = value
+            elif name == "core id":
+                # A core is counted once per package. Two hardware threads of
+                # one core share this pair, which is what tells cores from threads.
+                cores.add((package, value))
+    if processor is None:
+        processor = platform.processor() or None
+
+    memory_gb: float | None = None
+    meminfo = _read_text("/proc/meminfo")
+    if meminfo is not None:
+        for line in meminfo.splitlines():
+            if line.startswith("MemTotal:"):
+                memory_gb = round(int(line.split()[1]) * 1024 / 1e9, 1)
+                break
+
+    chassis_type: int | None = None
+    raw = _read_text("/sys/class/dmi/id/chassis_type")
+    if raw is not None and raw.strip().isdigit():
+        chassis_type = int(raw.strip())
+    chassis: str | None = None
+    if chassis_type is not None:
+        chassis = _CHASSIS_TYPES.get(chassis_type, f"SMBIOS chassis type {chassis_type}")
+
+    return {
+        "processor": processor,
+        "physical_cores": len(cores) or None,
+        "logical_cpus": os.cpu_count(),
+        "memory_gb": memory_gb,
+        "chassis_type": chassis_type,
+        "chassis": chassis,
     }
 
 

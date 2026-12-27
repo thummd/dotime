@@ -41,6 +41,7 @@ def test_build_release_micro_all_suites(tmp_path):
     }
     assert "torch" in build_manifest
     assert "config_hash" in build_manifest
+    assert build_manifest["machine"]["logical_cpus"] >= 1
 
     # Every suite round-trips through the loader and Oracle is exact.
     for suite_dir in sorted(run_dir.glob("dot-*")):
