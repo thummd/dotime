@@ -75,6 +75,12 @@ All notable changes to `dotime` are documented here. The format follows
   its abstentions.
 
 ### Fixed
+- `episode.intervention.values(t)` returns the imposed value for the trajectory profiles of a
+  loaded suite. It returned 0 at every step without an error, because JSON stores the time
+  steps as text and the lookup used integers. `TrajectoryIntervention` now turns text steps
+  into integers. This concerns 519 episodes of `dot-RegimeSwitch-v1` 1.0.0, 520 of 1.1.0,
+  527 of `dot-Wide-v1` and 5,087 of `dot-Generic-100k`. The released files are correct, and
+  no published row reads a loaded profile.
 - The manifest of a continuous-time suite records `pair_mode: counterfactual`.
   `scripts/build_release.py` wrote `interventional`, its default for a config without the
   key, although the continuous-time generator always shares the noise of the two arms.

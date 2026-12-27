@@ -43,9 +43,31 @@ class SineIntervention:
 
 @dataclass
 class TrajectoryIntervention:
-    """Trajectory-based intervention profile (picklable replacement for lambda)."""
+    """Trajectory-based intervention profile (picklable replacement for lambda).
+
+    Args:
+        trajectory_dict: Imposed value per time step. A step may be given as
+            text, as in the JSON of a released suite, and is stored as an
+            integer. Every step that the dict does not name has the value 0.
+    """
 
     trajectory_dict: dict
+
+    def __post_init__(self) -> None:
+        """Turn time steps given as text into integers.
+
+        Raises:
+            ValueError: If a text key is not an integer.
+        """
+        # JSON object keys are always text, and looking up the integer step in
+        # them finds nothing, so a loaded profile was 0 at every step without an
+        # error. Converting here covers every way to build one, not only the
+        # suite loader. Other key types stay as they are: int() would silently
+        # cut the fraction off a float.
+        self.trajectory_dict = {
+            int(step) if isinstance(step, str) else step: value
+            for step, value in self.trajectory_dict.items()
+        }
 
     def __call__(self, t):
         return self.trajectory_dict.get(t, 0.0)
