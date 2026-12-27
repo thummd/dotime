@@ -1,5 +1,12 @@
 # Structure-matched OSC/BTM gap results (paper §6.5, Tables 5–6, App. E)
 
+**Withdrawn.** Every observational checkpoint behind these gaps was trained on an all-zero
+target, those of the seed study and the lagged replication included. The paper withdraws
+the claim that these files supported. `../erratum/gap_tables_corrected.json` holds the two
+length sweeps with retrained observational checkpoints. No structure in it shows a gap
+beyond two standard errors at any length. The files here stay unchanged as the source of
+the published tables.
+
 Interventional-vs-observational direction-accuracy gap for the structure-matched
 Do-Over-Time-PFN checkpoints, produced with the upstream do-over-time-pfn eval
 harness (`analyze_s9ho.py` -> `analyze_s7.evaluate_checkpoint`). Paper name map:

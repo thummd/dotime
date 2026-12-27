@@ -36,8 +36,18 @@ bootstrap CIs) live under [`results/reference/`](https://github.com/thummd/dotim
 | VAR-OLS | 0.66±0.01 (0.64) | 1.92±0.04 (0.50) | 3.50±0.56 (0.50) | 62.1±4.6 (0.65) |
 | BackDoorOLS | 0.78±0.02 (0.65) | 1.84±0.03 (0.50) | 2.77±0.60 (0.53) | 46.6±1.4 (0.66) |
 | IV2SLS | 0.88±0.06 (0.67) | 1.84±0.03 (0.50) | 2.76±0.60 (0.51) | 46.6±1.4 (0.66) |
-| DoOverTimePFN (obs) | 0.67±0.01 (0.57) | 2.07±0.04 (0.51) | 2.97±0.70 (0.49) | 46.3±1.5 (0.62) |
-| DoOverTimePFN (int) | 0.67±0.01 (**0.66**) | 1.99±0.04 (0.49) | 4.07±0.87 (0.51) | 48.2±1.4 (**0.66**) |
+| DoOverTimePFN (obs), see note | 0.67±0.01 (0.57) | 2.07±0.04 (0.51) | 2.97±0.70 (0.49) | 46.3±1.5 (0.62) |
+| DoOverTimePFN (int) | 0.67±0.01 (0.66) | 1.99±0.04 (0.49) | 4.07±0.87 (0.51) | 48.2±1.4 (0.66) |
+
+**Note: the two PFN rows do not test interventional training.** The observational
+checkpoint `s9ho_all_obs` was trained on an all-zero target, so its row reflects a
+defect of the training code. The paper withdraws the claim that the interventional
+model beats an observational twin. In the pre-registered re-test, the interventional
+model scored 0.007 lower in effect-sign accuracy than an ablation trained on the same
+target with every intervention field withheld. The 95% confidence interval runs from
+−0.012 to −0.001. It lies inside the registered equivalence margin of 0.02, so the
+re-test establishes no practically meaningful advantage for either model. The record is in
+[`results/reference/prereg_2026-09/`](https://github.com/thummd/dotime/tree/main/results/reference/prereg_2026-09).
 
 Generic RMSE is on the raw (un-normalized) scale, hence the larger magnitudes.
 The PFN rows use the general `s9ho_all_causal` / `s9ho_all_obs` checkpoints
@@ -46,9 +56,12 @@ The PFN rows use the general `s9ho_all_causal` / `s9ho_all_obs` checkpoints
 features). Per-baseline NMSE on Identifiability (the near-saturation figures cited in the paper) ships as `results/reference/nmse_identifiability.json`. Direction-accuracy standard errors are ≤ 0.01 on every full-suite row;
 a constant prediction (Zero) has no sign and scores 0 by convention.
 
-Foundation-model int-vs-obs comparisons (TabPFN, Chronos-2) and the
-structure-matched OSC/BTM gap sweeps across trajectory lengths are in
-`results/reference/server/` and `results/reference/structure_matched/`.
+Foundation-model int-vs-obs comparisons (TabPFN, Chronos-2) are in
+`results/reference/server/`. The structure-matched OSC/BTM gap sweeps across trajectory
+lengths are in `results/reference/structure_matched/`. Their observational checkpoints
+have the same defect. With retrained checkpoints, no structure shows a gap beyond two
+standard errors at any length. These numbers are in
+`results/reference/erratum/gap_tables_corrected.json`.
 
 Per-tier and per-structure breakdowns are available in each submission JSON.
 

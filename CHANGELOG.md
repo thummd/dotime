@@ -65,6 +65,11 @@ All notable changes to `dotime` are documented here. The format follows
   Four docstrings credit the ported prior code and the Do-PFN paper by their authors.
 - The audit of the suites no longer says that the prior of `dot-RegimeSwitch-v1` has no
   hidden variable. The builder of the regime-switching systems loses the marks.
+- `docs/leaderboard.md` says that its two PFN rows do not test interventional training. The
+  observational checkpoint was trained on an all-zero target, and the paper withdraws the
+  claim that the interventional model beats it. The bold marks on that comparison are gone.
+  The README of `results/reference/structure_matched/` carries the same note, because its
+  gap sweeps used checkpoints with this defect.
 - The record of the detection-power study notes that the lower end of the interval of P5
   depends on the bootstrap seed, and that `do-SVAR` leads the pooled effect error through
   its abstentions.
