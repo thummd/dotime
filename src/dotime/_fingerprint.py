@@ -18,9 +18,9 @@ every future rebuild without any error. Two fingerprints pin a row:
 every released suite version in ``tests/data/frozen_fingerprints.json``, which
 ``tests/test_frozen_fingerprints.py`` regenerates.
 
-:func:`machine_record` names the processor of a run. It takes no part in any
-comparison. A build or a full regeneration stores it, so that a statement
-about the hardware a suite regenerates on rests on a record.
+:func:`machine_record` names the processor of a run. It takes no part in the
+comparison of fingerprints. A build or a full regeneration stores it, so that a
+statement about the hardware a suite regenerates on rests on a record.
 """
 
 from __future__ import annotations
@@ -120,8 +120,9 @@ def machine_record() -> dict[str, Any]:
     """Describe the processor and the memory of this machine for a public record.
 
     The record states on which hardware a build or a regeneration ran. Unlike
-    :func:`reference_env` it decides nothing: no comparison reads it. Records
-    are published, so it reads no host name, user name, serial number or path.
+    :func:`reference_env` it decides nothing about a fingerprint: no comparison
+    of rows reads it. Records are published, so it reads no host name, user
+    name, serial number or path.
 
     Returns:
         ``processor`` (model name), ``physical_cores``, ``logical_cpus``,

@@ -55,6 +55,33 @@ All notable changes to `dotime` are documented here. The format follows
   against a median effect of 0.48.
 - `docs/benchmarks.md` says what `VAR-OLS` computes. It is fitted to every row of the
   factual trajectory and forecasts the step after its end.
+- `scripts/adjustment_set_audit.py` stores its verdicts in
+  `results/reference/claim_check_2026-12/adjustment_sets.json` and names a path for every
+  back-door set that leaves one open. It also tests the set of the one-slice formula and
+  lists the self edges of every structure. Open paths of equal length are settled by the
+  node names, so that the record does not depend on the hash seed of the interpreter.
+  `tests/test_adjustment_set_audit.py` compares the record with a fresh audit.
+- `results/reference/claim_check_2026-12/zenodo_records.json` with its script: what Zenodo
+  reports for each of the 11 released suite versions. Every DOI of the registry is the
+  concept DOI of its records, every Zenodo record holds a `croissant.json`, and every shard
+  on Zenodo has the checksum that the fingerprint test pins.
+- `results/reference/claim_check_2026-12/croissant_check.json` with its script: what the 11
+  released Croissant files lack against version 1.0 of the specification. Four of the ten
+  required properties of a dataset are missing, no shard has a `contentUrl`, and no field
+  has the type `cr:Field` or a `source`. The shards declare a media type under which
+  `mlcroissant` 1.1.1 reads no parquet, and the list columns are described as single values.
+  A Croissant loader cannot read an episode through these files. The Hugging Face Hub
+  generates a description of its own for each mirrored suite. The record holds that the
+  library accepts all eight. A test by hand read episodes of two suites through them.
+- `dotime._fingerprint.machine_record` describes the processor, the cores, the memory and the
+  chassis of a machine, and reads no host or user name. `scripts/build_release.py` writes it
+  to `build_manifest.json`.
+- `scripts/fingerprint_frozen_suites.py --full` takes `--versions`, also for the first
+  release of `dot-Identifiability-v1`. Its record counts every column that the release
+  stores and names the number of workers and the machine.
+  `results/reference/claim_check_2026-12/laptop_regeneration.json` holds a run over all 11
+  released versions on a notebook with 8 cores. All 204,546 episodes were regenerated and
+  compared with their release in about 80 minutes, and every difference is a documented one.
 
 ### Changed
 - The erratum in `docs/benchmarks.md` said that `dot-RegimeSwitch-v1` has none of the column

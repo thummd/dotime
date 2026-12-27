@@ -1,8 +1,8 @@
-# Eight statements checked against stored results (December 2026)
+# Twelve statements checked against stored results (December 2026)
 
-A check of the paper against this repository found eight statements that no record held on its
-own. This folder recomputes them. Only Section 7 simulates trajectories, and no model is trained
-or asked for a new prediction.
+A check of the paper against this repository found twelve statements that no record held on its
+own. This folder recomputes them. Sections 7 and 12 simulate trajectories, and Sections 10 and 11
+read the archive. No model is trained or asked for a new prediction.
 
 | File | Contents |
 |---|---|
@@ -17,9 +17,18 @@ or asked for a new prediction.
 | `effect_decay.json` | Its curve, with the number of episodes at every offset, split by whether the treatment is still held |
 | `scripts/transfer_contrast.py` | Section 8, from the stored predictions of run D in `../review_runs_2026-12/` |
 | `transfer_contrast.json` | The size of the contrast on all queries and on the scored ones, by checkpoint |
+| `../../../scripts/adjustment_set_audit.py` | Section 9, the audit of the adjustment sets by d-separation. It stays with the scripts of the repository, where a test loads it |
+| `adjustment_sets.json` | Its verdicts. A back-door set or a front-door regression that fails comes with one path that it leaves open |
+| `scripts/zenodo_records.py` | Section 10, from the public interface of Zenodo |
+| `zenodo_records.json` | The digital object identifier (DOI) of every released version, the concept DOI, the files and the day of the request |
+| `scripts/croissant_check.py` | Section 11, from the Croissant file of every Zenodo record and from the Hugging Face Hub |
+| `croissant_check.json` | The properties that each file has and lacks, what the library `mlcroissant` reports, and the same for the descriptions that the mirror generates |
+| `../../../scripts/fingerprint_frozen_suites.py` | Section 12, with the options `--full --versions all` |
+| `laptop_regeneration.json` | Every regenerated episode compared with its release, the seconds per version and the machine |
 
 **Exploratory.** No prediction was registered for these checks. The third script takes about a
-minute with eight workers, and each of the others takes less than a minute:
+minute with eight workers. The last command takes more than an hour, and Section 12 gives its
+time. Each of the others takes less than a minute:
 
 ```bash
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/claim_check.py
@@ -27,7 +36,18 @@ PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/query_rule.p
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/regime_hidden_nodes.py --workers 8
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/effect_decay.py
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/transfer_contrast.py
+PYTHONPATH=src python scripts/adjustment_set_audit.py
+PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/zenodo_records.py
+python results/reference/claim_check_2026-12/scripts/croissant_check.py
+OMP_NUM_THREADS=1 PYTHONPATH=src nice python scripts/fingerprint_frozen_suites.py --full \
+    --versions all --workers 8 --out results/reference/claim_check_2026-12/laptop_regeneration.json
 ```
+
+The two scripts of Sections 10 and 11 need network access. `croissant_check.py` runs after
+`zenodo_records.py`, whose record it reads. It also needs a cached copy of every released
+version, `pyarrow` and `mlcroissant`, which is no dependency of the package. The last command
+regenerates every released episode from its configuration and its seeds and compares it with
+the cached copy.
 
 ## 1. The registered tests by trained structure
 
@@ -192,6 +212,196 @@ direction, because 3,079 effects are exactly zero and the median effect is zero 
 On fresh samples of the model's own training prior the picture is the same: a median contrast of
 0.0003 to 0.0010 on the 987 scored of 8,993 queries, against a median effect of 0.532.
 
+## 9. The adjustment sets of the appendix
+
+Appendix B of the paper says which variables the regressions of the reference estimators
+condition on. For two of them it names a path that the set leaves open.
+`scripts/adjustment_set_audit.py` tests these statements by d-separation in the graph of each
+structure, unrolled over consecutive time steps. The back-door and instrument checks use three
+steps with the onset in the middle. The front-door checks repeat with one to four steps before
+the onset. Until this record the script only printed its verdicts, and a test pinned those on
+the back-door and the front-door regressions. It now stores every verdict in
+`adjustment_sets.json`. A back-door set or a front-door regression that fails is stored with
+one path that it leaves open.
+
+| Statement of the appendix | Verdict in the record |
+|---|---|
+| Without the history, the self edges and the lagged edge from `X_T-1` to `Y_T` leave back-door paths open in `back_door`, `observed_confounder` and `confounder_mediator` | The set `X_T` is not a valid back-door set in any of the three structures. The one-slice formula of `back_door` and `confounder_mediator` adjusts for it, and that of `observed_confounder` adjusts for nothing. Open path: `A_T <- A_T-1 <- X_T-1 -> Y_T`, through the self edge of `A` and the lagged edge. Every variable of every structure has a self edge |
+| The parents of the treatment, `X_T` and `A_T-1`, form a valid back-door set in these three structures | Valid in all three, for the outcome at the onset and one step later. The three structures hide no variable |
+| `BackDoorOLS` conditions on `X_T` and `Y_T-1` | Not valid in the three structures. Open path: `A_T <- A_T-1 <- X_T-1 -> Y_T` |
+| `IV2SLS` omits `X_T-1` | The instrument is excluded given `X_T-1`. It is not excluded given nothing or given `Y_T-1` |
+| `FrontDoorOLS` leaves `M_T <- M_T-1 -> Y_T` open | Its outcome regression on `M_T`, `A_T` and `Y_T-1` is not valid in `front_door`, with that open path. It is valid once `M_T-1` is added |
+
+The record holds 88 verdicts on back-door sets, of which 18 are valid, four on the instrument
+and six on the two front-door regressions. Three of the six concern `confounder_mediator`,
+where the outcome regression leaves another path open, `M_T <- M_T-1 <- A_T-1 <- X_T-1 -> Y_T`.
+
+The record says which sets a graph makes valid. Which variables an estimator conditions on is
+in its code. `BackDoorOLSBaseline` and `IV2SLSBaseline` are in `src/dotime/baselines.py`, and
+`FrontDoorOLS` is in `../detection_power_2026-10/scripts/estimators.py`.
+
+Several open paths can share the shortest length. The graph library lists them in an order
+that changes with the hash seed of the interpreter, and so from run to run. The script
+therefore stores the first in the order of the node names. With the first listed path
+instead, 19 of the 70 stored back-door paths differ between the hash seeds 0 and 1.
+`tests/test_adjustment_set_audit.py` compares the stored record with a fresh audit.
+
+## 10. The records of the suites on Zenodo
+
+The paper prints one DOI per suite and calls it a concept DOI. A concept DOI names every
+version of a suite and resolves to the latest one. The DOI of a version names that version
+only. `zenodo_records.py` asks the public interface of Zenodo for the record of each of the 11
+released versions and compares it with the registry of the package. The stored answers are of
+27 December 2026.
+
+| Suite | Concept DOI | Versions, with their record ids |
+|---|---|---|
+| `dot-Identifiability-v1` | 10.5281/zenodo.20846063 | 1.2.0 (23095083), 1.1.0 (22673322), 1.0.0 (20919553) |
+| `dot-RegimeSwitch-v1` | 10.5281/zenodo.20846073 | 1.1.0 (24570950), 1.0.0 (20919599) |
+| `dot-Continuous-v1` | 10.5281/zenodo.20845980 | 1.0.0 (20919057) |
+| `dot-Generic-100k` | 10.5281/zenodo.20845982 | 1.0.0 (20919177) |
+| `dot-SeasonalTrend-v1` | 10.5281/zenodo.23095133 | 1.0.0 (23095134) |
+| `dot-Wide-v1` | 10.5281/zenodo.23095147 | 1.0.0 (23095148) |
+| `dot-Observed-v1` | 10.5281/zenodo.23095116 | 1.0.0 (23095117) |
+| `dot-ContinuousIrregular-v1` | 10.5281/zenodo.23095096 | 1.0.0 (23095097) |
+
+For every version the concept DOI that Zenodo reports is the DOI of the registry, and the DOI
+of the version is a different one. Every Zenodo record holds a `manifest.json` and a
+`croissant.json`. The checksum of each of the 44 shards on Zenodo equals the checksum that
+`tests/data/frozen_fingerprints.json` pins. The comparisons with the release that this file
+and Section 12 hold were therefore made on the archived bytes.
+
+## 11. What the Croissant files lack
+
+Every Zenodo record holds a `croissant.json`, and the paper cites Croissant for the metadata
+of the suites. `croissant_check.py` compares each of the 11 files with version 1.0 of the
+Croissant specification and hands it to `mlcroissant` 1.1.1, the Python library of the
+Croissant project. All 11 files have the same gaps. The files were read on 27 December 2026.
+
+**Dataset.** The specification lists nine properties as required and also requires
+`distribution`. Six of the ten are present: `@context`, `@type`, `description`, `license`,
+`name` and `distribution`. Four are missing: `conformsTo`, `url`, `creator` and `datePublished`.
+The files give a `citation` sentence and no `citeAs`, which the specification leaves optional.
+
+**Context.** The `@context` has two entries, the vocabulary of schema.org and the prefix `cr`.
+It lacks the entries of Appendix 1 of the specification, which map plain keys to terms of
+Croissant. The files write `md5`, `field` and `dataType` as plain keys. Under the short context
+these keys belong to the vocabulary of schema.org and not to that of Croissant.
+
+**Files.** Every shard has an identifier, a media type and an md5 checksum. No shard has a
+`contentUrl`, the address that a loader fetches. No shard has a `name` or a `sha256` checksum,
+and every `contentSize` holds `null`. The media type is `application/vnd.apache.parquet`. The
+specification names no media type for parquet. Version 1.1.1 of the library chooses its reader
+by the media type and reads parquet only under `application/x-parquet`.
+
+**Fields.** No field has the type `cr:Field`. No field has a `source`, the property that ties
+a field to a column of the files. The data types carry the prefix `cr`, as in `cr:Float`,
+`cr:Integer` and `cr:Text`, and in two files `cr:Boolean`. The specification names them with
+the prefix `sc`, as in `sc:Float`. The fields describe 5 of the 12 columns of a shard, and 7 of
+14 in the two suites with observation times and masks. No field describes
+`intervention_json`, `query_target`, `query_time`, `n_vars`, `length`, `scm_id` or
+`metadata_json`. These columns hold the intervention, the query, the sizes, the episode id and
+further metadata. The columns `x_obs`, `x_int` and `y_true` hold a list in every row, and so do
+`obs_times` and `obs_mask` in the two suites that have them. Their fields describe one value
+each. The specification marks a field with several values per record as `repeated`.
+
+**What the library reports.** On a file as released it stops with `KeyError: '@language'`.
+`@language` is an entry of the context of Appendix 1. With its standard context and the
+declaration of conformance added, the library reports two kinds of errors, the missing
+`contentUrl` and the missing type of every field. It calls `citeAs` and `datePublished`
+recommended. It does not mention `url` or `creator`.
+
+**A repaired file, by hand.** For `dot-Identifiability-v1` 1.2.0 we wrote a description with
+the standard context, the four missing properties, a `contentUrl`, the media type
+`application/x-parquet`, and typed fields with a `source` and the mark `repeated`. The library
+accepted it and read the first three episodes, which equal the first rows of the archived
+shard. With the media type of the released files in its place, the library accepted the
+description and stopped at the first shard. Without the mark `repeated` it still returned
+the lists. The record does not hold this test.
+
+**The mirror.** The Hugging Face Hub generates a Croissant description of its own for each
+mirrored suite, from its parquet conversion of the repository. The eight descriptions declare
+version 1.1 of the specification and describe every column of a shard. Of the ten required
+properties only `datePublished` is missing. The library accepts each description and calls
+`citeAs`, `datePublished` and `version` recommended. Such a description belongs to the latest
+state of a repository and names no version of a suite. The record holds these facts for all
+eight suites. It does not hold a read of the data. In a test by hand on two of the eight
+suites, the library read the first three episodes of `dot-Continuous-v1` and of
+`dot-Observed-v1` through these descriptions. They equal the first rows of the archived shards
+in every column.
+
+**What follows.** A reader can open a `croissant.json` as JSON and find the name, the licence,
+the checksums and the described columns. A Croissant loader cannot read an episode through
+it. Through the description of the mirror it can, as the test by hand showed for two suites.
+A statement that the suites carry Croissant metadata therefore holds for the presence of the
+files and for the descriptions of the mirror. It does not hold for the use of the archived
+files by a loader. The package reads neither. It finds the shards through `manifest.json`. The
+released files are unchanged. A corrected file needs a new version of each Zenodo record,
+which keeps the concept DOI.
+
+## 12. A full regeneration of every released version on a laptop
+
+The paper says that every suite regenerates from its seeds on a laptop processor. The tests
+regenerate 13 to 46 pinned rows of each released version. A record of September 2026,
+`../audit_2026-09/frozen_regeneration.json`, holds a full regeneration of two versions and
+does not name its machine. This record regenerates every episode of all 11 released
+versions from the release configuration and the seeds. It compares each one with the released
+row of the cached copy. Section 10 shows that the cached shards have the checksums of the
+archive.
+
+**Code.** The run started from a clean clone of this repository at commit `888c202`, and the
+clone was unchanged at the end. The package code is that of the commit. Its version string is
+0.3.0, which the record stores. The commit is later than the release 0.3.0 on PyPI, and the
+record does not store the commit.
+
+**Machine.** A notebook with the processor AMD Ryzen 7 7840HS, which has 8 cores and 16
+hardware threads. The operating system reports 32.4 GB of memory, counted in units of 10^9
+bytes. The run used 8 worker processes with one thread each, under Linux with Python
+3.14.4, torch 2.10.0+cu128 and numpy 2.4.2. It set `OMP_NUM_THREADS=1` and ran under `nice`.
+The record names no host and no account.
+
+| Version | Episodes | Seconds | Columns equal to the release in every episode |
+|---|---|---|---|
+| `dot-Identifiability-v1` 1.0.0 | 10,800 | 78 | 9 of 12 |
+| `dot-Identifiability-v1` 1.1.0 | 10,800 | 78 | 11 of 12 |
+| `dot-RegimeSwitch-v1` 1.0.0 | 9,999 | 242 | 11 of 12 |
+| `dot-Continuous-v1` 1.0.0 | 9,999 | 74 | 11 of 12 |
+| `dot-Generic-100k` 1.0.0 | 100,000 | 1,247 | 11 of 12 |
+| `dot-Identifiability-v1` 1.2.0 | 12,150 | 91 | 12 of 12 |
+| `dot-SeasonalTrend-v1` 1.0.0 | 10,000 | 62 | 12 of 12 |
+| `dot-Wide-v1` 1.0.0 | 10,000 | 2,553 | 12 of 12 |
+| `dot-Observed-v1` 1.0.0 | 10,800 | 79 | 14 of 14 |
+| `dot-ContinuousIrregular-v1` 1.0.0 | 9,999 | 115 | 14 of 14 |
+| `dot-RegimeSwitch-v1` 1.1.0 | 9,999 | 207 | 12 of 12 |
+| All 11 versions | 204,546 | 4,826 | n/a |
+
+The run took about 80 minutes. `dot-Wide-v1` took about 43 minutes and `dot-Generic-100k`
+about 21 minutes. Each of the nine other versions took between 62 and 242 seconds. These
+are wall-clock times of one run on a machine that did other light work, so they vary from run
+to run. The seconds of a version cover the regeneration and the comparison of its episodes.
+Each chunk of 250 episodes also reads its shard again and checks its checksum. The times are
+therefore upper bounds for the generation and no benchmark.
+
+Every difference from a release is a documented one. The six versions without a difference
+include `dot-Observed-v1` and `dot-ContinuousIrregular-v1`, whose shards have two more
+columns, for observation times and masks. In the five other versions `metadata_json` differs in
+every episode, because their released metadata predates keys that the package writes now. The
+script checks that every released key is still present with an equal value. The one exception
+is `y_causal_effect` in the first release of `dot-Identifiability-v1`, which must equal the
+released `y_true`. In that release `x_obs` also differs in 7,713 episodes and `structure` in
+1,350. The released `x_obs` has another column order with the hidden variables unmasked. The
+erratum in `docs/benchmarks.md` describes this and the `y_causal_effect` field. The 1,350
+episodes of `bi_variate` were released under the older label `rct_no_confounding`, which the
+loader maps to the current one. The script checks each difference row by row and writes
+nothing if one is not explained.
+
+The comparison asks for identical values in every column. Float results can differ in the
+last bit between processors and library builds. The equality was therefore observed in this
+one environment and says nothing about another one. The entry `known_differences` of the
+record describes `metadata_json` with the words "Every version". That wording is older than
+the six later versions, whose metadata does not differ. The counts of the table are what the
+run found.
+
 ## Gates
 
 `claim_check.py` stops without writing if a stored value is not reproduced:
@@ -213,3 +423,19 @@ the figure script.
 `transfer_contrast.py` logs the target statistics of both arms and stops on a degenerate arm. It
 also stops if it does not reproduce the number of queries, the number of scored queries and the
 two medians that the record of run D stores.
+
+`scripts/adjustment_set_audit.py` reads no target and draws no random number.
+
+`zenodo_records.py` reads no target. It stops if a concept DOI or a version label differs from
+the registry, or if the DOI of a version is the concept DOI. It also stops if a record lacks
+`manifest.json` or `croissant.json`, if a shard on Zenodo has another checksum than the pinned
+one, or if the number of versions differs from the number of pinned versions.
+
+`croissant_check.py` reads no target. It stops if a file that it reads does not have the
+checksum of the Zenodo record.
+
+The full regeneration writes no suite. It compares every regenerated row with the released
+row, in every column that the release stores. It stops without writing if a row differs from
+the release in a way that no documented difference explains. The target statistics of the
+released rows are stored elsewhere. The manifests of six versions hold them, and
+`../audit_2026-09/frozen_target_qa.json` holds those of the five others.

@@ -798,6 +798,9 @@ difference is not such an effect. The known errors of the first release are list
 config under `scripts/`, with one deterministic seed per episode and without an
 accelerator. The manifest of a suite records the hash of its config and the package version
 of the build. The builds date from June to November 2026.
+A regeneration of all 11 released versions, with every episode compared with its
+release, took about 80 minutes with 8 workers on a notebook with 8 cores. The record is
+`results/reference/claim_check_2026-12/laptop_regeneration.json`.
 
 **Draws that are repeated.** Some draws are repeated until a condition holds, so the episodes
 are not plain draws from the prior.
@@ -825,7 +828,12 @@ of the paper are proofs of concept and give no guarantee for real data.
 **Distribution.** Each suite is archived on Zenodo under a concept DOI with immutable
 versions and mirrored on the Hugging Face Hub (`thummd/dot-*`) with one tag per version,
 under CC-BY-4.0. `load_benchmark` downloads a suite and verifies its checksums. The package
-is on PyPI under Apache-2.0.
+is on PyPI under Apache-2.0. Every Zenodo record holds a `croissant.json` with the name, the
+licence, the checksums and a description of five columns, or of seven in the two suites with
+observation times. The files lack properties that the Croissant specification requires, and a
+Croissant loader cannot read an episode through them. The Hugging Face Hub generates a
+description of its own for each mirrored suite, which the Python library of the Croissant
+project accepts. `results/reference/claim_check_2026-12/` lists what is missing.
 
 **Maintenance.** The suites are maintained in this repository, and its issue tracker is the
 contact. A released version never changes. A correction ships as a new version, is listed in

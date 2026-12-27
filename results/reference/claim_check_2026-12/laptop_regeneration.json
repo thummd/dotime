@@ -1,0 +1,340 @@
+{
+ "generated_by": "scripts/fingerprint_frozen_suites.py --full",
+ "package_version": "0.3.0",
+ "env": {
+  "platform": "Linux-x86_64",
+  "torch": "2.10.0+cu128",
+  "numpy": "2.4.2",
+  "cpu_capability": "AVX512"
+ },
+ "python": "3.14.4",
+ "workers": 8,
+ "machine": {
+  "processor": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics",
+  "physical_cores": 8,
+  "logical_cpus": 16,
+  "memory_gb": 32.4,
+  "chassis_type": 10,
+  "chassis": "notebook"
+ },
+ "known_differences": {
+  "metadata_json": "Every version. The released metadata predates query_time_idx, diverged, pair_mode, query_offset_range, self_query, query_in_window and window_end_idx, so the current make_episode metadata_json is pinned instead. Checked: every released key is present with an equal value, except y_causal_effect of dot-Identifiability-v1 1.0.0, which must equal the released y_true (v1 erratum: the effect was taken against the causally masked, all-zero observational arm).",
+  "x_obs": "dot-Identifiability-v1 1.0.0 only (v1 erratum): the released x_obs is in topological column order with hidden variables unmasked. Checked: realigning the released x_obs with its row of the realignment sidecar reproduces the current x_obs bit for bit.",
+  "structure": "dot-Identifiability-v1 1.0.0 only: the bi_variate structure was released under its old label rct_no_confounding, which _release_io._STRUCTURE_ALIASES maps to bi_variate at read time. Checked: the alias maps the released label to the current one."
+ },
+ "unexplained_differences": 0,
+ "versions": {
+  "dot-Identifiability-v1-1.0.0": {
+   "suite": "dot-Identifiability-v1",
+   "version": "1.0.0",
+   "config": "release_config.yaml",
+   "suite_seed": 20261719,
+   "n_rows": 10800,
+   "shard_md5": {
+    "shard-0000.parquet": "09ef713c40773c83dfdec1e01beb357f",
+    "shard-0001.parquet": "6904afa92ac742c389e2fdf4df303b97",
+    "shard-0002.parquet": "ef92e513877721c6202008418fefa23f"
+   },
+   "rows_matching_release": {
+    "scm_id": 10800,
+    "structure": 9450,
+    "tier": 10800,
+    "n_vars": 10800,
+    "length": 10800,
+    "x_obs": 3087,
+    "x_int": 10800,
+    "intervention_json": 10800,
+    "query_target": 10800,
+    "query_time": 10800,
+    "y_true": 10800,
+    "metadata_json": 0
+   },
+   "seconds": 77.6
+  },
+  "dot-Identifiability-v1-1.1.0": {
+   "suite": "dot-Identifiability-v1",
+   "version": "1.1.0",
+   "config": "release_config_v1_1.yaml",
+   "suite_seed": 20261719,
+   "n_rows": 10800,
+   "shard_md5": {
+    "shard-0000.parquet": "d7cbd480ea9fee82682cfe81086709d8",
+    "shard-0001.parquet": "00cc67f600b90f7c5564ce4fcbe1a456",
+    "shard-0002.parquet": "31163225014146a0ec6b44978fda394d"
+   },
+   "rows_matching_release": {
+    "scm_id": 10800,
+    "structure": 10800,
+    "tier": 10800,
+    "n_vars": 10800,
+    "length": 10800,
+    "x_obs": 10800,
+    "x_int": 10800,
+    "intervention_json": 10800,
+    "query_target": 10800,
+    "query_time": 10800,
+    "y_true": 10800,
+    "metadata_json": 0
+   },
+   "seconds": 77.5
+  },
+  "dot-RegimeSwitch-v1-1.0.0": {
+   "suite": "dot-RegimeSwitch-v1",
+   "version": "1.0.0",
+   "config": "release_config.yaml",
+   "suite_seed": 20262719,
+   "n_rows": 9999,
+   "shard_md5": {
+    "shard-0000.parquet": "6a1e6e97f0a4051d227b4d258ce3a59d",
+    "shard-0001.parquet": "d361bbf78792e8305e120f08d09b526e"
+   },
+   "rows_matching_release": {
+    "scm_id": 9999,
+    "structure": 9999,
+    "tier": 9999,
+    "n_vars": 9999,
+    "length": 9999,
+    "x_obs": 9999,
+    "x_int": 9999,
+    "intervention_json": 9999,
+    "query_target": 9999,
+    "query_time": 9999,
+    "y_true": 9999,
+    "metadata_json": 0
+   },
+   "seconds": 242.4
+  },
+  "dot-Continuous-v1-1.0.0": {
+   "suite": "dot-Continuous-v1",
+   "version": "1.0.0",
+   "config": "release_config.yaml",
+   "suite_seed": 20263719,
+   "n_rows": 9999,
+   "shard_md5": {
+    "shard-0000.parquet": "872b04c4d8cbe4fce9b34075d29aa8a2",
+    "shard-0001.parquet": "3720069bb042e57e7bca659841e23718"
+   },
+   "rows_matching_release": {
+    "scm_id": 9999,
+    "structure": 9999,
+    "tier": 9999,
+    "n_vars": 9999,
+    "length": 9999,
+    "x_obs": 9999,
+    "x_int": 9999,
+    "intervention_json": 9999,
+    "query_target": 9999,
+    "query_time": 9999,
+    "y_true": 9999,
+    "metadata_json": 0
+   },
+   "seconds": 73.5
+  },
+  "dot-Generic-100k-1.0.0": {
+   "suite": "dot-Generic-100k",
+   "version": "1.0.0",
+   "config": "release_config.yaml",
+   "suite_seed": 20264719,
+   "n_rows": 100000,
+   "shard_md5": {
+    "shard-0000.parquet": "21c1f35520d830ca1336dc61ea77b8e9",
+    "shard-0001.parquet": "b80fd2a8c56406b249bbf63a3153ed5a",
+    "shard-0002.parquet": "8592bcbb42a33edb725adb34b44bd6f5",
+    "shard-0003.parquet": "89592151f5751d7771a818b69cc6d9bd",
+    "shard-0004.parquet": "ac1503b9ff4ffe2e38b4afa18713ae91",
+    "shard-0005.parquet": "9cdc4b54009c0f8f91cb49cdf7d48fba",
+    "shard-0006.parquet": "8ada7f38abb6b6f1483d348bd0740161",
+    "shard-0007.parquet": "9bdd41a564133771333b2cb2767849ee",
+    "shard-0008.parquet": "ad6bc3af584d22c6a2ca3c046fb76066",
+    "shard-0009.parquet": "53a594fd75acd98dc5578a2f5ddc9eb8",
+    "shard-0010.parquet": "a1e2cda8514b7cac98122abf8f6f9834",
+    "shard-0011.parquet": "5a03e84ffa79a6833fb32efeb7206c88",
+    "shard-0012.parquet": "3d0d83a0f49a082205b96be0f089bb1f",
+    "shard-0013.parquet": "1757a43ff209a5f8f7a3116b1ad7618b",
+    "shard-0014.parquet": "793459dbd432f9bd19fe57d5e16b1c95",
+    "shard-0015.parquet": "5d6fe57e00483773b1ab79cb0d28d628",
+    "shard-0016.parquet": "c92bd370d3e1a29fff129fad31623aac",
+    "shard-0017.parquet": "36de9279c516c740d895006f0ca91f10",
+    "shard-0018.parquet": "f4413b6d9e8a30d9d99e4e6cb6b7772d",
+    "shard-0019.parquet": "91bb7a66c160aa78615a42e24763a9e6"
+   },
+   "rows_matching_release": {
+    "scm_id": 100000,
+    "structure": 100000,
+    "tier": 100000,
+    "n_vars": 100000,
+    "length": 100000,
+    "x_obs": 100000,
+    "x_int": 100000,
+    "intervention_json": 100000,
+    "query_target": 100000,
+    "query_time": 100000,
+    "y_true": 100000,
+    "metadata_json": 0
+   },
+   "seconds": 1246.7
+  },
+  "dot-Identifiability-v1-1.2.0": {
+   "suite": "dot-Identifiability-v1",
+   "version": "1.2.0",
+   "config": "release_config_v1_2.yaml",
+   "suite_seed": 20261719,
+   "n_rows": 12150,
+   "shard_md5": {
+    "shard-0000.parquet": "3994e20d23af5aecb322e8503f1b47ae",
+    "shard-0001.parquet": "e3f5a3354f471d730f1537fe6b44dae5",
+    "shard-0002.parquet": "121ce5c241664325ddb30979485ccc80"
+   },
+   "rows_matching_release": {
+    "scm_id": 12150,
+    "structure": 12150,
+    "tier": 12150,
+    "n_vars": 12150,
+    "length": 12150,
+    "x_obs": 12150,
+    "x_int": 12150,
+    "intervention_json": 12150,
+    "query_target": 12150,
+    "query_time": 12150,
+    "y_true": 12150,
+    "metadata_json": 12150
+   },
+   "seconds": 91.3
+  },
+  "dot-SeasonalTrend-v1-1.0.0": {
+   "suite": "dot-SeasonalTrend-v1",
+   "version": "1.0.0",
+   "config": "release_config_seasonal_trend.yaml",
+   "suite_seed": 20262001,
+   "n_rows": 10000,
+   "shard_md5": {
+    "shard-0000.parquet": "dc36ba7267267afcc3b36a0fa45109c5",
+    "shard-0001.parquet": "fdecb5626467d3d2db3a2b1a135a80b9"
+   },
+   "rows_matching_release": {
+    "scm_id": 10000,
+    "structure": 10000,
+    "tier": 10000,
+    "n_vars": 10000,
+    "length": 10000,
+    "x_obs": 10000,
+    "x_int": 10000,
+    "intervention_json": 10000,
+    "query_target": 10000,
+    "query_time": 10000,
+    "y_true": 10000,
+    "metadata_json": 10000
+   },
+   "seconds": 62.3
+  },
+  "dot-Wide-v1-1.0.0": {
+   "suite": "dot-Wide-v1",
+   "version": "1.0.0",
+   "config": "release_config_wide.yaml",
+   "suite_seed": 20262002,
+   "n_rows": 10000,
+   "shard_md5": {
+    "shard-0000.parquet": "837411e6b03ca657975a80f225baf681",
+    "shard-0001.parquet": "bd3ed43a6450a69d93f8dc3876c37065"
+   },
+   "rows_matching_release": {
+    "scm_id": 10000,
+    "structure": 10000,
+    "tier": 10000,
+    "n_vars": 10000,
+    "length": 10000,
+    "x_obs": 10000,
+    "x_int": 10000,
+    "intervention_json": 10000,
+    "query_target": 10000,
+    "query_time": 10000,
+    "y_true": 10000,
+    "metadata_json": 10000
+   },
+   "seconds": 2553.0
+  },
+  "dot-Observed-v1-1.0.0": {
+   "suite": "dot-Observed-v1",
+   "version": "1.0.0",
+   "config": "release_config_observed_v1.yaml",
+   "suite_seed": 20261719,
+   "n_rows": 10800,
+   "shard_md5": {
+    "shard-0000.parquet": "47885ed87bb7db1dff514c04a112270c",
+    "shard-0001.parquet": "77b01461b80fd51a1a33b7ca22bf236f",
+    "shard-0002.parquet": "a37dec573910f40ae69ccc9454be2564"
+   },
+   "rows_matching_release": {
+    "scm_id": 10800,
+    "structure": 10800,
+    "tier": 10800,
+    "n_vars": 10800,
+    "length": 10800,
+    "x_obs": 10800,
+    "x_int": 10800,
+    "intervention_json": 10800,
+    "query_target": 10800,
+    "query_time": 10800,
+    "y_true": 10800,
+    "metadata_json": 10800,
+    "obs_times": 10800,
+    "obs_mask": 10800
+   },
+   "seconds": 79.4
+  },
+  "dot-ContinuousIrregular-v1-1.0.0": {
+   "suite": "dot-ContinuousIrregular-v1",
+   "version": "1.0.0",
+   "config": "release_config_continuous_irregular.yaml",
+   "suite_seed": 20263719,
+   "n_rows": 9999,
+   "shard_md5": {
+    "shard-0000.parquet": "068ff830528d06cae78b52ff919d911e",
+    "shard-0001.parquet": "512075ff51fdbc023a416b6465aa5348"
+   },
+   "rows_matching_release": {
+    "scm_id": 9999,
+    "structure": 9999,
+    "tier": 9999,
+    "n_vars": 9999,
+    "length": 9999,
+    "x_obs": 9999,
+    "x_int": 9999,
+    "intervention_json": 9999,
+    "query_target": 9999,
+    "query_time": 9999,
+    "y_true": 9999,
+    "metadata_json": 9999,
+    "obs_times": 9999,
+    "obs_mask": 9999
+   },
+   "seconds": 115.1
+  },
+  "dot-RegimeSwitch-v1-1.1.0": {
+   "suite": "dot-RegimeSwitch-v1",
+   "version": "1.1.0",
+   "config": "release_config_regime_v1_1.yaml",
+   "suite_seed": 20262719,
+   "n_rows": 9999,
+   "shard_md5": {
+    "shard-0000.parquet": "28249c5b9e4c27e2cc7a5a0dfc29eebd",
+    "shard-0001.parquet": "4c09485d68c27c158d6a26f184ea19d9"
+   },
+   "rows_matching_release": {
+    "scm_id": 9999,
+    "structure": 9999,
+    "tier": 9999,
+    "n_vars": 9999,
+    "length": 9999,
+    "x_obs": 9999,
+    "x_int": 9999,
+    "intervention_json": 9999,
+    "query_target": 9999,
+    "query_time": 9999,
+    "y_true": 9999,
+    "metadata_json": 9999
+   },
+   "seconds": 206.9
+  }
+ }
+}
