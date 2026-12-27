@@ -1,7 +1,8 @@
-# Seven statements checked against stored results (December 2026)
+# Eight statements checked against stored results (December 2026)
 
-A check of the paper against this repository found seven statements that no record held on its
-own. This folder recomputes them. Only Section 7 simulates trajectories, and no model is trained.
+A check of the paper against this repository found eight statements that no record held on its
+own. This folder recomputes them. Only Section 7 simulates trajectories, and no model is trained
+or asked for a new prediction.
 
 | File | Contents |
 |---|---|
@@ -13,16 +14,19 @@ own. This folder recomputes them. Only Section 7 simulates trajectories, and no 
 | `regime_hidden_nodes.json` | Its counts |
 | `dot-RegimeSwitch-v1-<version>_hidden_nodes.jsonl.gz` | The hidden columns of every episode, one line per episode |
 | `scripts/effect_decay.py` | Section 7, from the 800 systems that the script of Figure 4 draws |
-| `effect_decay.json` | Its curve, with the number of episodes at every offset |
+| `effect_decay.json` | Its curve, with the number of episodes at every offset, split by whether the treatment is still held |
+| `scripts/transfer_contrast.py` | Section 8, from the stored predictions of run D in `../review_runs_2026-12/` |
+| `transfer_contrast.json` | The size of the contrast on all queries and on the scored ones, by checkpoint |
 
-**Exploratory.** No prediction was registered for these checks. The first two scripts and the
-fourth take less than a minute each, and the third takes about a minute with eight workers:
+**Exploratory.** No prediction was registered for these checks. The third script takes about a
+minute with eight workers, and each of the others takes less than a minute:
 
 ```bash
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/claim_check.py
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/query_rule.py
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/regime_hidden_nodes.py --workers 8
 PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/effect_decay.py
+PYTHONPATH=src python results/reference/claim_check_2026-12/scripts/transfer_contrast.py
 ```
 
 ## 1. The registered tests by trained structure
@@ -141,16 +145,52 @@ curve, so that the sentence on the figure rests on a file.
 |---|---|---|---|---|---|---|---|---|---|---|
 | Mean absolute effect | 0.000 | 0.957 | 0.886 | 1.017 | 0.994 | 0.953 | 0.939 | 0.857 | 0.705 | 0.365 |
 | Episodes | 800 | 800 | 800 | 800 | 800 | 795 | 790 | 788 | 752 | 597 |
+| Episodes that still hold the treatment | 800 | 800 | 800 | 800 | 799 | 735 | 669 | 643 | 459 | 147 |
+| Their mean | 0.000 | 0.957 | 0.886 | 1.017 | 0.994 | 0.979 | 1.024 | 0.948 | 0.964 | 0.982 |
+| Mean of the others | n/a | n/a | n/a | n/a | 0.596 | 0.646 | 0.470 | 0.453 | 0.301 | 0.163 |
 
 The effect is the absolute difference of the two arms, in standard deviations of the factual
 outcome over its trajectory. The mean peaks 3 steps after the onset, at 1.017. From step 1 to
 step 13 it stays between 0.886 and 1.017. Every later mean is lower, at most 0.870, and the
-mean falls to 0.365 at step 35. The decline therefore starts about ten steps after the peak. This
-reading uses no threshold: step 13 is the last one from which every later mean lies below every
-mean since step 1.
+mean falls to 0.365 at step 35. Step 13 is the last one from which every later mean lies below
+every mean since step 1, a reading that uses no threshold.
+
+**Why the curve falls.** The generator holds the treatment only inside a window. In these systems
+a window has 5 to 56 rows, with a median of 23. While the treatment is held, the mean effect stays
+between 0.886 and 1.088 at every step from 1 to 35. After its release the effect fades, and these
+episodes average between 0.163 and 0.709. The curve of the figure therefore falls because more and
+more windows have closed, and not because the effect fades under a held treatment. At step 10,
+735 of 795 episodes still hold the treatment, at step 20 459 of 752, and at step 35 147 of 597. The first
+version of this section, of 2026-12-27, said that the decline starts about ten steps after the
+peak. That describes the mean over these 800 systems and not the dynamics of a system, so the
+sentence was replaced on the same day.
 
 A trajectory that ends before an offset does not contribute to it. The number of episodes
 therefore falls from 800 to 597, and the later means are not means over all 800 systems.
+
+## 8. The contrast of the transfer model on the scored queries
+
+Run D of `../review_runs_2026-12/` asks whether the transfer model responds to the intervention
+value on synthetic data. Its contrast is the prediction at the intervention value minus the
+prediction at the factual treatment value. The record of run D gives the median size of this
+contrast over all 6,600 queries of `dot-Continuous-v1`, next to the median effect over the 1,953
+scored queries. The two medians describe different sets of queries. This record puts both on
+the same set, from the stored predictions of the five checkpoints.
+
+| Queries | Count | Median absolute effect | Median absolute contrast, by checkpoint |
+|---|---|---|---|
+| All | 6,600 | 0.000 | 0.0003 to 0.0009 |
+| Scored, absolute effect of at least 0.1 | 1,953 | 0.477 | 0.0005 to 0.0015 |
+
+On the scored queries the contrast is about 300 to 1,000 times smaller than the effect. The
+treatment moves by a median of 1.58 between the two predictions, and the largest contrast of a
+checkpoint on these queries is between 0.07 and 0.16. The two predictions fall on different sides
+of the factual level in at most 2 of the 1,953 queries. The model therefore responds to the value,
+but far too weakly to change a score. Over all queries the comparison would mislead in the other
+direction, because 3,079 effects are exactly zero and the median effect is zero to three decimals.
+
+On fresh samples of the model's own training prior the picture is the same: a median contrast of
+0.0003 to 0.0010 on the 987 scored of 8,993 queries, against a median effect of 0.532.
 
 ## Gates
 
@@ -169,3 +209,7 @@ the released ones.
 `effect_decay.py` logs the target statistics of both arms and stops on a degenerate arm. It also
 stops if the arms of a system differ before the onset, or if its curve differs from the curve of
 the figure script.
+
+`transfer_contrast.py` logs the target statistics of both arms and stops on a degenerate arm. It
+also stops if it does not reproduce the number of queries, the number of scored queries and the
+two medians that the record of run D stores.

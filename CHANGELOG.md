@@ -44,6 +44,17 @@ All notable changes to `dotime` are documented here. The format follows
   reaches a mean correlation of 0.88 on the warfarin probe.
 - `docs/benchmarks.md` lists the draws that a build repeats until a condition holds, and
   says that the query of the two larger suites follows the largest effect.
+- `results/reference/claim_check_2026-12/effect_decay.json` with its script: the mean
+  absolute effect and the number of episodes at every offset of the 800 continuous-time
+  back-door systems that `scripts/fig_effect_decay.py` draws, split by whether the treatment
+  is still held. The mean falls because treatment windows end. While the treatment is held,
+  it stays between 0.89 and 1.09 standard deviations.
+- `results/reference/claim_check_2026-12/transfer_contrast.json` with its script: the size
+  of the transfer model's contrast on the 1,953 scored queries of `dot-Continuous-v1`, from
+  the stored predictions of the review runs. Its median is 0.0005 to 0.0015 by checkpoint,
+  against a median effect of 0.48.
+- `docs/benchmarks.md` says what `VAR-OLS` computes. It is fitted to every row of the
+  factual trajectory and forecasts the step after its end.
 
 ### Changed
 - The erratum in `docs/benchmarks.md` said that `dot-RegimeSwitch-v1` has none of the column
@@ -73,6 +84,12 @@ All notable changes to `dotime` are documented here. The format follows
 - The record of the detection-power study notes that the lower end of the interval of P5
   depends on the bootstrap seed, and that `do-SVAR` leads the pooled effect error through
   its abstentions.
+
+- The README of `results/reference/review_runs_2026-12/` set the median contrast of the
+  transfer model over all 6,600 queries, 0.0003 to 0.0009, next to the median effect of the
+  1,953 scored ones, 0.48. It now names both sets.
+- The README of `results/reference/suite_audit_2026-12/` calls its three checks necessary
+  and not sufficient.
 
 ### Fixed
 - `episode.intervention.values(t)` returns the imposed value for the trajectory profiles of a

@@ -38,8 +38,12 @@ In row F1 the columns a and b are themselves gaps in percentage points.
   regression. It explains no resolved part of its effect error on `back_door`. The rate stays at 44%, far
   above 0.10, so the short history is another reason. The exploratory table below supports this.
 - **D1 includes zero.** The transfer model shows no measurable response to the intervention value on
-  synthetic data. The two transfer tasks therefore say nothing about causal estimation. Its median
-  absolute contrast lies between 0.0003 and 0.0009 by seed, against a median effect of 0.48.
+  synthetic data. The two transfer tasks therefore say nothing about causal estimation. This reading
+  was fixed before the run and concerns the effect sign. The predictions themselves do move with the
+  value, far too little to change a sign. Over all 6,600 queries the median absolute contrast lies
+  between 0.0003 and 0.0009 by seed. The median effect of 0.48 covers the 1,953 scored queries only,
+  on which the median contrast lies between 0.0005 and 0.0015. This bullet set the two medians side
+  by side until 2026-12-27, see Section 8 of `../claim_check_2026-12/`.
 - **E1 includes zero.** The correlations of the warfarin task describe the shape of the curves. The
   error shows no gain over a constant that uses no measurement of the subject.
 - **F1 shrinks the gap by more than half.** The released grids differ mainly in their integration and
