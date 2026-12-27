@@ -1,6 +1,6 @@
 # Frozen Benchmark Suites
 
-DoTime ships eight versioned, immutable suites for reproducible evaluation. Each has a Zenodo DOI and Croissant metadata. The four v1 suites come first. `dot-Wide-v1`, `dot-SeasonalTrend-v1`, `dot-Observed-v1` and `dot-ContinuousIrregular-v1`, released with 0.2.0, have their own sections below. A datasheet closes the page.
+DoTime ships eight versioned, immutable suites for reproducible evaluation. Each has a Zenodo DOI and a mirror on the Hugging Face Hub that serves Croissant metadata. The `croissant.json` files of the archive lack required properties, which `results/reference/claim_check_2026-12/` lists. The four v1 suites come first. `dot-Wide-v1`, `dot-SeasonalTrend-v1`, `dot-Observed-v1` and `dot-ContinuousIrregular-v1`, released with 0.2.0, have their own sections below. A datasheet closes the page.
 
 ## Suites
 

@@ -29,7 +29,7 @@ estimates interventional effects.
 - **Nine named identification structures** (back-door, front-door, IV, one non-identified, …) with
   exact interventional ground truth. Shared-noise counterfactuals from suite v1.1.0.
 - **Reference baselines** and **eight frozen evaluation suites** (released with
-  Zenodo DOIs and Croissant metadata).
+  Zenodo DOIs and mirrored on the Hugging Face Hub, which serves Croissant metadata).
 
 ## Install
 
