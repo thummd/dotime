@@ -1,0 +1,1117 @@
+{
+ "generated_by": "scripts/adjustment_set_audit.py",
+ "slices": 3,
+ "onset_slice": 1,
+ "front_door_histories": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "structures": {
+  "back_door": {
+   "columns": [
+    "A",
+    "X",
+    "Y"
+   ],
+   "hidden": [],
+   "instantaneous_edges": [
+    "X->A",
+    "X->Y",
+    "A->Y"
+   ],
+   "lagged_cross_edges": [
+    "X(t-1)->Y(t)"
+   ],
+   "self_edges": [
+    "X(t-1)->X(t)",
+    "A(t-1)->A(t)",
+    "Y(t-1)->Y(t)"
+   ],
+   "back_door_ols_set": [
+    "X"
+   ],
+   "back_door_sets": [
+    {
+     "outcome_offset": 0,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- X_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1",
+      "X_T"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 0,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "X_T-1",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- X_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- X_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{X_T}",
+     "variables": [
+      "X_T"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{X_T, Y_T-1} (BackDoorOLS)",
+     "variables": [
+      "X_T",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- X_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1",
+      "X_T"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 1,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "X_T-1",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- X_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- X_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{X_T}",
+     "variables": [
+      "X_T"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{X_T, Y_T-1} (BackDoorOLS)",
+     "variables": [
+      "X_T",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T -> Y_T+1"
+    }
+   ],
+   "instrument": [],
+   "front_door": []
+  },
+  "observed_confounder": {
+   "columns": [
+    "A",
+    "X",
+    "Y"
+   ],
+   "hidden": [],
+   "instantaneous_edges": [
+    "X->A"
+   ],
+   "lagged_cross_edges": [
+    "X(t-1)->Y(t)"
+   ],
+   "self_edges": [
+    "X(t-1)->X(t)",
+    "Y(t-1)->Y(t)",
+    "A(t-1)->A(t)"
+   ],
+   "back_door_ols_set": [
+    "X"
+   ],
+   "back_door_sets": [
+    {
+     "outcome_offset": 0,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1",
+      "X_T"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 0,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "X_T-1",
+      "Y_T-1"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{X_T}",
+     "variables": [
+      "X_T"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{X_T, Y_T-1} (BackDoorOLS)",
+     "variables": [
+      "X_T",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- X_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1",
+      "X_T"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 1,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "X_T-1",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- X_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- X_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{X_T}",
+     "variables": [
+      "X_T"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{X_T, Y_T-1} (BackDoorOLS)",
+     "variables": [
+      "X_T",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T -> Y_T+1"
+    }
+   ],
+   "instrument": [],
+   "front_door": []
+  },
+  "confounder_mediator": {
+   "columns": [
+    "A",
+    "X",
+    "M",
+    "Y"
+   ],
+   "hidden": [],
+   "instantaneous_edges": [
+    "X->A",
+    "A->M",
+    "M->Y"
+   ],
+   "lagged_cross_edges": [
+    "X(t-1)->Y(t)"
+   ],
+   "self_edges": [
+    "X(t-1)->X(t)",
+    "A(t-1)->A(t)",
+    "M(t-1)->M(t)",
+    "Y(t-1)->Y(t)"
+   ],
+   "back_door_ols_set": [
+    "X"
+   ],
+   "back_door_sets": [
+    {
+     "outcome_offset": 0,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1",
+      "X_T"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 0,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "M_T-1",
+      "X_T-1",
+      "Y_T-1"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{X_T}",
+     "variables": [
+      "X_T"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{X_T, Y_T-1} (BackDoorOLS)",
+     "variables": [
+      "X_T",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- X_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1",
+      "X_T"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 1,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "M_T-1",
+      "X_T-1",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- X_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- X_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{X_T}",
+     "variables": [
+      "X_T"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{X_T, Y_T-1} (BackDoorOLS)",
+     "variables": [
+      "X_T",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 <- X_T-1 -> Y_T -> Y_T+1"
+    }
+   ],
+   "instrument": [],
+   "front_door": [
+    {
+     "regression": "M_T on A_T",
+     "set": "{M_T-1}",
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "regression": "Y_T on M_T",
+     "set": "{A_T, Y_T-1}",
+     "valid": false,
+     "open_path": "M_T <- M_T-1 <- A_T-1 <- X_T-1 -> Y_T"
+    },
+    {
+     "regression": "Y_T on M_T",
+     "set": "{A_T, Y_T-1, M_T-1}",
+     "valid": true,
+     "open_path": null
+    }
+   ]
+  },
+  "front_door": {
+   "columns": [
+    "A",
+    "U",
+    "M",
+    "Y"
+   ],
+   "hidden": [
+    "U"
+   ],
+   "instantaneous_edges": [
+    "U->A",
+    "U->Y",
+    "A->M",
+    "M->Y"
+   ],
+   "lagged_cross_edges": [
+    "M(t-1)->Y(t)"
+   ],
+   "self_edges": [
+    "U(t-1)->U(t)",
+    "A(t-1)->A(t)",
+    "M(t-1)->M(t)",
+    "Y(t-1)->Y(t)"
+   ],
+   "back_door_ols_set": [],
+   "back_door_sets": [
+    {
+     "outcome_offset": 0,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "M_T-1",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "M_T-1",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    }
+   ],
+   "instrument": [],
+   "front_door": [
+    {
+     "regression": "M_T on A_T",
+     "set": "{M_T-1}",
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "regression": "Y_T on M_T",
+     "set": "{A_T, Y_T-1}",
+     "valid": false,
+     "open_path": "M_T <- M_T-1 -> Y_T"
+    },
+    {
+     "regression": "Y_T on M_T",
+     "set": "{A_T, Y_T-1, M_T-1}",
+     "valid": true,
+     "open_path": null
+    }
+   ]
+  },
+  "mediator": {
+   "columns": [
+    "A",
+    "M",
+    "Y"
+   ],
+   "hidden": [],
+   "instantaneous_edges": [
+    "M->Y"
+   ],
+   "lagged_cross_edges": [
+    "A(t-1)->M(t)"
+   ],
+   "self_edges": [
+    "A(t-1)->A(t)",
+    "M(t-1)->M(t)",
+    "Y(t-1)->Y(t)"
+   ],
+   "back_door_ols_set": [],
+   "back_door_sets": [
+    {
+     "outcome_offset": 0,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 -> M_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 0,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "M_T-1",
+      "Y_T-1"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 -> M_T -> Y_T"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 -> M_T -> M_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 1,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "M_T-1",
+      "Y_T-1"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 -> M_T -> M_T+1 -> Y_T+1"
+    }
+   ],
+   "instrument": [],
+   "front_door": []
+  },
+  "instrumental_variable": {
+   "columns": [
+    "A",
+    "U",
+    "X",
+    "Y"
+   ],
+   "hidden": [
+    "U"
+   ],
+   "instantaneous_edges": [
+    "U->A",
+    "U->Y",
+    "X->A",
+    "A->Y"
+   ],
+   "lagged_cross_edges": [],
+   "self_edges": [
+    "U(t-1)->U(t)",
+    "X(t-1)->X(t)",
+    "A(t-1)->A(t)",
+    "Y(t-1)->Y(t)"
+   ],
+   "back_door_ols_set": [
+    "X"
+   ],
+   "back_door_sets": [
+    {
+     "outcome_offset": 0,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1",
+      "X_T"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "X_T-1",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{X_T}",
+     "variables": [
+      "X_T"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{X_T, Y_T-1} (BackDoorOLS)",
+     "variables": [
+      "X_T",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1",
+      "X_T"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "X_T-1",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{X_T}",
+     "variables": [
+      "X_T"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{X_T, Y_T-1} (BackDoorOLS)",
+     "variables": [
+      "X_T",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    }
+   ],
+   "instrument": [
+    {
+     "given": "nothing",
+     "relevant": true,
+     "excluded": false
+    },
+    {
+     "given": "{Y_T-1}",
+     "relevant": true,
+     "excluded": false
+    },
+    {
+     "given": "{X_T-1}",
+     "relevant": true,
+     "excluded": true
+    },
+    {
+     "given": "pre-onset history",
+     "relevant": true,
+     "excluded": true
+    }
+   ],
+   "front_door": []
+  },
+  "bi_variate": {
+   "columns": [
+    "A",
+    "Y"
+   ],
+   "hidden": [],
+   "instantaneous_edges": [
+    "A->Y"
+   ],
+   "lagged_cross_edges": [],
+   "self_edges": [
+    "A(t-1)->A(t)",
+    "Y(t-1)->Y(t)"
+   ],
+   "back_door_ols_set": [],
+   "back_door_sets": [
+    {
+     "outcome_offset": 0,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 -> Y_T-1 -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 0,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "Y_T-1"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 1,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- A_T-1 -> Y_T-1 -> Y_T -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 1,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "Y_T-1"
+     ],
+     "valid": true,
+     "open_path": null
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": true,
+     "open_path": null
+    }
+   ],
+   "instrument": [],
+   "front_door": []
+  },
+  "unobserved_confounder": {
+   "columns": [
+    "A",
+    "U",
+    "Y"
+   ],
+   "hidden": [
+    "U"
+   ],
+   "instantaneous_edges": [
+    "U->A",
+    "U->Y"
+   ],
+   "lagged_cross_edges": [],
+   "self_edges": [
+    "U(t-1)->U(t)",
+    "A(t-1)->A(t)",
+    "Y(t-1)->Y(t)"
+   ],
+   "back_door_ols_set": [],
+   "back_door_sets": [
+    {
+     "outcome_offset": 0,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    }
+   ],
+   "instrument": [],
+   "front_door": []
+  },
+  "bow_graph": {
+   "columns": [
+    "A",
+    "U",
+    "Y"
+   ],
+   "hidden": [
+    "U"
+   ],
+   "instantaneous_edges": [
+    "U->A",
+    "U->Y",
+    "A->Y"
+   ],
+   "lagged_cross_edges": [],
+   "self_edges": [
+    "U(t-1)->U(t)",
+    "A(t-1)->A(t)",
+    "Y(t-1)->Y(t)"
+   ],
+   "back_door_ols_set": [],
+   "back_door_sets": [
+    {
+     "outcome_offset": 0,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 0,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> Y_T"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "empty set",
+     "variables": [],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "observed parents of A_T",
+     "variables": [
+      "A_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "pre-onset history",
+     "variables": [
+      "A_T-1",
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    },
+    {
+     "outcome_offset": 1,
+     "set": "{Y_T-1}",
+     "variables": [
+      "Y_T-1"
+     ],
+     "valid": false,
+     "open_path": "A_T <- U_T -> U_T+1 -> Y_T+1"
+    }
+   ],
+   "instrument": [],
+   "front_door": []
+  }
+ }
+}
