@@ -48,6 +48,10 @@ record is on Zenodo (concept DOIs `10.5281/zenodo.20846063`, `.20846073`, `.2084
 against the manifest. Pass `force_download=True` to
 re-fetch. Override the cache with `$DOTIME_CACHE` or `cache_dir=`.
 
+`load_benchmark` returns every episode of the requested version as released and filters
+nothing. The defects that the erratum below lists for the first release therefore reach the
+caller, and the erratum closes with one filter for `dot-Generic-100k`.
+
 ## Wide graphs with latent variables (dot-Wide-v1)
 
 The released suites have at most 10 variables and 3 lags. `dot-Wide-v1` 1.0.0
@@ -251,6 +255,54 @@ hardening the same measurement finds 1 diverged episode in 600 and 1 in 300 at t
 default prior, and none in 150 and in 90 at `N_max=60, K_max=8`. Version 1.1.0 of
 `dot-RegimeSwitch-v1` is built with both settings and with shared noise (see
 *Repaired regime switching* above). The regime share of `dot-Generic-100k` has no repaired version.
+
+**One filter for `dot-Generic-100k` 1.0.0.** `load_benchmark` drops no episode and no
+column, so all 100,000 episodes arrive with the defects of the table. The filter below joins
+the workarounds for this suite that remove episodes or columns. It reads the verified graph
+sidecar (see *Ground-truth graphs* below), which flags the zeroed arms, names the node behind
+every column and marks the queries that no path from the treatment reaches.
+
+```python
+from dotime.benchmarks import load_benchmark
+from dotime.graph_meta import load_graph_sidecar
+
+suite = load_benchmark("dot-Generic-100k", version="1.0.0")
+sidecar = load_graph_sidecar("results/reference/dot-Generic-100k-v1.0.0_graph.jsonl.gz")
+
+
+def visible_columns(episode):
+    """Columns to keep of a dot-Generic-100k 1.0.0 episode, or None to drop the episode."""
+    record = sidecar[episode.scm_id]
+    if record["zeroed_obs"] or record["zeroed_int"] or not record["reachable"]:
+        return None
+    treated = set(episode.intervention.targets)
+    hidden = {i for i, name in enumerate(record["graph"].columns) if name.startswith("u")}
+    if int(episode.query_target[0]) in hidden:
+        return None
+    return [i for i in range(episode.x_obs.shape[1]) if i not in hidden - treated]
+
+
+kept = {}
+for episode in suite:
+    columns = visible_columns(episode)
+    if columns is not None:
+        kept[episode.scm_id] = columns
+print(len(kept))
+```
+
+Run on the released files, it keeps 33,909 of the 100,000 episodes: 27,197 diverse SCMs and
+6,712 chains. It drops the 30,111 episodes with a zeroed arm. It drops 31,379 further
+episodes whose query is unreachable, among them all 15,041 regime-switching episodes. It
+drops 4,601 further episodes whose queried variable is a node that the prior hides. In 9,171
+of the kept episodes it removes at least one column, 13,172 columns in all. A hidden node
+stays where the intervention targets it, as in `dot-Wide-v1`, which is the case in 5,383 of
+the kept episodes. The list holds indices of the released columns. After both arms are sliced
+with it, column `i` sits at `columns.index(i)`, which matters for the treated and the queried
+column.
+
+The filter cannot repair the pairing. The two arms of a kept episode are still independent
+noise draws, so their difference at the query is not the effect of the episode. The query is
+still the untreated variable whose arms differ most at the last step.
 
 ## Ground-truth graphs
 
@@ -500,6 +552,49 @@ treatment of the onset row, and score the sign of the difference. The records ca
 `contrast_sign_acc`. A difference of zero is an abstention and counts as wrong. The paired
 intervals for the reference estimators are in `results/reference/contrast_sign_2026-12/`.
 
+### Comparing a model with the reference rows
+
+Which reference scores a model can be compared with depends on what it reads at test time.
+The reference estimators read the factual rows before the onset, the intervention and, where
+they adjust, the graph of the structure. From these they forecast the level at the query.
+Only `VAR-OLS` is fitted to later rows (next section). The released level is the factual level
+at the query plus the effect. A model that reads this factual level can return it plus its own
+contrast, and its error on the level is then the error of the contrast alone. Its effect sign
+and its level RMSE gain from the input, without a better estimate of the effect.
+
+`NaiveOLS` shows the size of this gain on `dot-Identifiability-v1` 1.2.0. Its level RMSE is
+0.562 and its effect RMSE 0.421 over the 12,150 episodes. Its effect sign is 0.773 and the
+sign of its contrast 0.862 on the 4,356 scored ones. The second number of each pair is what
+the factual level plus the contrast of `NaiveOLS` would score on the first
+(`results/reference/detection_power_2026-10/ident_v1_2.json`).
+
+Three scores use the contrast of the previous section and no forecast of the factual level:
+the contrast sign, the false-effect rate and the effect RMSE. The false-effect rate is the
+share of the episodes of a null-effect structure whose absolute contrast is at least 0.1. The
+effect RMSE compares the contrast with the true effect over all episodes.
+
+| The model reads at test time | Compare it with the reference rows on |
+|---|---|
+| The factual level at the query, or any other factual row from the onset on | The three contrast scores |
+| Factual rows before the onset and the intervention value | Every score |
+| No intervention value | The effect sign and the level RMSE of the naive rows |
+
+A model of the last kind has a contrast of zero, which counts as a wrong sign. Its effect sign
+can still exceed one half. The pre-onset mean scores 0.535 on the scored episodes above,
+because the factual treatment moves the factual level and the effect in opposite directions
+(`results/reference/contrast_sign_2026-12/`).
+
+The contrast scores remove the error on the factual level. They do not remove every advantage
+of later rows, so a report names what the model read.
+`results/reference/detection_power_2026-10/ident_v1_2.json` stores the contrast scores of the
+reference estimators on `dot-Identifiability-v1` as `contrast_sign_acc`, `effect_rmse` and, on
+the two null-effect structures, `effect_call_rate`. For `NaiveOLS` the contrast sign and the
+effect RMSE are also stored on `dot-Continuous-v1`
+(`results/reference/review_runs_2026-12/transfer_synthetic.json`). No record holds them for
+the other suites yet. `with_do_value` and `cell_metrics` in
+`results/reference/detection_power_2026-10/scripts/` compute them for any estimator that
+predicts at two treatment values.
+
 ### What `VAR-OLS` computes
 
 `VAR-OLS` differs from the other three naive forecasters. `Zero`, `Mean` and `AR1` use only the
@@ -514,6 +609,50 @@ them changes: the best naive effect-sign accuracy on `front_door` of `dot-Identi
 forecasters range from 0.522 to 0.534, and `VAR-OLS` is the lowest. The scores are in
 `results/reference/detection_power_2026-10/ident_v1_2.json` and
 `results/reference/prereg_2026-09/results.json`.
+
+### What the TabPFN and Chronos-2 rows compute
+
+Both rows read the factual rows before the onset and the intervention value, as the reference
+estimators do. Their predictions of the level read no factual row from the onset on. Only the
+reference value of the contrast below comes from the onset row.
+
+**TabPFN** (`dotime.reference.tabpfn`) is fitted to the rows of one episode, from the second
+row to the last row before the onset. It adjusts on five structures of
+`dot-Identifiability-v1`:
+
+| Structures | Regressions | Prediction |
+|---|---|---|
+| `back_door`, `observed_confounder`, `confounder_mediator` | `Y_t` on `A_t`, the observed confounder `X_t` and `Y_{t-1}` | The mean over the fitted rows, each with its own `X_t`, with the treatment at the intervention value and with the last outcome before the onset as `Y_{t-1}` |
+| `front_door`, `mediator` | `M_t` on `A_t`, and `Y_t` on `M_t` and `A_t` | The mediator at the intervention value, then the mean of the outcome regression at that mediator over the observed `A_t` of the fitted rows |
+
+The back-door regression has the regressors of `BackDoorOLS`. Its only lagged regressor is the
+outcome, so no regression has a lagged treatment or a lagged confounder. The audit of the
+adjustment sets finds this set, `X_t` and `Y_{t-1}`, not valid in the three structures, because
+it leaves the path `A_t <- A_{t-1} <- X_{t-1} -> Y_t` open
+(`results/reference/claim_check_2026-12/adjustment_sets.json`). `confounder_mediator` is
+adjusted for its confounder only. The front-door regressions have no lag at all. This holds on
+`mediator` too, where the treatment reaches the mediator one step later and the query lies one
+step after the onset.
+
+On the other four structures the row predicts the mean of the queried variable before the
+onset. It does the same on a query that is not the outcome of the structure, on an
+intervention value that is not a single number, and where fewer than eight rows precede the
+onset.
+
+**Chronos-2** (`dotime.reference.chronos`) forecasts the queried variable from its own rows
+before the onset, for every step from the onset to the query. The row is the point forecast of
+the last step. The treatment is the only covariate. Its rows before the onset are the past of
+the covariate, and the intervention value at every forecast step is its known future. No other
+variable is passed. Where fewer than eight rows precede the onset, the row predicts their
+mean.
+
+**Contrast.** `results/reference/review_runs_2026-12/` stores three predictions of each model
+for every episode of version 1.2.0. `pred` is made at the intervention value and `pred_ref` at
+the factual treatment of the onset row. `pred_blind` is made without the value: TabPFN takes
+the last treatment before the onset in its place, and Chronos-2 gets no covariate. The
+contrast of both models is `pred - pred_ref`, as for the reference estimators, and the three
+contrast scores are computed from it. The runs used TabPFN 2.6 (package `tabpfn` 7.1.1) and
+`amazon/chronos-2` (package `chronos-forecasting` 2.2.2).
 
 ### Validity of the released files
 
@@ -818,7 +957,9 @@ are not plain draws from the prior.
 scale. The label is the simulated interventional outcome, and no person annotated it. A
 diverged episode is zeroed without a flag in the suites of the first release and resampled
 in every discrete-time version released since. Builds and benchmark runs assert the statistics of their
-targets (*Target QA* above).
+targets (*Target QA* above). `load_benchmark` returns every episode as released. The erratum above
+names what can be done about each defect of the first release, and it closes with one filter
+for `dot-Generic-100k`.
 
 **Uses.** The suites are meant for the training and evaluation of models that estimate
 interventional or counterfactual outcomes, and `results/reference/` holds reference rows

@@ -105,6 +105,11 @@ All notable changes to `dotime` are documented here. The format follows
   the distance between the intervention value and the factual treatment and by the length of
   the history. For `BackDoorOLS` on `observed_confounder` it is 12.7%, 50.9% and 80.0% across
   the thirds of the distance. The breakdown is exploratory.
+- `docs/benchmarks.md` gives a rule for comparing a model with the reference rows by what the
+  model reads at test time, and says what the TabPFN and Chronos-2 rows compute. It also says
+  that `load_benchmark` filters nothing, and it gives one filter for `dot-Generic-100k` 1.0.0
+  that drops the episodes with a zeroed arm or an unreachable query and the columns of hidden
+  nodes. The filter keeps 33,909 of the 100,000 episodes.
 
 ### Changed
 - The erratum in `docs/benchmarks.md` said that `dot-RegimeSwitch-v1` has none of the column
