@@ -2,7 +2,7 @@
 
 Every departure from the pre-registration is listed here with a timestamp in Singapore time (SGT)
 and a reason, in the order it happened. The analysis itself (scoring set, endpoint, decision rule,
-scripts) followed the document as written. The two entries below are procedural.
+scripts) followed the document as written. The three entries below are procedural.
 
 1. **2026-09-30 12:17 SGT, relaunch helper.** The tagged launcher `run_s13_prereg.sh` has no code
    path for the single relaunch that Section 9 allows. The relaunch of `s13ho_all_A_seed43` was

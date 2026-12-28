@@ -145,6 +145,8 @@ All notable changes to `dotime` are documented here. The format follows
   1,953 scored ones, 0.48. It now names both sets.
 - The README of `results/reference/suite_audit_2026-12/` calls its three checks necessary
   and not sufficient.
+- `results/reference/prereg_2026-09/DEVIATIONS.md` introduces its three entries as three. The
+  sentence had said two since the third entry was added on 2026-10-02.
 
 ### Fixed
 - `episode.intervention.values(t)` returns the imposed value for the trajectory profiles of a
