@@ -10,7 +10,12 @@
    "columns_marked_in_some_regime": 25779,
    "episodes_with_marked_column": 8887,
    "episodes_with_untreated_marked_column": 8029,
-   "episodes_drawn_again": 0
+   "episodes_drawn_again": 0,
+   "queried_column": {
+    "every_marked_query_is_an_untreated_marked_column": true,
+    "episodes_with_treated_query": 0,
+    "marked_in_some_regime": 4103
+   }
   },
   "1.1.0": {
    "suite_seed": 20262719,
@@ -21,7 +26,41 @@
    "episodes_with_marked_column": 8889,
    "episodes_with_untreated_marked_column": 8033,
    "episodes_drawn_again": 23,
-   "episodes_with_untreated_column_marked_in_visited_regime": 7554
+   "episodes_with_untreated_column_marked_in_visited_regime": 7554,
+   "queried_column": {
+    "every_marked_query_is_an_untreated_marked_column": true,
+    "episodes_with_treated_query": 0,
+    "marked_in_some_regime": 3781,
+    "marked_in_visited_regime": 3430,
+    "marked_in_regime_of_query_step": 1358,
+    "marked_in_every_visited_regime": 258,
+    "scored": {
+     "n_episodes": 7876,
+     "episodes_with_treated_query": 0,
+     "marked_in_some_regime": 2940,
+     "marked_in_visited_regime": 2672,
+     "marked_in_regime_of_query_step": 1031,
+     "marked_in_every_visited_regime": 191
+    }
+   },
+   "targets": {
+    "factual": {
+     "n": 9999,
+     "n_nonfinite": 0,
+     "nonzero_frac": 1.0,
+     "mean": 0.37857299228424784,
+     "var": 1.8201374511770894,
+     "abs_max": 20.030134201049805
+    },
+    "intervened": {
+     "n": 9999,
+     "n_nonfinite": 0,
+     "nonzero_frac": 1.0,
+     "mean": 0.44591133848187364,
+     "var": 2.2781389615414867,
+     "abs_max": 25.77141571044922
+    }
+   }
   }
  }
 }

@@ -86,6 +86,10 @@ All notable changes to `dotime` are documented here. The format follows
   `results/reference/claim_check_2026-12/laptop_regeneration.json` holds a run over all 11
   released versions on a notebook with 8 cores. All 204,546 episodes were regenerated and
   compared with their release in about 80 minutes, and every difference is a documented one.
+- `results/reference/claim_check_2026-12/regime_hidden_nodes.json` also counts the episodes of
+  `dot-RegimeSwitch-v1` whose queried variable the prior marks as hidden. In version 1.1.0 a
+  visited regime hides it in 3,430 of the 9,999 episodes, and the regime of the query step in
+  1,358. Neither version queries a treated variable.
 
 ### Changed
 - The erratum in `docs/benchmarks.md` said that `dot-RegimeSwitch-v1` has none of the column
