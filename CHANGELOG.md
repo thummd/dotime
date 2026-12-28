@@ -95,6 +95,11 @@ All notable changes to `dotime` are documented here. The format follows
   files list only the onset. The value is held over an unbroken run of 12 to 78 rows in all
   19,998 episodes, and no run contradicts the window of 10% to 30% of the time span that the
   prior states.
+- `results/reference/claim_check_2026-12/instrument_answers.json` with its script: `IV2SLS`
+  against `NaiveOLS` on the episodes of `instrumental_variable` where the instrument estimator
+  gives an answer, 258 of the 837 scored ones. Its contrast sign is 0.876 against 0.930, a
+  difference of 5.4 points with a paired interval from 0.8 to 10.5. The breakdown is
+  exploratory.
 
 ### Changed
 - The erratum in `docs/benchmarks.md` said that `dot-RegimeSwitch-v1` has none of the column

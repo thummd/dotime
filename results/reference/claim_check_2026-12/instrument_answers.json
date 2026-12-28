@@ -1,0 +1,156 @@
+{
+ "exploratory": true,
+ "source": "../detection_power_2026-10/ident_v1_2_predictions.parquet",
+ "structure": "instrumental_variable",
+ "bootstrap": {
+  "seed": 20261001,
+  "n_boot": 2000,
+  "unit": "episode of the group, paired between the two estimators",
+  "interval": "2.5% and 97.5% quantiles of the resampled differences"
+ },
+ "targets": {
+  "all_episodes": {
+   "factual": {
+    "n": 1350,
+    "n_nonfinite": 0,
+    "nonzero_frac": 1.0,
+    "mean": 0.12342407812183309,
+    "var": 0.3916503082682742,
+    "abs_max": 5.234906196594238
+   },
+   "intervened": {
+    "n": 1350,
+    "n_nonfinite": 0,
+    "nonzero_frac": 1.0,
+    "mean": 0.19497300473541987,
+    "var": 0.7693017296151498,
+    "abs_max": 5.31889009475708
+   }
+  },
+  "answers": {
+   "factual": {
+    "n": 435,
+    "n_nonfinite": 0,
+    "nonzero_frac": 1.0,
+    "mean": 0.07852019942258538,
+    "var": 0.3276811091118206,
+    "abs_max": 4.446023941040039
+   },
+   "intervened": {
+    "n": 435,
+    "n_nonfinite": 0,
+    "nonzero_frac": 1.0,
+    "mean": 0.13488785680651066,
+    "var": 0.8055158600132719,
+    "abs_max": 5.31889009475708
+   }
+  },
+  "no_answer": {
+   "factual": {
+    "n": 915,
+    "n_nonfinite": 0,
+    "nonzero_frac": 1.0,
+    "mean": 0.14477182373295086,
+    "var": 0.42064757193038876,
+    "abs_max": 5.234906196594238
+   },
+   "intervened": {
+    "n": 915,
+    "n_nonfinite": 0,
+    "nonzero_frac": 1.0,
+    "mean": 0.22353807506227835,
+    "var": 0.7495528761003541,
+    "abs_max": 4.816470623016357
+   }
+  }
+ },
+ "n_episodes": 1350,
+ "n_scored": 837,
+ "share_without_answer": {
+  "all_episodes": 0.6777777777777778,
+  "scored_episodes": 0.6917562724014337
+ },
+ "answers": {
+  "n_episodes": 435,
+  "contrast_sign": {
+   "n_scored": 258,
+   "IV2SLS": 0.875968992248062,
+   "NaiveOLS": 0.9302325581395349,
+   "diff": -0.054263565891472854,
+   "ci95": [
+    -0.10465116279069764,
+    -0.007751937984496138
+   ],
+   "episodes_where_only_one_finds_the_sign": {
+    "IV2SLS": 11,
+    "NaiveOLS": 25
+   }
+  },
+  "effect_sign": {
+   "n_scored": 258,
+   "IV2SLS": 0.7984496124031008,
+   "NaiveOLS": 0.8294573643410853,
+   "diff": -0.03100775193798455,
+   "ci95": [
+    -0.07761627906976747,
+    0.019379844961240345
+   ],
+   "episodes_where_only_one_finds_the_sign": {
+    "IV2SLS": 17,
+    "NaiveOLS": 25
+   }
+  },
+  "effect_rmse": {
+   "n": 435,
+   "IV2SLS": 0.6782537162911062,
+   "NaiveOLS": 0.43686259341491124,
+   "diff": 0.24139112287619496,
+   "ci95": [
+    0.09738528966867224,
+    0.38518067722702143
+   ]
+  }
+ },
+ "no_answer": {
+  "n_episodes": 915,
+  "contrast_sign": {
+   "n_scored": 579,
+   "IV2SLS": 0.0,
+   "NaiveOLS": 0.9326424870466321,
+   "diff": -0.9326424870466321,
+   "ci95": [
+    -0.9516407599309153,
+    -0.9119170984455959
+   ],
+   "episodes_where_only_one_finds_the_sign": {
+    "IV2SLS": 0,
+    "NaiveOLS": 540
+   }
+  },
+  "effect_sign": {
+   "n_scored": 579,
+   "IV2SLS": 0.5302245250431779,
+   "NaiveOLS": 0.8048359240069085,
+   "diff": -0.27461139896373066,
+   "ci95": [
+    -0.3108808290155441,
+    -0.23488773747841107
+   ],
+   "episodes_where_only_one_finds_the_sign": {
+    "IV2SLS": 9,
+    "NaiveOLS": 168
+   }
+  },
+  "effect_rmse": {
+   "n": 915,
+   "IV2SLS": 0.668525799700229,
+   "NaiveOLS": 0.4323637652544825,
+   "diff": 0.23616203444574646,
+   "ci95": [
+    0.15057491240243828,
+    0.31903218445641335
+   ]
+  }
+ },
+ "stored_values_reproduced": 11
+}
