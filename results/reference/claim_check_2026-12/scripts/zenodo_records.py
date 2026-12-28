@@ -6,24 +6,35 @@ It also cites Croissant for the metadata of the suites. Both statements are abou
 published and not about this repository. This script asks the public interface of Zenodo for
 the record of every released version in the registry of the package. It stores the DOI of
 the version, the concept DOI, the version label, the files with their checksums and the
-day of the request. It also reads the ``manifest.json`` of every record and compares the
-checksums that the manifest lists with the checksums that Zenodo reports for the shards.
+day of the request. It also reads the ``manifest.json`` of each of these records and
+compares the checksums that the manifest lists with the checksums that Zenodo reports for
+the shards.
 
-The script stops without writing in ten cases. A released version has no pinned
+A concept DOI names every record that was published under it, also one that the registry
+never used. The script therefore asks Zenodo for the whole list of every concept DOI and
+stores the records outside the registry next to the registered ones, with their label, their
+day of publication and whether their shards are those of the registered record of the same
+label.
+
+The script stops without writing in twelve cases. A released version has no pinned
 fingerprints. A concept DOI differs from the DOI of the registry. The DOI of a version
-equals the concept DOI. A version label differs from the registered version. A record lacks
-``manifest.json`` or ``croissant.json``. The checksum of a shard differs from the checksum
-that ``tests/data/frozen_fingerprints.json`` pins. The manifest that was read does not have
-the checksum that Zenodo reports for it. A manifest does not list every shard of its record
-with the checksum of the archive. The number of episodes that a manifest lists differs from
-the number in the registry. The number of versions differs from the number of pinned
-versions. The checksum gates tie the archived bytes to the rows that the tests regenerate.
+equals the concept DOI. A version label differs from the registered version. A registered
+record lacks ``manifest.json`` or ``croissant.json``. The shards of a registered record are
+not the ones that ``tests/data/frozen_fingerprints.json`` pins, by name and by checksum. The
+manifest that was read does not have the checksum that Zenodo reports for it. A manifest
+does not list every shard of its record with the checksum of the archive. The number of
+episodes that a manifest lists differs from the number in the registry. The number of
+versions differs from the number of pinned versions. The list of a concept DOI does not hold
+every record that Zenodo counts for it. A registered record is not in the list of its
+concept DOI. The checksum gates tie the archived bytes to the rows that the tests
+regenerate. A Zenodo record without a version label would stop the script too, with a
+``KeyError`` and not with one of the messages of the script.
 
-The record says that every Zenodo record holds a Croissant file. It does not say that the
-file is complete. The README of this folder lists what the files lack.
+The record says that every registered Zenodo record holds a Croissant file. It does not say
+that the file is complete. The README of this folder lists what the files lack.
 
 The script needs network access and reads no target. Run it from the repository root with
-``PYTHONPATH=src``. It takes a few seconds::
+``PYTHONPATH=src``. It takes seconds, or minutes where requests over IPv6 stall::
 
     python results/reference/claim_check_2026-12/scripts/zenodo_records.py
 """
@@ -43,6 +54,9 @@ from dotime.benchmarks import _SUITE_REGISTRY, SuiteMetadata
 FINGERPRINTS = OUT.parents[2] / "tests" / "data" / "frozen_fingerprints.json"
 REQUIRED_FILES = ("manifest.json", "croissant.json")
 MANIFEST_URL = "https://zenodo.org/api/records/{record_id}/files/manifest.json/content"
+# Zenodo answers a request without an account with at most 25 records per page.
+CONCEPT_URL = "https://zenodo.org/api/records?q=conceptrecid:{concept_id}&all_versions=true&size=25"
+ADDED_FILES = ("README.md", "croissant.json", "manifest.json")
 TIMEOUT_SECONDS = 30
 
 
@@ -168,6 +182,66 @@ def describe(meta: SuiteMetadata, concept_doi: str, pinned: dict[str, str]) -> d
     }
 
 
+def records_of_the_concept(concept_doi: str) -> list[dict[str, Any]]:
+    """Ask Zenodo for every public record under one concept DOI.
+
+    Args:
+        concept_doi: Concept DOI of a suite. Its last part is the number that Zenodo
+            searches by.
+
+    Returns:
+        The records as Zenodo describes them, in the order of their numbers, which is the
+        order of their creation.
+
+    Raises:
+        SystemExit: If the answer does not hold every record that Zenodo counts.
+        urllib.error.URLError: If Zenodo does not answer.
+    """
+    url = CONCEPT_URL.format(concept_id=concept_doi.rsplit(".", 1)[1])
+    with urllib.request.urlopen(url, timeout=TIMEOUT_SECONDS) as response:
+        hits = json.loads(response.read().decode())["hits"]
+    # A second page of the answer would go unread, so one page must hold them all.
+    require(
+        len(hits["hits"]) == hits["total"],
+        f"{concept_doi}: Zenodo counts {hits['total']} records, the answer holds {len(hits['hits'])}",
+    )
+    return sorted(hits["hits"], key=lambda record: int(record["id"]))
+
+
+def outside_the_registry(record: dict[str, Any], described: list[dict[str, Any]]) -> dict[str, Any]:
+    """Describe a record under a concept DOI that the registry does not list.
+
+    Args:
+        record: The record as Zenodo describes it.
+        described: The registered versions of the same suite, as :func:`describe` returns them.
+
+    Returns:
+        The record id, the DOI, the version label, the day of publication, the number of
+        shards and which of the three files beside the shards the record holds. Also the
+        registered record with the same version label, if there is one, and whether the
+        shards of the two are equal by name and checksum.
+    """
+    files = {entry["key"]: entry["checksum"].removeprefix("md5:") for entry in record["files"]}
+    shards = {name: md5 for name, md5 in files.items() if name.endswith(".parquet")}
+    label = record["metadata"]["version"]
+    twin = next((version for version in described if version["version"] == label), None)
+    twin_shards = {
+        name: entry["md5"]
+        for name, entry in (twin["files"] if twin else {}).items()
+        if name.endswith(".parquet")
+    }
+    return {
+        "record_id": str(record["id"]),
+        "doi": record["doi"],
+        "version": label,
+        "published": record["metadata"]["publication_date"],
+        "n_shards": len(shards),
+        "holds": [name for name in ADDED_FILES if name in files],
+        "registered_record_of_the_same_label": twin["record_id"] if twin else None,
+        "shards_equal_that_record": shards == twin_shards if twin else None,
+    }
+
+
 def main() -> None:
     """Describe every released version and write the record.
 
@@ -187,21 +261,45 @@ def main() -> None:
             )
             for version in versions
         ]
-        suites[name] = {"concept_doi": current.doi, "versions": described}
-        print(f"{name}: concept DOI {current.doi}, versions {versions}")
+        registered = {str(version["record_id"]) for version in described}
+        listed = records_of_the_concept(current.doi)
+        require(
+            registered <= {str(record["id"]) for record in listed},
+            f"{name}: a registered record is not under the concept DOI {current.doi}",
+        )
+        others = [
+            outside_the_registry(record, described)
+            for record in listed
+            if str(record["id"]) not in registered
+        ]
+        suites[name] = {
+            "concept_doi": current.doi,
+            "versions": described,
+            "records_outside_the_registry": others,
+        }
+        print(
+            f"{name}: concept DOI {current.doi}, versions {versions}, {len(others)} other record(s)"
+        )
     n_versions = sum(len(suite["versions"]) for suite in suites.values())
+    n_others = sum(len(suite["records_outside_the_registry"]) for suite in suites.values())
     require(n_versions == len(pinned), f"{n_versions} versions on Zenodo, {len(pinned)} pinned")
     out = {
         "generated_by": "results/reference/claim_check_2026-12/scripts/zenodo_records.py",
         "source": "https://zenodo.org/api/records/<record id>",
+        "source_of_the_lists": "https://zenodo.org/api/records?q=conceptrecid:<concept id>&all_versions=true",
         # An archive can gain versions, so the record says on which day it was read.
         "retrieved_utc": datetime.now(timezone.utc).date().isoformat(),
         "n_suites": len(suites),
         "n_versions": n_versions,
+        "n_records_under_the_concept_dois": n_versions + n_others,
+        "n_records_outside_the_registry": n_others,
         "suites": suites,
     }
     (OUT / "zenodo_records.json").write_text(json.dumps(out, indent=1, allow_nan=False) + "\n")
-    print(f"wrote {OUT / 'zenodo_records.json'}: {len(suites)} suites, {n_versions} versions")
+    print(
+        f"wrote {OUT / 'zenodo_records.json'}: {len(suites)} suites, {n_versions} versions, "
+        f"{n_others} records outside the registry"
+    )
 
 
 if __name__ == "__main__":

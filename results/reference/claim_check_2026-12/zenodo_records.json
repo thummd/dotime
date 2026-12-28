@@ -1,9 +1,12 @@
 {
  "generated_by": "results/reference/claim_check_2026-12/scripts/zenodo_records.py",
  "source": "https://zenodo.org/api/records/<record id>",
- "retrieved_utc": "2026-12-27",
+ "source_of_the_lists": "https://zenodo.org/api/records?q=conceptrecid:<concept id>&all_versions=true",
+ "retrieved_utc": "2026-12-28",
  "n_suites": 8,
  "n_versions": 11,
+ "n_records_under_the_concept_dois": 15,
+ "n_records_outside_the_registry": 4,
  "suites": {
   "dot-Identifiability-v1": {
    "concept_doi": "10.5281/zenodo.20846063",
@@ -122,6 +125,22 @@
       }
      }
     }
+   ],
+   "records_outside_the_registry": [
+    {
+     "record_id": "20846064",
+     "doi": "10.5281/zenodo.20846064",
+     "version": "1.0.0",
+     "published": "2026-06-25",
+     "n_shards": 3,
+     "holds": [
+      "README.md",
+      "croissant.json",
+      "manifest.json"
+     ],
+     "registered_record_of_the_same_label": "20919553",
+     "shards_equal_that_record": false
+    }
    ]
   },
   "dot-RegimeSwitch-v1": {
@@ -195,6 +214,22 @@
       }
      }
     }
+   ],
+   "records_outside_the_registry": [
+    {
+     "record_id": "20846074",
+     "doi": "10.5281/zenodo.20846074",
+     "version": "1.0.0",
+     "published": "2026-06-25",
+     "n_shards": 2,
+     "holds": [
+      "README.md",
+      "croissant.json",
+      "manifest.json"
+     ],
+     "registered_record_of_the_same_label": "20919599",
+     "shards_equal_that_record": false
+    }
    ]
   },
   "dot-Continuous-v1": {
@@ -233,6 +268,22 @@
        "bytes": 40037533
       }
      }
+    }
+   ],
+   "records_outside_the_registry": [
+    {
+     "record_id": "20845981",
+     "doi": "10.5281/zenodo.20845981",
+     "version": "1.0.0",
+     "published": "2026-06-25",
+     "n_shards": 2,
+     "holds": [
+      "README.md",
+      "croissant.json",
+      "manifest.json"
+     ],
+     "registered_record_of_the_same_label": "20919057",
+     "shards_equal_that_record": false
     }
    ]
   },
@@ -345,6 +396,22 @@
       }
      }
     }
+   ],
+   "records_outside_the_registry": [
+    {
+     "record_id": "20845983",
+     "doi": "10.5281/zenodo.20845983",
+     "version": "1.0.0",
+     "published": "2026-06-25",
+     "n_shards": 20,
+     "holds": [
+      "README.md",
+      "croissant.json",
+      "manifest.json"
+     ],
+     "registered_record_of_the_same_label": "20919177",
+     "shards_equal_that_record": false
+    }
    ]
   },
   "dot-SeasonalTrend-v1": {
@@ -384,7 +451,8 @@
       }
      }
     }
-   ]
+   ],
+   "records_outside_the_registry": []
   },
   "dot-Wide-v1": {
    "concept_doi": "10.5281/zenodo.23095147",
@@ -423,7 +491,8 @@
       }
      }
     }
-   ]
+   ],
+   "records_outside_the_registry": []
   },
   "dot-Observed-v1": {
    "concept_doi": "10.5281/zenodo.23095116",
@@ -466,7 +535,8 @@
       }
      }
     }
-   ]
+   ],
+   "records_outside_the_registry": []
   },
   "dot-ContinuousIrregular-v1": {
    "concept_doi": "10.5281/zenodo.23095096",
@@ -505,7 +575,8 @@
       }
      }
     }
-   ]
+   ],
+   "records_outside_the_registry": []
   }
  }
 }

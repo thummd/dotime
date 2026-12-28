@@ -20,8 +20,8 @@ read the archive. No model is trained or asked for a new prediction.
 | `../../../scripts/adjustment_set_audit.py` | Section 9, the audit of the adjustment sets by d-separation. It stays with the scripts of the repository, where a test loads it |
 | `adjustment_sets.json` | Its verdicts. A back-door set or a front-door regression that fails comes with one path that it leaves open |
 | `scripts/zenodo_records.py` | Section 10, from the public interface of Zenodo |
-| `zenodo_records.json` | The digital object identifier (DOI) of every released version, the concept DOI, the files and the day of the request |
-| `scripts/croissant_check.py` | Section 11, from the Croissant file of every Zenodo record and from the Hugging Face Hub |
+| `zenodo_records.json` | The digital object identifier (DOI) of every released version, the concept DOI, the files, the other records under each concept DOI and the day of the request |
+| `scripts/croissant_check.py` | Section 11, from the Croissant file of every registered Zenodo record and from the Hugging Face Hub |
 | `croissant_check.json` | The properties that each file has and lacks, what the library `mlcroissant` reports, and the same for the descriptions that the mirror generates |
 | `../../../scripts/fingerprint_frozen_suites.py` | Section 12, with the options `--full --versions all` |
 | `laptop_regeneration.json` | Every regenerated episode compared with its release, the seconds per version and the machine |
@@ -249,10 +249,10 @@ instead, 19 of the 70 stored back-door paths differ between the hash seeds 0 and
 ## 10. The records of the suites on Zenodo
 
 The paper prints one DOI per suite and calls it a concept DOI. A concept DOI names every
-version of a suite and resolves to the latest one. The DOI of a version names that version
-only. `zenodo_records.py` asks the public interface of Zenodo for the record of each of the 11
-released versions and compares it with the registry of the package. The stored answers are of
-27 December 2026.
+record that was published under it and resolves to the latest one. The DOI of a version names
+that version only. `zenodo_records.py` asks the public interface of Zenodo for the record of
+each of the 11 released versions and compares it with the registry of the package. It also
+asks for the list of records of every concept DOI. The stored answers are of 28 December 2026.
 
 | Suite | Concept DOI | Versions, with their record ids |
 |---|---|---|
@@ -266,20 +266,46 @@ released versions and compares it with the registry of the package. The stored a
 | `dot-ContinuousIrregular-v1` | 10.5281/zenodo.23095096 | 1.0.0 (23095097) |
 
 For every version the concept DOI that Zenodo reports is the DOI of the registry, and the DOI
-of the version is a different one. Every Zenodo record holds a `manifest.json` and a
-`croissant.json`. The checksum of each of the 44 shards on Zenodo equals the checksum that
+of the version is a different one. Each of these 11 records holds a `manifest.json` and a
+`croissant.json`. The checksum of each of their 44 shards equals the checksum that
 `tests/data/frozen_fingerprints.json` pins. The comparisons with the release that this file
 and Section 12 hold were therefore made on the archived bytes. The script also reads each of
 the 11 manifests from Zenodo. Each one lists every shard of its record with an md5 checksum
 that equals the checksum of the archive, and the 204,546 episodes that the manifests list
 are those of the registry.
 
+**Four further records.** The lists of the eight concept DOIs hold 15 records, four more than
+the registry. Each of the four first suites has an upload of 25 June 2026: the records
+20846064 (`dot-Identifiability-v1`), 20846074 (`dot-RegimeSwitch-v1`), 20845981
+(`dot-Continuous-v1`) and 20845983 (`dot-Generic-100k`). Each carries the version label 1.0.0,
+like the registered record that was published one day later, and holds other shards. The
+record stores the four under `records_outside_the_registry`.
+
+The registry has named the records of 26 June since the commit `90ecbd3` of that day. The
+earliest package on PyPI that holds a registry, 0.1.3 of 15 August 2026, names them too. No
+released package therefore asks Zenodo for an earlier record, and the checksums that the
+fingerprint test pins are those of the registered ones. The README of the repository and its
+documentation are another matter. From 25 June to 2 October 2026 the table of suites of the
+README linked the four earlier records, and until 24 August 2026 the page
+`docs/benchmarks.md` named their DOIs as the archive of record. Both hold at the tag
+`v0.1.3`. The DOI badge of the README led to record 20846064 until 18 December 2026. The
+pages of the packages 0.1.3, 0.2.0 and 0.3.0 on PyPI still show that badge, and the page of
+0.1.3 shows that table. The source archive of 0.1.3 on PyPI holds that documentation page.
+A page or a file of a released package cannot change.
+
+A reader who opens one of these four concept DOIs sees two records with the label 1.0.0. The
+registered one carries the note "Per-episode deterministic generation (scheme=perepisode)".
+No description says that the earlier record was replaced. A description on Zenodo can be
+edited without a new version, which is a step of the authors.
+
 ## 11. What the Croissant files lack
 
-Every Zenodo record holds a `croissant.json`, and the paper cites Croissant for the metadata
-of the suites. `croissant_check.py` compares each of the 11 files with version 1.0 of the
-Croissant specification and hands it to `mlcroissant` 1.1.1, the Python library of the
-Croissant project. All 11 files have the same gaps. The files were read on 27 December 2026.
+Each of the 11 registered Zenodo records holds a `croissant.json`, and the paper cites
+Croissant for the metadata of the suites. `croissant_check.py` compares each of these files
+with version 1.0 of the Croissant specification and hands it to `mlcroissant` 1.1.1, the
+Python library of the Croissant project. All 11 files have the same gaps. The files were
+read on 27 December 2026. The four earlier records of Section 10 hold a `croissant.json`
+too, which the script does not read.
 
 **Dataset.** The specification lists nine properties as required and also requires
 `distribution`. Six of the ten are present: `@context`, `@type`, `description`, `license`,
@@ -343,14 +369,25 @@ released files are unchanged. A corrected file needs a new version of each Zenod
 which keeps the concept DOI.
 
 **Where the statement stands outside the paper.** Read on 28 December 2026, and unchanged. The
-record does not hold these texts. The description of each of the 11 Zenodo records says
-"parquet shards + manifest + Croissant metadata". Each of the 11 records and each of the eight
-mirror repositories holds a `README.md` with the line "Schema: parquet shards + `manifest.json`
-(md5-checksummed), Croissant metadata." Each mirror repository also holds a `croissant.json`
-next to its shards, apart from the description that the Hub generates. The README of package
-0.3.0 on PyPI says "Zenodo DOIs and Croissant metadata". A description on Zenodo can be edited,
-and a dataset card changes with a commit on the Hub. A file of a Zenodo record and the page of
-a released package version cannot change.
+record does not hold these texts. The description of each of the 15 Zenodo records, the four
+of Section 10 included, says "parquet shards + manifest + Croissant metadata". Each of the 15
+records and each of the eight mirror repositories holds a `README.md` with the line "Schema:
+parquet shards + `manifest.json` (md5-checksummed), Croissant metadata." The card under each
+of the 11 version tags of the mirrors carries the line too. Each mirror repository also holds
+a `croissant.json` next to its shards, apart from the description that the Hub generates. For
+six suites it is the file of the archive. For `dot-Continuous-v1` and `dot-Generic-100k` it
+differs from that file in its citation text only. The pages of the packages 0.1.3, 0.2.0 and
+0.3.0 on PyPI say "Zenodo DOIs and Croissant metadata". The hosted documentation says "Each
+has a Zenodo DOI and Croissant metadata" on its page on the suites, both in the build of the
+main branch and in the build of the latest release, 0.3.0. The source archives of the three
+packages on PyPI hold that page with the same sentence.
+
+A description on Zenodo can be edited, and a dataset card changes with a commit on the Hub.
+The documentation build of the main branch changes with a commit, and that of the latest
+release with the next release. A file of a Zenodo record and the page and the files of a
+released package version cannot change. A tag of a mirror shows the card of the commit that
+it points at. The upload script sets the tag of a version anew at the newest commit of the
+mirror with every upload of that version.
 
 ## 12. A full regeneration of every released version on a laptop
 
@@ -441,11 +478,13 @@ two medians that the record of run D stores.
 
 `zenodo_records.py` reads no target. It stops if a released version has no pinned fingerprints,
 if a concept DOI or a version label differs from the registry, or if the DOI of a version is
-the concept DOI. It also stops if a record lacks `manifest.json` or `croissant.json`, if a
-shard on Zenodo has another checksum than the pinned one, or if the number of versions differs
-from the number of pinned versions. It also stops if a manifest that it read does not have the
-checksum that Zenodo reports for it, does not list every shard of its record with the checksum
-of the archive, or lists another number of episodes than the registry.
+the concept DOI. It also stops if a registered record lacks `manifest.json` or
+`croissant.json`, if the shards of a registered record are not the pinned ones by name and
+checksum, or if the number of versions differs from the number of pinned versions. It also
+stops if a manifest that it read does not have the checksum that Zenodo reports for it, does
+not list every shard of its record with the checksum of the archive, or lists another number
+of episodes than the registry. It also stops if the list of a concept DOI is incomplete or
+lacks a registered record.
 
 `croissant_check.py` reads no target. It stops if a file that it reads does not have the
 checksum of the Zenodo record.

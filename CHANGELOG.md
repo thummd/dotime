@@ -63,9 +63,12 @@ All notable changes to `dotime` are documented here. The format follows
   `tests/test_adjustment_set_audit.py` compares the record with a fresh audit.
 - `results/reference/claim_check_2026-12/zenodo_records.json` with its script: what Zenodo
   reports for each of the 11 released suite versions. Every DOI of the registry is the
-  concept DOI of its records, every Zenodo record holds a `croissant.json`, and every shard
-  on Zenodo has the checksum that the fingerprint test pins. The manifest of every record
-  lists each shard with that checksum.
+  concept DOI of its registered records. Each of these 11 Zenodo records holds a
+  `croissant.json`, and each of their shards has the checksum that the fingerprint test
+  pins. The manifest of each of the 11 lists each shard with that checksum. The file also
+  lists every Zenodo record under each concept DOI. There are 15, four more than the
+  registry. Each of the four first suites has an upload of 25 June 2026 with the version
+  label of the registered record of the next day and other shards.
 - `results/reference/claim_check_2026-12/croissant_check.json` with its script: what the 11
   released Croissant files lack against version 1.0 of the specification. Four of the ten
   required properties of a dataset are missing, no shard has a `contentUrl`, and no field
