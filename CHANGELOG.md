@@ -100,6 +100,11 @@ All notable changes to `dotime` are documented here. The format follows
   gives an answer, 258 of the 837 scored ones. Its contrast sign is 0.876 against 0.930, a
   difference of 5.4 points with a paired interval from 0.8 to 10.5. The breakdown is
   exploratory.
+- `results/reference/claim_check_2026-12/false_effect_strata.json` with its script: the
+  false-effect rate on the two null-effect structures of `dot-Identifiability-v1` 1.2.0, by
+  the distance between the intervention value and the factual treatment and by the length of
+  the history. For `BackDoorOLS` on `observed_confounder` it is 12.7%, 50.9% and 80.0% across
+  the thirds of the distance. The breakdown is exploratory.
 
 ### Changed
 - The erratum in `docs/benchmarks.md` said that `dot-RegimeSwitch-v1` has none of the column

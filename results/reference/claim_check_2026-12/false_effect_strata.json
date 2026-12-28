@@ -1,0 +1,798 @@
+{
+ "exploratory": true,
+ "source": "../detection_power_2026-10/ident_v1_2_predictions.parquet",
+ "false_effect": "|pred(do v) - pred(do a_ref)| >= 0.1, a_ref = x_obs[onset, A]",
+ "distance_definition": "|v - a_ref|, the intervention value against the factual treatment of the onset row",
+ "structures": {
+  "observed_confounder": {
+   "n_episodes": 1350,
+   "targets": {
+    "factual": {
+     "n": 1350,
+     "n_nonfinite": 0,
+     "nonzero_frac": 1.0,
+     "mean": 0.08840547451896041,
+     "var": 0.31383906141434537,
+     "abs_max": 7.372195243835449
+    },
+    "intervened": {
+     "n": 1350,
+     "n_nonfinite": 0,
+     "nonzero_frac": 1.0,
+     "mean": 0.08840547451896041,
+     "var": 0.31383906141434537,
+     "abs_max": 7.372195243835449
+    }
+   },
+   "distance": {
+    "median": 1.3770751506090164,
+    "cuts_between_thirds": [
+     0.8657699823379517,
+     2.0058444639046984
+    ]
+   },
+   "history_bins": [
+    [
+     10,
+     30
+    ],
+    [
+     31,
+     60
+    ],
+    [
+     61,
+     100
+    ],
+    [
+     101,
+     150
+    ],
+    [
+     151,
+     189
+    ]
+   ],
+   "estimators": {
+    "BackDoorOLS": {
+     "n_episodes": 1350,
+     "rate": 0.4785185185185185,
+     "share_without_contrast": 0.0,
+     "median_abs_slope": 0.07802647520135722,
+     "by_distance_third": [
+      {
+       "n_episodes": 450,
+       "rate": 0.12666666666666668,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 450,
+       "rate": 0.5088888888888888,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 450,
+       "rate": 0.8,
+       "share_without_contrast": 0.0
+      }
+     ],
+     "by_history": [
+      {
+       "n_episodes": 142,
+       "rate": 0.6971830985915493,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 222,
+       "rate": 0.581081081081081,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 300,
+       "rate": 0.4766666666666667,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 388,
+       "rate": 0.45103092783505155,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 298,
+       "rate": 0.33557046979865773,
+       "share_without_contrast": 0.0
+      }
+     ],
+     "by_history_and_distance_third": [
+      [
+       {
+        "n_episodes": 49,
+        "rate": 0.3673469387755102,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 44,
+        "rate": 0.8409090909090909,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 49,
+        "rate": 0.8979591836734694,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 74,
+        "rate": 0.16216216216216217,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 78,
+        "rate": 0.6794871794871795,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 70,
+        "rate": 0.9142857142857143,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 113,
+        "rate": 0.10619469026548672,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 89,
+        "rate": 0.550561797752809,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 98,
+        "rate": 0.8367346938775511,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 113,
+        "rate": 0.07079646017699115,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 130,
+        "rate": 0.46923076923076923,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 145,
+        "rate": 0.7310344827586207,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 101,
+        "rate": 0.06930693069306931,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 109,
+        "rate": 0.26605504587155965,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 88,
+        "rate": 0.7272727272727273,
+        "share_without_contrast": 0.0
+       }
+      ]
+     ]
+    },
+    "NaiveOLS": {
+     "n_episodes": 1350,
+     "rate": 0.44962962962962966,
+     "share_without_contrast": 0.0,
+     "median_abs_slope": 0.07180076428098911,
+     "by_distance_third": [
+      {
+       "n_episodes": 450,
+       "rate": 0.11333333333333333,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 450,
+       "rate": 0.4911111111111111,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 450,
+       "rate": 0.7444444444444445,
+       "share_without_contrast": 0.0
+      }
+     ],
+     "by_history": [
+      {
+       "n_episodes": 142,
+       "rate": 0.6267605633802817,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 222,
+       "rate": 0.5180180180180181,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 300,
+       "rate": 0.44,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 388,
+       "rate": 0.42783505154639173,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 298,
+       "rate": 0.3523489932885906,
+       "share_without_contrast": 0.0
+      }
+     ],
+     "by_history_and_distance_third": [
+      [
+       {
+        "n_episodes": 49,
+        "rate": 0.30612244897959184,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 44,
+        "rate": 0.7727272727272727,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 49,
+        "rate": 0.8163265306122449,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 74,
+        "rate": 0.14864864864864866,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 78,
+        "rate": 0.5897435897435898,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 70,
+        "rate": 0.8285714285714286,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 113,
+        "rate": 0.09734513274336283,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 89,
+        "rate": 0.5168539325842697,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 98,
+        "rate": 0.7653061224489796,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 113,
+        "rate": 0.061946902654867256,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 130,
+        "rate": 0.4307692307692308,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 145,
+        "rate": 0.7103448275862069,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 101,
+        "rate": 0.06930693069306931,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 109,
+        "rate": 0.3577981651376147,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 88,
+        "rate": 0.6704545454545454,
+        "share_without_contrast": 0.0
+       }
+      ]
+     ]
+    },
+    "do-SVAR": {
+     "n_episodes": 1350,
+     "rate": 0.3637037037037037,
+     "share_without_contrast": 0.15259259259259259,
+     "median_abs_slope": 0.05159730320405707,
+     "by_distance_third": [
+      {
+       "n_episodes": 450,
+       "rate": 0.06444444444444444,
+       "share_without_contrast": 0.15333333333333332
+      },
+      {
+       "n_episodes": 450,
+       "rate": 0.3888888888888889,
+       "share_without_contrast": 0.14666666666666667
+      },
+      {
+       "n_episodes": 450,
+       "rate": 0.6377777777777778,
+       "share_without_contrast": 0.15777777777777777
+      }
+     ],
+     "by_history": [
+      {
+       "n_episodes": 142,
+       "rate": 0.0,
+       "share_without_contrast": 1.0
+      },
+      {
+       "n_episodes": 222,
+       "rate": 0.36936936936936937,
+       "share_without_contrast": 0.2882882882882883
+      },
+      {
+       "n_episodes": 300,
+       "rate": 0.44,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 388,
+       "rate": 0.45103092783505155,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 298,
+       "rate": 0.3422818791946309,
+       "share_without_contrast": 0.0
+      }
+     ],
+     "by_history_and_distance_third": [
+      [
+       {
+        "n_episodes": 49,
+        "rate": 0.0,
+        "share_without_contrast": 1.0
+       },
+       {
+        "n_episodes": 44,
+        "rate": 0.0,
+        "share_without_contrast": 1.0
+       },
+       {
+        "n_episodes": 49,
+        "rate": 0.0,
+        "share_without_contrast": 1.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 74,
+        "rate": 0.14864864864864866,
+        "share_without_contrast": 0.2702702702702703
+       },
+       {
+        "n_episodes": 78,
+        "rate": 0.3974358974358974,
+        "share_without_contrast": 0.28205128205128205
+       },
+       {
+        "n_episodes": 70,
+        "rate": 0.5714285714285714,
+        "share_without_contrast": 0.3142857142857143
+       }
+      ],
+      [
+       {
+        "n_episodes": 113,
+        "rate": 0.09734513274336283,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 89,
+        "rate": 0.5280898876404494,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 98,
+        "rate": 0.7551020408163265,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 113,
+        "rate": 0.04424778761061947,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 130,
+        "rate": 0.43846153846153846,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 145,
+        "rate": 0.7793103448275862,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 101,
+        "rate": 0.019801980198019802,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 109,
+        "rate": 0.3669724770642202,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 88,
+        "rate": 0.6818181818181818,
+        "share_without_contrast": 0.0
+       }
+      ]
+     ]
+    }
+   }
+  },
+  "unobserved_confounder": {
+   "n_episodes": 1350,
+   "targets": {
+    "factual": {
+     "n": 1350,
+     "n_nonfinite": 0,
+     "nonzero_frac": 1.0,
+     "mean": 0.08648584309879138,
+     "var": 0.24758122746319078,
+     "abs_max": 3.6601181030273438
+    },
+    "intervened": {
+     "n": 1350,
+     "n_nonfinite": 0,
+     "nonzero_frac": 1.0,
+     "mean": 0.08648584309879138,
+     "var": 0.24758122746319078,
+     "abs_max": 3.6601181030273438
+    }
+   },
+   "distance": {
+    "median": 1.449313260614872,
+    "cuts_between_thirds": [
+     0.8792681687821944,
+     2.0445942481358843
+    ]
+   },
+   "history_bins": [
+    [
+     10,
+     30
+    ],
+    [
+     31,
+     60
+    ],
+    [
+     61,
+     100
+    ],
+    [
+     101,
+     150
+    ],
+    [
+     151,
+     189
+    ]
+   ],
+   "estimators": {
+    "NaiveOLS": {
+     "n_episodes": 1350,
+     "rate": 0.49407407407407405,
+     "share_without_contrast": 0.0,
+     "median_abs_slope": 0.08821222624034275,
+     "by_distance_third": [
+      {
+       "n_episodes": 450,
+       "rate": 0.14888888888888888,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 450,
+       "rate": 0.5711111111111111,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 450,
+       "rate": 0.7622222222222222,
+       "share_without_contrast": 0.0
+      }
+     ],
+     "by_history": [
+      {
+       "n_episodes": 133,
+       "rate": 0.6466165413533834,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 216,
+       "rate": 0.5462962962962963,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 292,
+       "rate": 0.523972602739726,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 388,
+       "rate": 0.4742268041237113,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 321,
+       "rate": 0.3925233644859813,
+       "share_without_contrast": 0.0
+      }
+     ],
+     "by_history_and_distance_third": [
+      [
+       {
+        "n_episodes": 46,
+        "rate": 0.34782608695652173,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 48,
+        "rate": 0.7083333333333334,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 39,
+        "rate": 0.9230769230769231,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 66,
+        "rate": 0.12121212121212122,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 74,
+        "rate": 0.6351351351351351,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 76,
+        "rate": 0.8289473684210527,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 102,
+        "rate": 0.19607843137254902,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 83,
+        "rate": 0.5662650602409639,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 107,
+        "rate": 0.8037383177570093,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 125,
+        "rate": 0.128,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 131,
+        "rate": 0.5572519083969466,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 132,
+        "rate": 0.7196969696969697,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 111,
+        "rate": 0.06306306306306306,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 114,
+        "rate": 0.49122807017543857,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 96,
+        "rate": 0.65625,
+        "share_without_contrast": 0.0
+       }
+      ]
+     ]
+    },
+    "do-SVAR": {
+     "n_episodes": 1350,
+     "rate": 0.47703703703703704,
+     "share_without_contrast": 0.07925925925925927,
+     "median_abs_slope": 0.08238600805009248,
+     "by_distance_third": [
+      {
+       "n_episodes": 450,
+       "rate": 0.13333333333333333,
+       "share_without_contrast": 0.08222222222222222
+      },
+      {
+       "n_episodes": 450,
+       "rate": 0.5666666666666667,
+       "share_without_contrast": 0.07333333333333333
+      },
+      {
+       "n_episodes": 450,
+       "rate": 0.7311111111111112,
+       "share_without_contrast": 0.08222222222222222
+      }
+     ],
+     "by_history": [
+      {
+       "n_episodes": 133,
+       "rate": 0.11278195488721804,
+       "share_without_contrast": 0.8045112781954887
+      },
+      {
+       "n_episodes": 216,
+       "rate": 0.6435185185185185,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 292,
+       "rate": 0.547945205479452,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 388,
+       "rate": 0.4948453608247423,
+       "share_without_contrast": 0.0
+      },
+      {
+       "n_episodes": 321,
+       "rate": 0.42990654205607476,
+       "share_without_contrast": 0.0
+      }
+     ],
+     "by_history_and_distance_third": [
+      [
+       {
+        "n_episodes": 46,
+        "rate": 0.06521739130434782,
+        "share_without_contrast": 0.8043478260869565
+       },
+       {
+        "n_episodes": 48,
+        "rate": 0.20833333333333334,
+        "share_without_contrast": 0.6875
+       },
+       {
+        "n_episodes": 39,
+        "rate": 0.05128205128205128,
+        "share_without_contrast": 0.9487179487179487
+       }
+      ],
+      [
+       {
+        "n_episodes": 66,
+        "rate": 0.25757575757575757,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 74,
+        "rate": 0.7027027027027027,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 76,
+        "rate": 0.9210526315789473,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 102,
+        "rate": 0.17647058823529413,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 83,
+        "rate": 0.6144578313253012,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 107,
+        "rate": 0.8504672897196262,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 125,
+        "rate": 0.104,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 131,
+        "rate": 0.6183206106870229,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 132,
+        "rate": 0.7424242424242424,
+        "share_without_contrast": 0.0
+       }
+      ],
+      [
+       {
+        "n_episodes": 111,
+        "rate": 0.08108108108108109,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 114,
+        "rate": 0.5350877192982456,
+        "share_without_contrast": 0.0
+       },
+       {
+        "n_episodes": 96,
+        "rate": 0.7083333333333334,
+        "share_without_contrast": 0.0
+       }
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "stored_values_reproduced": 25
+}
