@@ -90,6 +90,11 @@ All notable changes to `dotime` are documented here. The format follows
   `dot-RegimeSwitch-v1` whose queried variable the prior marks as hidden. In version 1.1.0 a
   visited regime hides it in 3,430 of the 9,999 episodes, and the regime of the query step in
   1,358. Neither version queries a treated variable.
+- `results/reference/claim_check_2026-12/window_runs.json` with its script: the rows that hold
+  the treatment at its value in `dot-Continuous-v1` and `dot-ContinuousIrregular-v1`, whose
+  files list only the onset. The value is held over an unbroken run of 12 to 78 rows in all
+  19,998 episodes, and no run contradicts the window of 10% to 30% of the time span that the
+  prior states.
 
 ### Changed
 - The erratum in `docs/benchmarks.md` said that `dot-RegimeSwitch-v1` has none of the column

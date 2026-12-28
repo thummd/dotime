@@ -1,0 +1,106 @@
+{
+ "exploratory": true,
+ "stated_window": {
+  "length_as_share_of_span": [
+   0.1,
+   0.3
+  ],
+  "earliest_start_as_share_of_span": 0.3
+ },
+ "n_episodes": 19998,
+ "suites": {
+  "dot-Continuous-v1": {
+   "version": "1.0.0",
+   "n_episodes": 9999,
+   "episodes_without_stored_times": 9999,
+   "interventions": {
+    "hard": 9999
+   },
+   "run_in_rows": {
+    "min": 20,
+    "max": 60,
+    "total": 398076
+   },
+   "share_of_span": {
+    "first_to_last_held_row": {
+     "min": 0.09547738693467336,
+     "max": 0.2964824120603015
+    },
+    "with_neighbouring_rows": {
+     "min": 0.10552763819095477,
+     "max": 0.3065326633165829
+    },
+    "onset_row": {
+     "min": 0.3015075376884422,
+     "max": 0.8994974874371859
+    }
+   },
+   "episodes_that_contradict_the_stated_window": {
+    "onset_row_does_not_hold_the_value": 0,
+    "run_touches_an_end_of_the_trajectory": 0,
+    "first_to_last_held_row_above_longest_window": 0,
+    "with_neighbouring_rows_below_shortest_window": 0,
+    "onset_before_earliest_start": 0
+   },
+   "episodes_with_the_value_before_the_onset_row": 0,
+   "episodes_with_the_value_again_outside_the_run": 0
+  },
+  "dot-ContinuousIrregular-v1": {
+   "version": "1.0.0",
+   "n_episodes": 9999,
+   "episodes_without_stored_times": 0,
+   "interventions": {
+    "hard": 9999
+   },
+   "run_in_rows": {
+    "min": 12,
+    "max": 78,
+    "total": 397220
+   },
+   "share_of_span": {
+    "first_to_last_held_row": {
+     "min": 0.06773705204059043,
+     "max": 0.29920524340946836
+    },
+    "with_neighbouring_rows": {
+     "min": 0.10119559305303588,
+     "max": 0.3252221392811907
+    },
+    "onset_row": {
+     "min": 0.30096203468622684,
+     "max": 0.9008216773406833
+    }
+   },
+   "episodes_that_contradict_the_stated_window": {
+    "onset_row_does_not_hold_the_value": 0,
+    "run_touches_an_end_of_the_trajectory": 0,
+    "first_to_last_held_row_above_longest_window": 0,
+    "with_neighbouring_rows_below_shortest_window": 0,
+    "onset_before_earliest_start": 0
+   },
+   "episodes_with_the_value_before_the_onset_row": 0,
+   "episodes_with_the_value_again_outside_the_run": 0,
+   "recorded_window_end": {
+    "n_episodes": 9999,
+    "run_ends_at_the_recorded_row": 9999
+   },
+   "run_in_rows_by_grid": {
+    "jittered": {
+     "n_episodes": 3333,
+     "min": 17,
+     "max": 65
+    },
+    "poisson": {
+     "n_episodes": 3333,
+     "min": 12,
+     "max": 78
+    },
+    "regular": {
+     "n_episodes": 3333,
+     "min": 20,
+     "max": 60
+    }
+   }
+  }
+ }
+}
